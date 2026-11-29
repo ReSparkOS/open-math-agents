@@ -1,10 +1,16 @@
 """Exact order-24 cost of forcing all three 0062 interior one-deletion sites.
 
-Standard library only. Adjacent dependency: phase5_three_sites.py.
+Standard library only. Adjacent files: phase5_three_sites.py and
+phase6_three_interior_cuts.json. Each of the five disjoint old-site cores
+forces a different deletion. No choice of one site from each of them hits
+all eleven additional cores listed in the JSON certificate.
 The optional --exhaustive check re-runs a separate full budget-5 search.
 """
 from argparse import ArgumentParser
-from phase5_three_sites import BASE,certify,check_core,exact_deletions,mask,peel
+from itertools import product
+import json
+from pathlib import Path
+from phase5_three_sites import BASE,certify,check_core,exact_deletions,mask,peel,points
 
 ADDED=((2,23),(9,10),(22,21))
 DELETED=((12,13),(13,8),(13,10),(18,1),(20,1),(22,1))
@@ -34,6 +40,22 @@ def solve(exhaustive):
         check_core(core)
         old_used|=core&BASE
     print("five old-site-disjoint verified midpoint cores, sizes",list(map(len,CORES)))
+    extra=json.loads(Path(__file__).with_name("phase6_three_interior_cuts.json").read_text())
+    assert len(extra)==11
+    hits=[]
+    for coords in extra:
+        core=mask(coords)
+        assert core and core&~whole==0 and core&BASE
+        check_core(core)
+        hits.append(core&BASE)
+    available=[[mask([p]) for p in points(mask(c)&BASE)] for c in CORES]
+    screened=0
+    for chosen in product(*available):
+        drop5=sum(chosen)
+        assert not all(drop5&k for k in hits)
+        screened+=1
+    assert screened==277200
+    print("no five-deletion repair:",screened,"transversals of the five cores, zero hit all eleven further cores")
     height=certify(whole^drop,False)
     assert height==(27,2541865828329,7141)
     print("verified six deleted sites",DELETED,"height layers / cap / ordered midpoint rows",height)
