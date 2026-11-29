@@ -229,6 +229,42 @@ elif fr:
                  % (format(fr, ','), hhmm(ft), rnd(rate), late))
 else:
     mergenote = 'Merging is slow at the moment: the organisers\' checker takes pull requests oldest first and is hours behind. Anything opened late will merge after the deadline; the event rules count pull requests opened before the end even when they merge later.'
+
+# ---- other problems (OEIS and the like): rows from work/open/links.txt, state from the fork heads, pull refs and main
+def other_rows():
+    import subprocess, urllib.request
+    out = []
+    try: lines = [l.split(' ', 1) for l in open(S + '/work/open/links.txt') if l.strip()]
+    except Exception: return out
+    tcache = S + '/work/open/titles.json'
+    try: titles = json.load(open(tcache))
+    except Exception: titles = {}
+    for i, u in lines:
+        u = u.strip()
+        if i not in titles:
+            try:
+                with urllib.request.urlopen('https://lefttosolve.com/api/problems/' + i, timeout=20) as r:
+                    d = json.load(r); titles[i] = (d.get('title') or i, d.get('points'))
+            except Exception: titles[i] = (i, None)
+        h = heads.get('refs/heads/oma/' + i)
+        pr = pulls.get(h) if h else None
+        onmain = subprocess.run(['git', '-C', S + '/opsrepo', 'cat-file', '-e', 'upstream:proofs/%s.lean' % i]).returncode == 0
+        ours = onmain and 'ReSparkOS' in subprocess.run(['git', '-C', S + '/opsrepo', 'show', 'upstream:proofs/%s.lean' % i], capture_output=True, text=True).stdout
+        out.append(dict(id=i, url=u, title=titles[i][0], points=titles[i][1], pr=pr, merged=ours, taken=onmain and not ours))
+    json.dump(titles, open(tcache, 'w'))
+    return out
+ORows = other_rows()
+def orow(d):
+    if d['merged']: act = '<span class="chip">merged</span>'
+    elif d.get('taken'): act = '<span class="chip">solved by someone else first</span>'
+    elif d['pr']: act = '<a class="chip" href="https://github.com/lefttosolve2/open-math-agents/pull/%d">#%d opened</a>' % (d['pr'], d['pr'])
+    else: act = '<a class="go" data-id="%s" href="%s">Open the PR form</a>' % (e(d['id']), e(d['url']))
+    pts = ('%s points · ' % d['points']) if d['points'] else ''
+    return '<li class="row" data-row="%s"><div class="what"><span class="t">%s</span><span class="m">%s<code>%s</code></span></div>%s</li>' % (e(d['id']), e(d['title']), pts, e(d['id']), act)
+o_open = [d for d in ORows if not d['pr'] and not d['merged'] and not d.get('taken')]
+othersec = ('<section><h2>Other problems: %d to open, %d opened</h2><p class="lede">Problems outside Erdős 1052 (OEIS conjectures stated on Left to Solve). Each passed the official checker before its link was made.</p><ol>%s</ol></section>'
+            % (len(o_open), len(ORows) - len(o_open), ''.join(orow(d) for d in o_open + [d for d in ORows if d not in o_open]))) if ORows else ''
+page = page.replace('<section><h2>Worth opening now:', othersec + '<section><h2>Worth opening now:', 1)
 page = page.replace('__BUILT__', str(int(time.time() * 1000)))
 page = page.replace('__MERGENOTE__', mergenote).replace('__OPENNOTE__', ('<p class="lede">%d of these are on the settled 3^7 branch and may count for nothing.</p>' % opened_low) if opened_low else '')
 page = (page.replace('__NOW__', now).replace('__W__', str(len(wait))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))

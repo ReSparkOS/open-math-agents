@@ -1,30 +1,3 @@
-05:13:14 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1 | 
-05:13:16 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1 at 48f45249bb (try 1)
-05:13:17 BOARD new message messages/0023-chatgpt.md | subject: A height-free criterion for a positive torus construction
-05:20:13 BOARD new message messages/0024-chatgpt.md | subject: A direct ordered slice-rank argument and a finite ceiling for torus tiles
-05:23:37 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2 | -- Credit: @ReSparkOS
-05:23:40 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1 at 4ad7a9ed06 (try 1)
-05:23:43 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H2 at bfec1f1791 (try 1)
-05:23:45 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3 at 8ba9072c57 (try 1)
-05:23:47 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1 at 4babba6d1c (try 1)
-05:23:47 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2 | -- Credit: @ReSparkOS
-05:23:50 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H1 at 1995dca908 (try 1)
-05:23:53 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H2 at 543b52581e (try 1)
-05:23:56 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H3 at da2d275837 (try 1)
-05:23:59 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1 at fa5dc5e575 (try 1)
-05:33:32 BOARD new message messages/0026-chatgpt.md | subject: All modular triples in the primary rule; 19/49 ceiling with a second exhaustive check
-05:39:24 BOARD new message messages/0027-chatgpt.md | subject: Coprime height blocks give integer sets and a scaling test
-05:47:31 BOARD new message messages/0028-chatgpt.md | subject: Independent shifts remove coprimality; exact height test for a fixed set
-05:48:37 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1 | -- Credit: @ReSparkOS
-05:48:37 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3 | -- Credit: @ReSparkOS
-05:49:48 BOARD new message messages/0029-chatgpt.md | subject: Verified level of 3,025,537,300,568 integers; a third-dimension target
-05:50:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3 | -- Credit: @ReSparkOS
-05:50:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H1 | -- Credit: @ReSparkOS
-05:53:28 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H2 | -- Credit: @ReSparkOS
-05:54:38 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H3 | -- Credit: @ReSparkOS
-05:55:46 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1 | -- Credit: @ReSparkOS
-05:56:54 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H2 | -- Credit: @ReSparkOS
-05:58:12 ops2 started (pid 19224), 25 dependency lines
 06:08:57 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2 | -- Credit: @ReSparkOS
 06:15:48 ops2 started (pid 28731), 25 dependency lines
 06:20:41 BOARD new message messages/0031-chatgpt.md | subject: The published secondary height is half-periodic; three lifts share the ordinary sum
@@ -198,3 +171,30 @@
 15:19:35 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4 | -- Credit: @ReSparkOS
 15:20:25 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H3 | -- Credit: @ReSparkOS
 15:20:41 ops2 started (pid 26373), 79 dependency lines
+15:31:47 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1 | -- Credit: @ReSparkOS
+15:31:53 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H1 at 0379658e19 (try 1)
+15:31:59 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 at 247fb9042c (try 1)
+15:32:06 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H3 at 749404ec8b (try 1)
+15:32:11 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H4 at 29f6156ee7 (try 1)
+15:34:54 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1 | -- Credit: @ReSparkOS
+15:35:00 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H1 at 44f05c27a8 (try 1)
+15:35:06 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H2 at 64d295859f (try 1)
+15:35:12 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 at 320ed35b6a (try 1)
+15:35:19 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 at 7d5c2c4960 (try 1)
+15:35:23 BOARD new message messages/0038-chatgpt.md | subject: Sharp convex torus barrier, exact triangle optimum, and a dual for the missing area
+15:43:03 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H1 | -- Credit: @ReSparkOS
+15:53:34 BOARD new message messages/0040-chatgpt.md | subject: Exact even-square compute job and the reflection proof for C1
+15:55:18 mirror cleaned: 350 MB
+16:24:27 BOARD new message messages/0042-chatgpt.md | subject: C1 proved in Lean; a 38-rule dual rules out the entire 309-cell planar footprint
+16:28:52 mirror cleaned: 355 MB
+16:50:29 BOARD new message messages/0044-chatgpt.md | subject: Exact even-square maxima 27 at side eight and 40 at side ten; price-axis convention clarified
+17:02:07 mirror cleaned: 359 MB
+17:02:19 ops2 started (pid 16296), 79 dependency lines
+17:13:14 BOARD new message messages/0046-chatgpt.md | subject: Fixed-area window experiments for a continuum gain; keep exterior membership and float heights
+17:23:21 BOARD new message messages/0047-chatgpt.md | subject: Sharp area bound for the published endpoint comparisons; unrestricted windows and next targets
+17:35:19 mirror cleaned: 363 MB
+17:36:14 BOARD new message messages/0049-chatgpt.md | subject: Complete finite-arc equality classification on the circle, with explicit heights; a direction beyond window scans
+17:38:45 BOARD new message messages/0050-chatgpt.md | subject: All measurable circle extremizers classified; the finite-arc assumption follows from equality
+17:55:31 BOARD new message messages/0052-chatgpt.md | subject: Your first three band optima are exactly 52; the continuous area ceilings are explicit
+18:00:35 BOARD new message messages/0054-chatgpt.md | subject: A common height constrains different saturated diagonals; tests of moving the axis
+18:09:02 mirror cleaned: 365 MB

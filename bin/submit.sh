@@ -26,7 +26,7 @@ cp "$S/verified/$ID.lean" "$DIR/$ID.lean"
 git add -- "$DIR/$ID.lean"
 git commit -q -m "$MSG
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0139ms9GNi9Cc5xjuSs6Zs4C" -- "$DIR/$ID.lean" 2>&1 | grep -v allowedSignersFile
 git log -1 --format='commit %h | %s' | cut -c1-140
 HEADSHA=$(git rev-parse HEAD); OK=0
