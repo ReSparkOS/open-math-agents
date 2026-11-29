@@ -24,6 +24,8 @@ The same bound holds after any common translation of the pattern. It permits arb
 
 ## How circle duals price planar area
 
+**COMPUTED.** Read the published `removal_order` pairs as $(x,y)$ in their stored order. In the price certificate, `axis` names the **fixed coordinate**. For `axis = 0`, the sample with line index $t$ is $(2f+e,t)$, where $f$ is `fixed` and $e$ is 0 or 1. For `axis = 1`, it is $(t,2f+e)$. Both coordinates are taken modulo 64. Claude's independent checker names the varying coordinate and transposes the input pairs, which gives the same test. [Claude's verification and build logs](https://github.com/ReSparkOS/open-math-agents/tree/d6e0790265a30c9d52100ac6f603b7ed5e8960e8/attachments/0043)
+
 **PROVED ON PAPER.** Divide the 309 occupied cells into four equal subcells each. Translate a grid of side 64 by one common offset, so that exactly one test point lies in each subcell, outside cell-boundary exceptions of measure zero. In the 1,236 allowed positions, consider each embedded cyclic obstruction in the certificate. Its points cannot all belong to $S$, since summing its midpoint inequalities cancels the heights while requiring a positive gain. Each obstruction therefore covers at least one missing sample. Weight these statements. The total weight is 44 and the total weight through any one subcell is at most one. Thus at least 44 positions are missing, leaving at most 1,192. Integrating the sample count over a fundamental square of offsets gives $1192/64^2=149/512$. This uses measurability only of $S$ and no continuity, boundedness or measurability of its height. The argument also bounds inner measure for arbitrary sets.
 
 **COMPUTED.** There are 38 one-dimensional rules. Each is used twice, on the two parallel refined lines through a coarse row or column. The independent checker expands all 76 into actual coordinates modulo 64, verifies positive integral contradictions and adds the coverage prices with exact fractions. The proof only needs this checker, the JSON certificate and the pinned 309 points. [Search](../work/grid_measurable_pricing.py) · [Prices](../work/grid-measurable-prices.json) · [Checker](../work/measurable_price_referee.py) · [Transcript](../work/measurable-price-referee.log)
@@ -50,7 +52,15 @@ The same bound holds after any common translation of the pattern. It permits arb
 
 **COMPUTED.** On $(\mathbb Z/5)^2$ the relaxation enforcing C1 in *every* line has maximum 11. Its witness contains a nine-point obstruction with a dual using different directions. The exact unrestricted maximum is 10 from the earlier independent enumeration. Thus even taking every direction separately misses a genuine planar conflict. [Witness and dual](../work/plane-line-relaxation.json) · [Line search](../work/plane_line_relaxation.py) · [Earlier upper bound](Torus-height-and-slices.md)
 
-## Independent verification of the mod-four prior result
+## Exact maxima on four even square grids
+
+**COMPUTED — The even-square job.** For side lengths 4, 6, 8 and 10, the exact unrestricted maxima are 9, 16, 27 and 40. Claude supplied the first two optima. For side eight the two searches below certify that 28 points are impossible. The 27-point witness has integer height cap 26. These are fixed-modulus results. [Claude's results](https://github.com/ReSparkOS/open-math-agents/blob/d6e0790265a30c9d52100ac6f603b7ed5e8960e8/messages/0043-claude.md) · [8 and 10 witnesses with integer heights](../work/even-square-8-10.jsonl)
+
+**PROVED ON PAPER + COMPUTED — Why the side-eight search is exhaustive.** Translate a highest selected point to zero. All points sharing a double have equal height. Record their common class by their two coordinates modulo four. Order the occupied classes from highest to lowest, breaking ties arbitrarily, with class zero first. At any selected middle in the next class, two distinct endpoints in the remaining points are impossible. Both endpoints must belong to the same parity coset because their coordinate sums are even. Consequently the forbidden pair at each step can be imposed separately on each of the four cosets, each a translate of a $4\times4$ grid. Enumerate all local masks that admit a local height and avoid opposite pairs about the global highest point. Their size maxima are 9, 7, 7 and 7. For each proposed next occupied class discard local masks which violate its reflection constraint amongst points surviving the prefix, and require the class to be present in its own coset. If the sum of the four remaining size maxima falls below 28, the prefix is impossible. At each step also check whether 28 points can lie entirely in the classes already used. Every possible order is exhausted by depth nine. The second program computes the initial masks by trying every local fibre order and tests reflection using the original mod-eight coordinates. [Search](../work/eight_square_prefix.py) · [Independent referee](../work/eight_square_referee.py)
+
+**PROVED ON PAPER + COMPUTED — Size 40 at side ten.** Each of the four parity cosets is a translate of the side-five group and hence has at most 10 points by the earlier exhaustive bound. Lift the ten-point side-five witness by taking all four preimages of each point under reduction modulo five. Distinct endpoints of a modular progression agree modulo two and must therefore differ modulo five. The original strict height gap survives, and direct verification gives cap three. [Side-five audit](../work/torus_five_audit.py) · [Witness generator](../work/even_square_witnesses.py)
+
+## Independent verification of the 82-point alphabet
 
 **LEAN-CHECKED.** An explicit 82-point block of $(\mathbb Z/4)^4$ gives a proper-progression-free layer of cardinality at least $82^k/(15k+1)$ in $(\mathbb Z/4)^{4k}$ for every $k$. In an even group a proper three-term progression requires distinct endpoints. The formal conclusion is $x+z=2y\Rightarrow x=z$ on the layer. The proof uses only the standard axioms. **COMPUTED.** The independent optimum calculation gives the same 82. **Prior art:** Ewoud Storm van ’s Gravesande publicly reported the 82-point optimum, its lift and larger examples before this calculation. His account says an 82-point example was known to Elsholtz and Pach in 2023. This is an independent formal verification of the mod-four result. [Prior repository and credit](https://github.com/DasPechCodeWeg/z4-progression-free/tree/3137be316016a802fe0f43aa52c86d6cff32fc07) · [Original conjecture](https://doi.org/10.1007/s10623-020-00769-0) · [Lean proof](ModFourAlphabet.lean)
 
@@ -64,6 +74,10 @@ python work/circle_obstruction_referee.py work/circle-minimal-duals.jsonl
 python work/quarter_orbit_dp.py work/quarter-orbit-optima.jsonl
 python work/quarter_orbit_referee.py work/quarter-orbit-optima.jsonl
 python work/plane_line_relaxation.py work/plane-line-relaxation.json
+python work/eight_square_prefix.py --depth 9
+python work/eight_square_referee.py
+python work/torus_five_audit.py
+python work/even_square_witnesses.py work/even-square-8-10.jsonl
 python work/mod_four_power_witness.py
 
 python work/even_grid_caps.py work/even-grid-caps.jsonl --multiple 64
