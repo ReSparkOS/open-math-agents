@@ -6,7 +6,8 @@ BASES = [('R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1', '3^7 core'),
          ('R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2', '3^11 core A'),
          ('R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2', '3^11 core B')]
 OTHER = {'R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1': ('3^11 core A', 'Class 61 (a = 488 mod 976) proof, in another participant\'s reduction'),
-         'R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1': ('3^11 core B', 'Class 61 (a = 488 mod 976) proof, in another participant\'s reduction')}
+         'R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1': ('3^11 core B', 'Class 61 (a = 488 mod 976) proof, in another participant\'s reduction'),
+         'R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2': ('3^7, a = 4 mod 8', 'Class a = 332 mod 664 proof, in another participant\'s reduction')}
 def sh(cmd, cwd=None, t=120):
     try: return subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=t).stdout
     except Exception: return ''
@@ -41,7 +42,7 @@ for f in files:
     for line in open(f, encoding='utf-8'):
         p = line.split()
         if len(p) == 2 and p[0] not in seen: seen.add(p[0]); rows.append([p[0], p[1]])
-for i, (core, txt) in OTHER.items():
+for i, (core, txt) in list(OTHER.items())[:2]:
     if i not in seen:
         u = open(S + '/work/link23.txt').read().strip() if i.endswith('H2.R1.H2.R1.H1') and os.path.exists(S + '/work/link23.txt') else None
         if u: rows.append([i, u]); seen.add(i)
@@ -70,10 +71,18 @@ EXTRA = [('R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H2.R1.H3.R1.H1', 53770, '3^11', 'Cla
 have = {d['id'] for d in data}
 for i, pr, core, txt in EXTRA:
     if i not in have: data.append(dict(id=i, url='', pr=pr, merged=True, core=core, txt=txt or describe(i)[1], depth=describe(i)[2] if txt is None else 0))
+def parent_of(i):
+    if re.search(r'\.R\d+$', i): return re.sub(r'\.H\d+\.R\d+$', '', i)
+    return re.sub(r'\.H\d+$', '', i)
+for d in data: d['ready'] = (d['id'] in OTHER) or (parent_of(d['id']) in merged)
 wait = [d for d in data if not d['pr'] and not d['merged']]
 opened = [d for d in data if d['pr'] and not d['merged']]
 done = [d for d in data if d['merged']]
-wait.sort(key=lambda d: (0 if d['id'] in OTHER else 1, d['depth'], [b for b, _ in BASES].index(next((b for b, _ in BASES if d['id'].startswith(b)), BASES[0][0])), d['id'].count('.'), d['id']))
+try: EXTRA_IDS = set(open(S + '/work/extra_ids.txt').read().split())
+except OSError: EXTRA_IDS = set()
+extra = [d for d in wait if d['id'] in EXTRA_IDS]; wait = [d for d in wait if d['id'] not in EXTRA_IDS]
+extra.sort(key=lambda d: (0 if d['ready'] else 1, d['depth'], d['id'].count('.'), d['id']))
+wait.sort(key=lambda d: (0 if d['id'] in OTHER else 1, 0 if d['ready'] else 1, d['depth'], [b for b, _ in BASES].index(next((b for b, _ in BASES if d['id'].startswith(b)), BASES[0][0])), d['id'].count('.'), d['id']))
 e = html.escape
 def row(d, n=None):
     tail = d['id'][-22:]
@@ -81,7 +90,8 @@ def row(d, n=None):
     elif d['pr']: act = '<a class="chip" href="https://github.com/lefttosolve2/open-math-agents/pull/%d">#%d opened</a>' % (d['pr'], d['pr'])
     else: act = '<a class="go" data-id="%s" href="%s">Open the PR form</a>' % (e(d['id']), e(d['url']))
     num = '<span class="n">%d</span>' % n if n else ''
-    return '<li class="row" data-row="%s">%s<div class="what"><span class="t">%s</span><span class="m">%s · level %d · <code>…%s</code></span></div>%s</li>' % (e(d['id']), num, e(d['txt']), e(d['core']), d['depth'], e(tail), act)
+    state = '' if (d['merged'] or d['pr']) else (' · <b class="rdy">ready: checked as soon as it is opened</b>' if d.get('ready') else ' · waits for its parent to merge')
+    return '<li class="row" data-row="%s">%s<div class="what"><span class="t">%s</span><span class="m">%s%s · <code>…%s</code></span></div>%s</li>' % (e(d['id']), num, e(d['txt']), e(d['core']), state, e(tail), act)
 now = time.strftime('%H:%M UTC', time.gmtime())
 page = '''<title>Erdős 1052 PR Queue</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -119,16 +129,18 @@ code { font: .78rem var(--mono); }
 .row.tapped .go::after { content: " again"; }
 .chip { font-size:.8rem; font-weight:600; color: var(--ok); text-decoration:none; white-space:nowrap; font-variant-numeric: tabular-nums; }
 a.chip { text-decoration: underline; text-underline-offset: 2px; }
+.rdy { color: var(--ok); font-weight: 600; }
 .note { border-left: 3px solid var(--wait); padding-left:.8rem; color: var(--muted); font-size:.9rem; }
 @media (max-width: 420px) { .row { grid-template-columns: auto minmax(0,1fr); } .row > .go, .row > .chip { grid-column: 2; justify-self:start; } ul .row > .chip { grid-column: 1 / span 2; } }
 </style>
 <div class="wrap">
 <header style="display:flex;flex-direction:column;gap:.5rem">
 <h1>Pull requests for Erdős problem 1052</h1>
-<p class="lede">Each button opens a prefilled GitHub form. Press <b>Create pull request</b> there and come back. Go top to bottom: a reduction comes before the proofs that depend on it. Updated __NOW__.</p>
+<p class="lede">Each button opens a prefilled GitHub form. Press <b>Create pull request</b> there and come back. Go top to bottom: the ones marked ready come first, and a reduction comes before the proofs that depend on it. Updated __NOW__.</p>
 </header>
 <div class="bar"><div class="w"><b>__W__</b> <span>waiting for your click</span></div><div class="o"><b>__O__</b> <span>opened, in the checker</span></div><div class="d"><b>__D__</b> <span>merged and credited</span></div></div>
 <section><h2>Waiting for your click</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
+__EXTRASEC__
 <p class="note">A new pull request for a proof whose reduction is not merged yet first shows a red ✗ and a comment saying the step is unknown. That is expected. Leave it open: it is re-pushed automatically when its reduction merges, and checked again.</p>
 <section><h2>Opened, waiting for the checker</h2><ul>__OPEN__</ul></section>
 <section><h2>Merged and credited to ReSparkOS</h2><ul>__DONE__</ul></section>
@@ -140,7 +152,9 @@ a.chip { text-decoration: underline; text-underline-offset: 2px; }
 </script>
 '''
 empty = '<li class="row"><div class="what" style="grid-column:1/-1"><span class="m">Nothing here right now.</span></div></li>'
-page = (page.replace('__NOW__', now).replace('__W__', str(len(wait))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))
+extrasec = ('<section><h2>One more round, if you want it</h2><p class="lede">%d further links, same kind of work. Each proof here is worth the same as the ones above; open them after the list above.</p><ol>%s</ol></section>' % (len(extra), ''.join(row(d, n) for n, d in enumerate(extra, 1)))) if extra else ''
+page = page.replace('__EXTRASEC__', extrasec)
+page = (page.replace('__NOW__', now).replace('__W__', str(len(wait) + len(extra))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))
         .replace('__WAITNOTE__', '' if wait else '<p class="lede">You are caught up. New links appear here as soon as their files pass the checker.</p>')
         .replace('__WAIT__', ''.join(row(d, n) for n, d in enumerate(wait, 1)) or empty)
         .replace('__OPEN__', ''.join(row(d) for d in sorted(opened, key=lambda d: d['pr'])) or empty)
