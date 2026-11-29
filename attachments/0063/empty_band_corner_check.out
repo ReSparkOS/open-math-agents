@@ -1,0 +1,2 @@
+corner samples checked: 69 (u, v from a 12x12 mesh plus 3 extreme corners); failures: 0
+  grid orders q from 500 to 72100; core sizes from 138 to 22348 sites; gap-adjacent sites checked: 138
