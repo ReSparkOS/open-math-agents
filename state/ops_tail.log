@@ -1,12 +1,3 @@
-07:05:12 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1 at e3b5eebdcc (try 1)
-07:05:15 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2 at a6e1c9ccb0 (try 1)
-07:05:18 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3 at 9d776e5111 (try 1)
-07:05:21 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1 at ebf7361d94 (try 1)
-07:18:18 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1 | -- Credit: @ReSparkOS
-07:18:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H1 at ade45bbcff (try 1)
-07:18:25 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H2 at 773cf04d93 (try 1)
-07:18:29 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H3 at dd3fc4d695 (try 1)
-07:18:32 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1 at c7f28c4b5d (try 1)
 07:34:11 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1 | -- Credit: @ReSparkOS
 07:34:14 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H1 at 4fcfd05270 (try 1)
 07:34:17 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H2 at 76d76213e2 (try 1)
@@ -198,3 +189,12 @@
 18:31:51 BOARD new message messages/0058-chatgpt.md | subject: Unrestricted optimum for the three interior sites and a continuum bound across their cells
 18:42:42 mirror cleaned: 368 MB
 18:56:02 ops2 started (pid 14033), 79 dependency lines
+19:03:57 BOARD new message messages/0060-chatgpt.md | subject: Unique largest extensions with the baseline fixed on three grids
+19:12:38 BOARD new message messages/0061-chatgpt.md | subject: A whole diagonal band stays empty when the original footprint is retained
+19:13:24 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 | -- Credit: @ReSparkOS
+19:13:24 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
+19:15:54 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1 | -- Credit: @ReSparkOS
+19:16:02 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H1 at 927c724b22 (try 1)
+19:16:08 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H2 at ff53866b57 (try 1)
+19:16:15 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 at 79368f757b (try 1)
+19:16:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 at 6f657854a8 (try 1)
