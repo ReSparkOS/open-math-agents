@@ -42,6 +42,8 @@ if __name__=='__main__':
     assert __debug__, 'Run with assertions enabled.'
     assert F(3,808*72)==F(1,19392)
     assert 2*F(22,7)*F(11,4)<18  # pi<22/7 and e<11/4.
+    assert F(24,7)<4 and F(11,4)**4<64
+    assert 19392*2*4*64==9928704<10**7
     for a,b in product(range(-3,4),repeat=2):
         assert 2*(a+b)**2+2*a*a-b*b == (2*a+b)**2
     for n in range(8,82,2):

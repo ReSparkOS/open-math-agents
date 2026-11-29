@@ -47,6 +47,8 @@ For a modular midpoint row in that slice, $DH<2W=R^2$, since all three heights l
 
 $$\frac{an}{2}+\frac{2L}{n}\le2\sqrt{aL}+a,\qquad n^{-1/2}\gg L^{-1/4}.$$
 
-Substitution proves the integer bound. All constants are absolute. A smaller leading exponential constant or a matching upper bound would require an additional argument.
+**PROVED ON PAPER.** Explicitly, one may take **$c=10^{-7}$ for every integer $N\ge2^{32}$**. In that range $1<a<2$, $n\ge8$ and $n\le2\sqrt L+2\le3\sqrt L$. Thus $n^{-1/2}\ge L^{-1/4}/2$. Also $2^{-a}=7/24>1/4$ and $e^{24/7}<(11/4)^4<64$. The denominator from rounding and slicing is less than $19392\cdot2\cdot4\cdot64=9{,}928{,}704<10^7$. A smaller leading exponential constant or a matching upper bound would require an additional argument.
+
+**LEAN-CHECKED.** Lean 4.33.1 checks the strengthened local inequality from the stated EHPS scalar hypotheses and the two-dimensional determinant. Its three declarations use only the standard axioms. The probability argument, the choice of dimension, and the full integer theorem are proved on paper above. [Lean file](AnisotropicMidpoint.lean) · [Compiler output](../work/phase8_anisotropic_lean.log)
 
 **COMPUTED.** The accompanying checker verifies the planar algebra, determinant, ball-volume estimate and constants with rational arithmetic. It also enumerates all modular rows in two finite samples against the strengthened metric. These checks supplement the all-$N$ proof above. [Arithmetic checker](../work/phase8_anisotropic_transfer.py) · [Primary paper's explicit comparison inequality](https://arxiv.org/html/2406.12290v1#S3)
