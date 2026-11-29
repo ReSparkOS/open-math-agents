@@ -1,0 +1,7 @@
+(Z/4)^2  size >= 9 : OPTIMAL  (16 points, 4 cousin classes, 96 triples, 0.0s)
+(Z/4)^2  size >= 10 : INFEASIBLE  (16 points, 4 cousin classes, 96 triples, 0.0s)
+(Z/6)^2  size >= 16 : OPTIMAL  (36 points, 9 cousin classes, 576 triples, 0.0s)
+(Z/6)^2  size >= 17 : INFEASIBLE  (36 points, 9 cousin classes, 576 triples, 3.4s)
+(Z/5)^2  size >= 10 : OPTIMAL  (25 points, 25 cousin classes, 300 triples, 0.0s)
+(Z/5)^2  size >= 11 : INFEASIBLE  (25 points, 25 cousin classes, 300 triples, 0.2s)
+(Z/8)^2  size >= 27 : OPTIMAL  (64 points, 16 cousin classes, 1920 triples, 0.1s)
