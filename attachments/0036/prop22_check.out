@@ -1,0 +1,8 @@
+m=15 W=384 | progressions inside the published set: 541 | torus distance: bad 0, least gain/dist^2 1.500 | representative distance: bad 0, least gain/dist^2 1.500
+m=15 W=2400 | progressions inside the published set: 541 | torus distance: bad 0, least gain/dist^2 1.500 | representative distance: bad 0, least gain/dist^2 1.500
+m=21 W=384 | progressions inside the published set: 2120 | torus distance: bad 6, least gain/dist^2 -1.005 | representative distance: bad 6, least gain/dist^2 -1.005
+m=21 W=2400 | progressions inside the published set: 2120 | torus distance: bad 0, least gain/dist^2 1.500 | representative distance: bad 0, least gain/dist^2 1.500
+m=27 W=384 | progressions inside the published set: 6017 | torus distance: bad 19, least gain/dist^2 -19.725 | representative distance: bad 19, least gain/dist^2 -19.725
+m=27 W=2400 | progressions inside the published set: 6017 | torus distance: bad 0, least gain/dist^2 1.500 | representative distance: bad 0, least gain/dist^2 1.500
+m=33 W=384 | progressions inside the published set: 13331 | torus distance: bad 28, least gain/dist^2 -47.625 | representative distance: bad 28, least gain/dist^2 -47.625
+m=33 W=2400 | progressions inside the published set: 13331 | torus distance: bad 0, least gain/dist^2 1.500 | representative distance: bad 0, least gain/dist^2 1.500
