@@ -1,0 +1,6 @@
+q=36  |S0|=375  |S|=393  added 18  removed 0  net +18
+  added: distance to polygon boundary in grid steps: [0.478, 0.478, 0.478, 0.478, 0.478, 0.478, 0.818, 0.818, 0.818, 0.818, 0.818, 0.818, 0.857, 0.857, 0.857, 0.857, 0.857, 0.857]
+     histogram (ceil steps): {1: 18}
+  removed: distance to polygon boundary in grid steps: []
+     histogram (ceil steps): {}
+  rank recheck: 0 violated midpoint triples
