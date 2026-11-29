@@ -1,0 +1,12 @@
+q=24: 161 interior candidates; sites admitted by one deletion:
+  add (2, 23) at (a, b) = (0.089, 0.966), level 1.055; works with deleting exactly one of: (12, 13) (0.506, 0.549), (22, 3) (0.923, 0.133)
+  add (9, 10) at (a, b) = (0.381, 0.424), level 0.805; works with deleting exactly one of: (13, 10) (0.548, 0.424)
+  add (22, 21) at (a, b) = (0.923, 0.883), level 1.805; works with deleting exactly one of: (22, 1) (0.923, 0.049)
+q=36: 507 interior candidates; sites admitted by one deletion:
+  add (2, 0) at (a, b) = (0.060, 0.005), level 0.065; works with deleting exactly one of: (18, 20) (0.504, 0.561), (34, 4) (0.948, 0.116)
+  add (2, 1) at (a, b) = (0.060, 0.033), level 0.092; works with deleting exactly one of: (18, 21) (0.504, 0.588), (34, 5) (0.948, 0.144)
+  add (2, 35) at (a, b) = (0.060, 0.977), level 1.037; works with deleting exactly one of: (18, 19) (0.504, 0.533), (34, 3) (0.948, 0.088)
+  add (14, 16) at (a, b) = (0.393, 0.449), level 0.842; works with deleting exactly one of: (18, 16) (0.504, 0.449)
+  add (15, 15) at (a, b) = (0.421, 0.422), level 0.842; works with deleting exactly one of: (19, 15) (0.532, 0.422)
+  add (33, 33) at (a, b) = (0.921, 0.922), level 1.842; works with deleting exactly one of: (33, 1) (0.921, 0.033)
+  add (34, 32) at (a, b) = (0.948, 0.894), level 1.842; works with deleting exactly one of: (34, 0) (0.948, 0.005)

@@ -1,0 +1,6 @@
+q=24 |S0|=166; candidates outside S0 at >= 1.5 grid steps from every polygon edge and every cousin-translated edge: 161
+free deep sites (S0 + x admissible with no deletion): 0 []
+deep sites admitted by a single deletion: 3 of 161 (13s)
+  number of single deletions that work, per site: {1: 2, 2: 1}
+pairs with a shared candidate deletion tested: 0; pairs admitted with at most one deletion: 0 (13s)
+done in 13s
