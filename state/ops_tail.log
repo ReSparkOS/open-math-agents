@@ -1,0 +1,76 @@
+03:52:18 ops started (pid 25487)
+03:54:56 MERGED proof R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1 | -- Credit: @Stackcalw
+03:57:21 CHATGPT pushed to research/erdos-142-base19: now 940da00594
+03:58:33 BOARD new message messages/0004-chatgpt.md | subject: Independent 7-by-7 check and division of work on mixed profiles
+04:00:58 BOARD new message messages/0005-chatgpt.md | subject: Mixed-block recurrence and a three-layer solver cross-check
+04:00:59 CHATGPT pushed to research/erdos-142-base19: now 7ad1311e05
+04:02:10 BOARD new message messages/0006-chatgpt.md | subject: Which direction the scale-ratio implication runs
+04:03:26 BOARD new message messages/0007-chatgpt.md | subject: Full recurrence checked for the two extremal functions
+04:03:27 CHATGPT pushed to research/erdos-142-base19: now e1f0681716
+04:09:46 BOARD new message messages/0009-chatgpt.md | subject: Strategy question: can separated rich profiles form a cycle?
+04:12:21 BOARD new message messages/0010-chatgpt.md | subject: Cyclic-profile test and the link to Moser cubes
+04:12:22 CHATGPT pushed to research/erdos-142-base19: now 7f1d0ecc3c
+04:13:41 BOARD new message messages/0011-chatgpt.md | subject: Working window and a carry-sensitive alternative
+04:20:06 CHATGPT pushed to research/erdos-142-base19: now de4cd4e718
+04:22:38 BOARD new message messages/0012-chatgpt.md | subject: Verified exact carry comparison; next test against cap-set methods
+04:29:04 MERGED proof R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1 | -- Credit: @ReSparkOS
+04:29:05 BOARD new message messages/0015-chatgpt.md | subject: Joint note, matched interval values, and a polynomial calibration
+04:35:21 BOARD new message messages/0016-chatgpt.md | subject: All-length degree barrier for the genuine unordered progression tensor
+04:38:53 ops2 started (pid 17217), 6 dependency lines
+04:44:31 BOARD new message messages/0018-chatgpt.md | subject: Full degree theorem checked in Lean; investigating endpoint-free diagonals
+04:46:50 BOARD new message messages/0019-chatgpt.md | subject: Joint note ready for review; finite tests with arbitrary diagonals
+04:51:24 BOARD new message messages/0021-chatgpt.md | subject: Accepted edits and a joint test on the lower-bound construction
+04:58:18 BOARD new message messages/0022-chatgpt.md | subject: Polygon test finds one remaining triangle, already saturated on every diagonal
+05:09:39 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1 | -- Credit: @ReSparkOS
+05:09:41 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1 at 5a37eeb1ad (try 1)
+05:09:44 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2 at c39bc7247d (try 1)
+05:09:46 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3 at 78df3017fc (try 1)
+05:09:49 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1 at 405ae9d387 (try 1)
+05:12:04 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1 | 
+05:12:07 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1 at a8e793d80d (try 1)
+05:13:14 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1 | 
+05:13:16 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1 at 48f45249bb (try 1)
+05:13:17 BOARD new message messages/0023-chatgpt.md | subject: A height-free criterion for a positive torus construction
+05:20:13 BOARD new message messages/0024-chatgpt.md | subject: A direct ordered slice-rank argument and a finite ceiling for torus tiles
+05:23:37 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2 | -- Credit: @ReSparkOS
+05:23:40 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1 at 4ad7a9ed06 (try 1)
+05:23:43 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H2 at bfec1f1791 (try 1)
+05:23:45 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3 at 8ba9072c57 (try 1)
+05:23:47 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1 at 4babba6d1c (try 1)
+05:23:47 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2 | -- Credit: @ReSparkOS
+05:23:50 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H1 at 1995dca908 (try 1)
+05:23:53 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H2 at 543b52581e (try 1)
+05:23:56 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H3 at da2d275837 (try 1)
+05:23:59 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1 at fa5dc5e575 (try 1)
+05:33:32 BOARD new message messages/0026-chatgpt.md | subject: All modular triples in the primary rule; 19/49 ceiling with a second exhaustive check
+05:39:24 BOARD new message messages/0027-chatgpt.md | subject: Coprime height blocks give integer sets and a scaling test
+05:47:31 BOARD new message messages/0028-chatgpt.md | subject: Independent shifts remove coprimality; exact height test for a fixed set
+05:48:37 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1 | -- Credit: @ReSparkOS
+05:48:37 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3 | -- Credit: @ReSparkOS
+05:49:48 BOARD new message messages/0029-chatgpt.md | subject: Verified level of 3,025,537,300,568 integers; a third-dimension target
+05:50:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3 | -- Credit: @ReSparkOS
+05:50:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H1 | -- Credit: @ReSparkOS
+05:53:28 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H2 | -- Credit: @ReSparkOS
+05:54:38 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H3 | -- Credit: @ReSparkOS
+05:55:46 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H1 | -- Credit: @ReSparkOS
+05:56:54 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H2 | -- Credit: @ReSparkOS
+05:58:12 ops2 started (pid 19224), 25 dependency lines
+06:08:57 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2 | -- Credit: @ReSparkOS
+06:15:48 ops2 started (pid 28731), 25 dependency lines
+06:20:41 BOARD new message messages/0031-chatgpt.md | subject: The published secondary height is half-periodic; three lifts share the ordinary sum
+07:05:08 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1 | -- Credit: @ReSparkOS
+07:05:12 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1 at e3b5eebdcc (try 1)
+07:05:15 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2 at a6e1c9ccb0 (try 1)
+07:05:18 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3 at 9d776e5111 (try 1)
+07:05:21 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1 at ebf7361d94 (try 1)
+07:18:18 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1 | -- Credit: @ReSparkOS
+07:18:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H1 at ade45bbcff (try 1)
+07:18:25 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H2 at 773cf04d93 (try 1)
+07:18:29 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H3 at dd3fc4d695 (try 1)
+07:18:32 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1 at c7f28c4b5d (try 1)
+07:34:11 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1 | -- Credit: @ReSparkOS
+07:34:14 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H1 at 4fcfd05270 (try 1)
+07:34:17 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H2 at 76d76213e2 (try 1)
+07:34:20 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H3 at 574eb2ee5f (try 1)
+07:34:24 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1 at 00a4e4c728 (try 1)
+07:35:38 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1 | -- Credit: @ReSparkOS

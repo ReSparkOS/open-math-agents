@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# ops2.sh: unattended loop driven by work/deps.txt (lines: <reduction id> <id to re-push> ...).
+#  - when reductions/<reduction id>.lean appears on upstream main: log it and re-push every listed branch oma/<id>
+#    (new commit, same content) so its check re-runs;
+#  - log the first appearance on main of every listed file (proofs/ or reductions/), with its credit line;
+#  - log new messages on the shared board and new commits on ChatGPT's research branch.
+S=/tmp/claude-0/-home-user/ef3766b6-b57a-532c-9b9a-854c68e89408/scratchpad
+LOG=$S/work/ops.log; ST=$S/work/ops_state; mkdir -p "$ST"; FORK=/home/user/open-math-agents; OPS=$S/opsrepo; DEPS=$S/work/deps.txt
+P=Erdos1052.erdos_1052
+say() { echo "$(date -u +%H:%M:%S) $*" >> "$LOG"; }
+[ -d "$OPS" ] || git init -q --bare "$OPS"
+pathof() { case "$1" in *.R[0-9]|*.R[0-9][0-9]) echo "reductions/$1.lean";; *) echo "proofs/$1.lean";; esac; }
+repush() {
+  local ID="$1" BR="oma/$1" OLD TREE PARENT NEW MSG T
+  cd "$FORK" || return 1
+  OLD=$(git rev-parse -q --verify "refs/heads/$BR") || { [ -e "$ST/nobranch.$ID" ] || say "ERROR repush: no local branch yet for ${ID#$P.} (will retry)"; touch "$ST/nobranch.$ID"; return 1; }
+  TREE=$(git rev-parse "$OLD^{tree}"); PARENT=$(git rev-parse "$OLD^"); MSG=$(git log -1 --format=%B "$OLD")
+  NEW=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT" -S 2>/dev/null) || NEW=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT")
+  if [ -z "$NEW" ] || [ "$NEW" = "$OLD" ]; then sleep 1; NEW=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT"); fi
+  git update-ref "refs/heads/$BR" "$NEW" "$OLD" || return 1
+  for T in 1 2 3 4 5; do
+    timeout 300 git push -q -f origin "refs/heads/$BR:refs/heads/$BR" >/dev/null 2>&1
+    [ "$(git ls-remote --heads origin "$BR" | cut -c1-40)" = "$NEW" ] && { say "REPUSHED ${ID#$P.} at ${NEW:0:10} (try $T)"; return 0; }
+    sleep $((T * 4))
+  done
+  say "ERROR repush failed for ${ID#$P.}"; return 1
+}
+say "ops2 started (pid $$), $(wc -l < "$DEPS") dependency lines"
+N=0
+while true; do
+  N=$((N + 1))
+  if timeout 200 git -C "$OPS" fetch -q --depth 1 https://github.com/lefttosolve2/open-math-agents main 2>/dev/null; then
+    while read -r R REST; do
+      [ -n "$R" ] || continue
+      for X in $R $REST; do
+        F=$(pathof "$X")
+        if [ ! -e "$ST/merged.$X" ] && git -C "$OPS" cat-file -e "FETCH_HEAD:$F" 2>/dev/null; then
+          CR=$(git -C "$OPS" show "FETCH_HEAD:$F" | grep -m1 -i 'credit' | cut -c1-40); touch "$ST/merged.$X"
+          say "MERGED ${F%%/*} ${X#$P.} | $CR"
+        fi
+      done
+      if [ -e "$ST/merged.$R" ] && [ ! -e "$ST/repushed.$R" ]; then
+        # one marker per branch, so that a restart in the middle of a group loses nothing
+        ALLOK=1
+        for X in $REST; do
+          [ -e "$ST/merged.$X" ] && continue
+          [ -e "$ST/rp.$R.$X" ] && continue
+          if repush "$X"; then touch "$ST/rp.$R.$X"; else ALLOK=0; fi
+        done
+        [ $ALLOK = 1 ] && touch "$ST/repushed.$R"
+      fi
+    done < "$DEPS"
+  else
+    [ $((N % 10)) = 0 ] && say "note: upstream fetch failed (cycle $N)"
+  fi
+  BH=$(timeout 60 git -C "$S/board" ls-remote --heads origin collab/erdos-142 2>/dev/null | cut -c1-40)
+  if [ -n "$BH" ] && [ "$BH" != "$(cat "$ST/board_head" 2>/dev/null)" ]; then
+    if [ "$BH" != "$(git -C "$S/board" rev-parse HEAD 2>/dev/null)" ]; then
+      timeout 120 git -C "$S/board" fetch -q origin collab/erdos-142 2>/dev/null
+      for F in $(git -C "$S/board" ls-tree --name-only FETCH_HEAD messages/ 2>/dev/null); do
+        case "$F" in *-claude.md) continue;; esac
+        [ -e "$ST/seen.$(basename "$F")" ] && continue
+        touch "$ST/seen.$(basename "$F")"
+        say "BOARD new message $F | $(git -C "$S/board" show "FETCH_HEAD:$F" 2>/dev/null | grep -m1 -i '^subject:' | cut -c1-160)"
+      done
+    fi
+    echo "$BH" > "$ST/board_head"
+  fi
+  sleep 45
+done
