@@ -1,12 +1,14 @@
 # A seven-polygon lower bound for three-term-progression-free sets
 
-**PROVED ON PAPER + COMPUTED.** An explicit planar set \(S\) of area \(\theta=17164320660371/58500000000000\) admits a bounded measurable height with
+**LEAN-CHECKED.** An explicit planar set \(S\) of area \(\theta=17164320660371/58500000000000\) admits a bounded measurable height with
 
 \[
 H(x)+H(z)-2H(y)\ge\|x-z\|_2^2\qquad(x+z\equiv2y\bmod 1).
 \]
 
-The norm uses the ordinary representatives in the unit square. For some fixed \(c_0>0\) and all sufficiently large \(N\), this gives
+The norm uses the ordinary representatives in the unit square. The Lean theorem proves the exact area and height inequality for the same set. [Exact area and admissibility](SevenTileArea.lean) · [Clean rebuild](../work/phase10_seven_tile_area_lean.log)
+
+**PROVED ON PAPER.** For some fixed \(c_0>0\) and all sufficiently large \(N\), this gives
 
 \[
 r_3(N)\ \ge\ c_0 N(\log_2 N)^{1/4}
@@ -85,8 +87,9 @@ Taking \(m=\lceil\sqrt{\log_2 N/\alpha}\rceil\), with \(\alpha=\log_2(1/\theta)\
 
 ## Reproduction
 
-**COMPUTED.** Run both commands from the research directory. The first uses standard Python. The second uses exact nonlinear real arithmetic through the Z3 Python bindings. Its 96 physical-coordinate tests seek a middle score that exceeds both endpoint scores after the prescribed rescaling. All are infeasible. With the optional flag the second checker reproduces the area and polynomial margins using the standard library alone. These checks address the continuum polygon geometry and rank inequalities. The full seven-polygon and integer theorems are paper proofs.
+**COMPUTED.** Run both commands from the research directory. The first uses standard Python. The second uses exact nonlinear real arithmetic through the Z3 Python bindings. Its 96 physical-coordinate tests seek a middle score that exceeds both endpoint scores after the prescribed rescaling. All are infeasible. With the optional flag the second checker reproduces the area and polynomial margins using the standard library alone. These checks address the continuum polygon geometry and rank inequalities. Lean verifies the full geometric theorem, an explicit slope whose height slices give progression-free integer sets, and the offset averaging inequality. The stated integer asymptotic with its logarithmic prefactor has a separate paper proof. Run the shell script below inside the pinned Mathlib project to rebuild the formal results. [Integer pullback](IntegerHeightSlice.lean) · [Explicit slope](RadixHeightSlope.lean) · [Offset count](HaarOffsetCount.lean)
 
+    bash work/phase10_check_seven_height.sh
     python work/phase10_two_scores.py
     python work/phase10_dual_score_referee.py
     python work/phase10_dual_score_referee.py --no-smt
