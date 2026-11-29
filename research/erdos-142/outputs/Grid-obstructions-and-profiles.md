@@ -54,7 +54,7 @@ $$
 G(3L)\le 6G(L)+3H(L).
 $$
 
-[Lean checks the counting and midpoint implication](GridProfiles.lean) in the theorem named **mixed_block_bound**. Its compatibility hypothesis is exactly what a global progression-free grid supplies for three distinct equally spaced blocks, by adding the local vector equation to $L$ times the block-index equation.
+[Lean checks the full recurrence](GridProfiles.lean) in **grid_mixed_recurrence** for every positive side length. It defines both maxima over finite sets and derives the local compatibility condition from a progression-free grid, by adding the local vector equation to $L$ times the block-index equation. The more general counting step is **mixed_block_bound**.
 
 Let $h_j=1-H(3^j)/G(3^j)$. The recurrence gives $\delta(3^{j+1})\le(1-h_j/3)\delta(3^j)$. Thus **it would suffice to prove** $\sum_{0\le j<J}h_j\ge c\sqrt J$ for all large $J$. Taking products bounds $\delta(3^J)$ by $\exp(-c\sqrt J/3)$. Tiling extends this to all sides, and the interval-grid comparison extends it to the three-term interval problem. A pointwise bound $h_j\ge c/\sqrt j$ for large $j$ would be sufficient but is stronger than this averaged target.
 

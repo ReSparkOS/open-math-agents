@@ -118,4 +118,104 @@ theorem mixed_block_bound (P : ℕ × ℕ → Finset (ℕ × ℕ)) (M H : ℕ) (
     _ = 6*M + 3*H := by omega
 
 #print axioms mixed_block_bound
+
+abbrev Point := ℕ × ℕ
+
+def square (L : ℕ) : Finset Point := Finset.range L ×ˢ Finset.range L
+
+noncomputable def gridMaximum (L : ℕ) : ℕ := addRothNumber (square L)
+
+def Layer (L : ℕ) (X : Finset Point) : Prop := X ⊆ square L ∧ ThreeAPFree (X : Set Point)
+
+def Separated (X Y Z : Finset Point) : Prop :=
+  ∀ x ∈ X, ∀ y ∈ Y, ∀ z ∈ Z, x+z ≠ y+y
+
+def HasLayers (L t : ℕ) : Prop :=
+  ∃ X Y Z : Finset Point, Layer L X ∧ Layer L Y ∧ Layer L Z ∧
+    t ≤ X.card ∧ t ≤ Y.card ∧ t ≤ Z.card ∧ Separated X Y Z
+
+noncomputable def mixedMaximum (L : ℕ) : ℕ := by
+  classical
+  exact Nat.findGreatest (HasLayers L) (gridMaximum L)
+
+private def placeAt (L : ℕ) (b u : Point) : Point := (L*b.1+u.1, L*b.2+u.2)
+
+private def blockOf (L : ℕ) (p : Point) : Point := (p.1/L, p.2/L)
+
+private theorem block_place {L : ℕ} (hL : 0<L) (b u : Point) (hu : u ∈ square L) :
+    blockOf L (placeAt L b u) = b := by
+  obtain ⟨h₁,h₂⟩ := Finset.mem_product.mp hu
+  have u₁ := Finset.mem_range.mp h₁
+  have u₂ := Finset.mem_range.mp h₂
+  apply Prod.ext <;> simp [blockOf, placeAt, Nat.mul_add_div hL,
+    Nat.div_eq_of_lt u₁, Nat.div_eq_of_lt u₂]
+
+private theorem place_midpoint (L : ℕ) {i j k x y z : Point}
+    (ei : i+k=j+j) (ex : x+z=y+y) :
+    placeAt L i x + placeAt L k z = placeAt L j y + placeAt L j y := by
+  obtain ⟨ei₁,ei₂⟩ := Prod.ext_iff.mp ei
+  obtain ⟨ex₁,ex₂⟩ := Prod.ext_iff.mp ex
+  apply Prod.ext
+  · change L*i.1+x.1+(L*k.1+z.1)=L*j.1+y.1+(L*j.1+y.1)
+    change i.1+k.1=j.1+j.1 at ei₁
+    change x.1+z.1=y.1+y.1 at ex₁
+    linear_combination L*ei₁ + ex₁
+  · change L*i.2+x.2+(L*k.2+z.2)=L*j.2+y.2+(L*j.2+y.2)
+    change i.2+k.2=j.2+j.2 at ei₂
+    change x.2+z.2=y.2+y.2 at ex₂
+    linear_combination L*ei₂ + ex₂
+
+/-- G(3L) ≤ 6G(L)+3H(L) for the actual two finite extremal functions. -/
+theorem grid_mixed_recurrence {L : ℕ} (hL : 0 < L) :
+    gridMaximum (3*L) ≤ 6*gridMaximum L + 3*mixedMaximum L := by
+  classical
+  obtain ⟨A, hA, cardA, freeA⟩ := addRothNumber_spec (square (3*L))
+  let P (b : Point) := (square L).filter fun u => placeAt L b u ∈ A
+  have layer (b : Point) : Layer L (P b) := by
+    refine ⟨Finset.filter_subset _ _, ?_⟩
+    intro x hx y hy z hz e
+    have eqn := freeA (Finset.mem_filter.mp hx).2 (Finset.mem_filter.mp hy).2
+      (Finset.mem_filter.mp hz).2 (place_midpoint L (i:=b) (j:=b) (k:=b) rfl e)
+    apply Prod.ext
+    · simpa [placeAt] using congrArg Prod.fst eqn
+    · simpa [placeAt] using congrArg Prod.snd eqn
+  have cap (b : Point) : (P b).card ≤ gridMaximum L :=
+    (layer b).2.le_addRothNumber (layer b).1
+  have cover : A ⊆ tile.biUnion (fun b => (P b).image (placeAt L b)) := by
+    intro p hp
+    obtain ⟨h₁,h₂⟩ := Finset.mem_product.mp (hA hp)
+    have blockMem : blockOf L p ∈ tile := by
+      apply Finset.mem_product.mpr
+      exact ⟨Finset.mem_range.mpr ((Nat.div_lt_iff_lt_mul hL).mpr (Finset.mem_range.mp h₁)),
+        Finset.mem_range.mpr ((Nat.div_lt_iff_lt_mul hL).mpr (Finset.mem_range.mp h₂))⟩
+    let u : Point := (p.1%L, p.2%L)
+    have hu : u ∈ square L := Finset.mem_product.mpr
+      ⟨Finset.mem_range.mpr (Nat.mod_lt _ hL), Finset.mem_range.mpr (Nat.mod_lt _ hL)⟩
+    have recover : placeAt L (blockOf L p) u = p := Prod.ext
+      (Nat.div_add_mod _ _) (Nat.div_add_mod _ _)
+    exact Finset.mem_biUnion.mpr ⟨_, blockMem, Finset.mem_image.mpr
+      ⟨u, Finset.mem_filter.mpr ⟨hu, recover.symm ▸ hp⟩, recover⟩⟩
+  calc
+    gridMaximum (3*L) = A.card := cardA.symm
+    _ ≤ _ := Finset.card_le_card cover
+    _ ≤ _ := Finset.card_biUnion_le
+    _ ≤ ∑ b ∈ tile, (P b).card := Finset.sum_le_sum (fun _ _ => Finset.card_image_le)
+    _ ≤ _ := by
+      apply mixed_block_bound P _ _ (Nat.findGreatest_le _) (fun b _ => cap b)
+      · intro i _ j _ k _ ei ne x hx y hy z hz ex
+        have eqn := freeA (Finset.mem_filter.mp hx).2 (Finset.mem_filter.mp hy).2
+          (Finset.mem_filter.mp hz).2 (place_midpoint L ei ex)
+        apply ne
+        simpa only [block_place hL i x ((layer i).1 hx), block_place hL j y ((layer j).1 hy)]
+          using congrArg (blockOf L) eqn
+      · intro i _ j _ k _ hi hj hk
+        by_contra! no
+        let t := mixedMaximum L + 1
+        have ht : t ≤ gridMaximum L := hi.trans_le (cap i)
+        have layers : HasLayers L t :=
+          ⟨_,_,_,layer i,layer j,layer k,hi,hj,hk,no⟩
+        have bad : t ≤ mixedMaximum L := Nat.le_findGreatest ht layers
+        omega
+
+#print axioms grid_mixed_recurrence
 end GridProfiles
