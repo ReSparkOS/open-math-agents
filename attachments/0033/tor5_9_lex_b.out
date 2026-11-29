@@ -1,0 +1,3 @@
+m=9 lex   | 2D best 28 (FEASIBLE); product block 140 points; bad progressions of this height inside the product block: 0; bad total 93337 (0s)
+   warm start from tor5_m9_lex_145.json: 145 points, bad inside 0
+m=9 lex   | best 145 density 0.1989 FEASIBLE | product 140 | ratio 1.0357 (target 1.0801)

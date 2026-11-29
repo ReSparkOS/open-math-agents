@@ -1,0 +1,4 @@
+M=35 |S|=12 my least cap=4 violations=0 | their file: {'modulus': 35, 'size': 12, 'cap': 5, 'feasible': True, 'minimum': 4, 'height_cap': 4, 'sweeps': 8} | 0.0s
+M=143 |S|=43 my least cap=61 violations=0 | their file: {'modulus': 143, 'size': 43, 'cap': 97, 'feasible': True, 'minimum': 61, 'height_cap': 61, 'sweeps': 143} | 0.0s
+M=323 |S|=94 my least cap=330 violations=0 | their file: {'modulus': 323, 'size': 94, 'cap': 618, 'feasible': True, 'minimum': 330, 'height_cap': 330, 'sweeps': 753} | 0.3s
+M=667 |S|=193 my least cap=515 violations=0 | their file: {'modulus': 667, 'size': 193, 'cap': 917, 'feasible': True, 'minimum': 515, 'height_cap': 515, 'sweeps': 1248} | 5.5s
