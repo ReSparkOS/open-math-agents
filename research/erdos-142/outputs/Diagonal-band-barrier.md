@@ -1,4 +1,30 @@
-# Why sliding the diagonal bands cannot beat 7/24
+# Two endpoint comparisons force a sharp planar area bound
+
+**PROVED ON PAPER + COMPUTED.** The planar construction of Elsholtz, Hunter, Proske and Sauermann approaches area $7/24$. Its proof controls carries by comparing ordinary coordinate sums. Keeping two of those comparisons and the omitted quadrant forces the same area ceiling, even for an arbitrary measurable set and an arbitrary admissible real height. The proof below works when both mixed quadrants occur on any number of the same diagonals. [Published construction, Fact 4.3 and Lemma 4.4](https://arxiv.org/html/2406.12290v1#S4)
+
+## The endpoint theorem
+
+**PROVED ON PAPER.** Let $S$ be a positive-measure Lebesgue-measurable subset of the unit square, viewed in the torus. Write $x=(a_x,b_x)$, $s_x=a_x+b_x$, $t=\operatorname{ess\,inf}_{S}s_x$ and $v=\operatorname{ess\,sup}_{S}s_x$. Assume $S$ supports a height for which distinct endpoints in a modular midpoint triple have sum of heights strictly greater than twice the middle height, and the two occupied points of any equal-double pair have equal height. Suppose the following hold.
+
+1. Almost every point has at least one coordinate $\ge 1/2$.
+2. Almost every point with both coordinates $\ge 1/2$ has $s_x\le t+1/2$.
+3. For almost every pair $(x,z)$ in $S\times S$, if $s_x+s_z<2v-1$, then $a_x+a_z\ge1$.
+
+Then $\mu(S)\le7/24$. This constant is sharp as a supremum. For small fixed positive trimming parameters the published sets have $t=2/3$, $v=17/12$, satisfy these comparisons by Fact 4.3 and the defining polygons, and approach $7/24$ as the trimming vanishes. Their squared-distance heights have cap exponent $1$ when the size parameter is the product of two comparable coprime grid moduli. The upper theorem applies regardless of the height cap.
+
+**PROVED ON PAPER.** Replace $S$ by its points of density one belonging to $S$ and discard null exceptional points in the first two conditions and outside $[t,v]$. Every remaining pair obeys the third condition, including a point paired with itself. Indeed, a violation has two strict inequalities. Small neighborhoods about its endpoints would produce a positive-measure product of violating pairs. The first two conditions give $t\ge1/2$ and $v\le\max(3/2,t+1/2)\le t+1$. At levels above $t+1/2$ only the mixed quadrants can occur, and their ordinary sums are at most $3/2$.
+
+**PROVED ON PAPER.** Fix $t<v'<v$ and put $K'=2v'-1$, $u=K'-t$, $c=t+1/2$. Work with the part of $S$ below $v'$. Start with $u\ge t$. Pair each $t<s<v'-1/2$ with $r=K'-s$ in $(v'-1/2,u)$. These intervals lie below $v'$ because $v'\le t+1$. Each lower level is below $c$ and below $3/2$, so its entire high-first-coordinate allowance is the interval $[1/2,E(s)]$ with $E(s)=\min(s,1)$, up to endpoints. This interval has length at most $1/2$. All its occupied points have first coordinate at least $1/2$, by applying condition 3 to a point twice.
+
+**PROVED ON PAPER.** If the lower section is occupied, let $m$ be the infimum of its first coordinates. At least $m-1/2$ of its allowance is unused. Since $s+r=K'<2v-1$, every first coordinate on the upper section is at least $1-m$. The upper section's entire extra part with first coordinate below $1/2$ therefore has length at most $m-1/2$. If the lower section is empty, choose an occupied level $s_0<s$, which exists by the definition of $t$. Any point there has first coordinate at most $E(s)$, and $s_0+r<K'$. The upper extra part then has length at most $E(s)-1/2$, paid for by the entire empty lower interval. On the upper level the remaining high-first-coordinate part fits the one-mixed-quadrant allowance, including high-high points only below $c$. Thus the sum of the two one-quadrant allowances bounds the two actual section lengths. Reflection preserves level measure, so this inequality can be integrated without any choice of a measurable function $m(s)$.
+
+**PROVED ON PAPER.** On $u<r<v'$ both mixed quadrants can be counted. Admissibility and the circle theorem bound each measurable section by $1/2$. Integration gives precisely the bound $U(t,u)$ defined below. If $u<t$, use both mixed quadrants on all occupied levels up to $v'<t+1/2$ and extend the upper integration endpoint to $t+1/2$. This gives the bound $U(t,t)$. Both parameter choices belong to its certified triangle. Taking $v'\uparrow v$ proves the claim, since a single level has area zero. [Circle theorem](CircleHeightOptimum.lean) · [Exact maximization certificate](../work/phase3-band-envelope.json)
+
+**PROVED ON PAPER.** A quantitative consequence gives a test for a proposed improvement. If its area is $7/24+\eta$, deleting less than $\eta$ area cannot make all three conditions true. Indeed any remaining admissible subset satisfying them has area at most $7/24$. In particular, with the first two conditions in force, any gain requires a positive product measure of endpoint pairs violating the third. Their actual modular middles provide a concrete place to test which height inequalities the construction would still have to satisfy.
+
+**LEAN-CHECKED.** The real-length inequality used on each pair of sections is formalized for arbitrary subsets of the line. It combines the occupied and empty cases by adding a virtual endpoint $E(s)$ to the lower section. Lean reports only propositional extensionality, classical choice and quotient soundness. The integration step and the reduction from the endpoint comparisons are proved above on paper. [Lean source](DiagonalSliceCharge.lean)
+
+## The two-parameter area envelope
 
 **PROVED ON PAPER + COMPUTED.** The supremum of admissible area in the following family is exactly $7/24$. The family permits arbitrary measurable shapes, arbitrary heights and two independent real parameters. Below a chosen diagonal level, the permitted mixed quadrant can even change from one diagonal to the next. Equality in the integrated upper bound requires the published parameter values $t=2/3$ and $u=7/6$.
 
