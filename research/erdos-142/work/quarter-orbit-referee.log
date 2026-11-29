@@ -1,0 +1,4 @@
+d=1 optimum=3 product=3 Bellman_bounds=4 triple_rows=6 witness_cap=1 certified_volume=3/8 squared_volume_over_squared_record=27/56
+d=2 optimum=9 product=9 Bellman_bounds=32 triple_rows=38 witness_cap=3 certified_volume=9/64 squared_volume_over_squared_record=729/3136
+d=3 optimum=27 product=27 Bellman_bounds=1024 triple_rows=249 witness_cap=7 certified_volume=27/512 squared_volume_over_squared_record=19683/175616
+d=4 optimum=82 product=81 Bellman_bounds=524288 triple_rows=1685 witness_cap=15 certified_volume=41/2048 squared_volume_over_squared_record=136161/2458624
