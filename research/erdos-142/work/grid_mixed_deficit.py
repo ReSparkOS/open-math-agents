@@ -8,7 +8,7 @@ import numpy as np
 from grid_row_exchange import direct_free, grid_maximum, large_grids, pair_table, row_masks
 
 
-def separated_triple(side, target, rows, endpoint):
+def separated_triple(side, target, rows, endpoint, *, any_middle=False):
     masks = np.array([sum(r << (i*side) for i, r in enumerate(grid))
                       for grid, size in large_grids(side, rows, endpoint, lambda: target)
                       if size == target], dtype=np.uint32)
@@ -16,7 +16,8 @@ def separated_triple(side, target, rows, endpoint):
     for pos, mask in enumerate(masks):
         left = int(mask)
         right_candidates = masks[pos:]  # End layers may be exchanged.
-        # For each candidate right layer, count the possible unblocked middle sites.
+        # Fix a site in the third layer. Mask every position in the second
+        # layer that would complete a triple with this site and the first layer.
         available = np.zeros(len(right_candidates), dtype=np.uint8)
         allowed_masks = np.zeros(len(right_candidates), dtype=np.uint32)
         for y in range(area):
@@ -28,6 +29,12 @@ def separated_triple(side, target, rows, endpoint):
                     c, d = 2*i-a, 2*j-b
                     if 0 <= c < side and 0 <= d < side:
                         reflected |= 1 << (c*side+d)
+                    if any_middle:
+                        c, d = 2*a-i, 2*b-j
+                        if 0 <= c < side and 0 <= d < side:
+                            reflected |= 1 << (c*side+d)
+                        if (a+i)%2 == 0 and (b+j)%2 == 0:
+                            reflected |= 1 << (((a+i)//2)*side+(b+j)//2)
             clear = (right_candidates & reflected) == 0
             available += clear
             allowed_masks |= clear.astype(np.uint32) << y
