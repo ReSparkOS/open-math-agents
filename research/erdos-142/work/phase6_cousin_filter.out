@@ -1,0 +1,4 @@
+q 24 baseline 166 eligible outside 161 printed one-deletion sites passing 3
+q 24 all filtered one-deletion sites and donors [((2, 23), [(12, 13), (22, 3)]), ((9, 10), [(13, 10)]), ((22, 21), [(22, 1)])]
+q 24 winners by number of eligible additions {0: 24, 1: 2} eligible endpoints [(2, 23)]
+q 36 baseline 375 eligible outside 507 printed one-deletion sites passing 7
