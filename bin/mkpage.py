@@ -56,6 +56,21 @@ known = {}
 try: known = json.load(open(S + '/work/pr_numbers.json'))
 except Exception: pass
 merged = {f[len('merged.' + P):] for f in os.listdir(S + '/work/ops_state') if f.startswith('merged.')}
+# Found 29 Nov 13:00 UTC. (1) Another participant's reduction was merged as <3^7 core>.H4.R2 (#66841, 09:23 UTC): the file
+# on main under that id is theirs, ours (#78238) is a duplicate and the 13 files built on it can never be accepted.
+# (2) The whole 3^7 case was settled by another participant's proof (#63360, 07:19 UTC) and the step our deeper 3^7 work
+# sits under was closed directly (#73700, 12:57 UTC): what is left on that branch is of doubtful value.
+C7 = BASES[0][0]; DEADP = C7 + '.H4.R2'; LEAF332 = 'R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2'
+FOREIGN = {f[len('foreign.' + P):] for f in os.listdir(S + '/work/ops_state') if f.startswith('foreign.')} | {DEADP}
+merged -= FOREIGN
+def is_dead(i): return any(i == f or i.startswith(f + '.') for f in FOREIGN)
+def is_low(i): return i == LEAF332 or i.startswith(C7 + '.')
+def frontier():
+    """where the organisers' merger is: highest pull request number the watcher has seen merged, and when (UTC)"""
+    try:
+        f = S + '/work/ops_state/frontier_max'
+        return int(open(f).read().strip()), int(os.path.getmtime(f))
+    except Exception: return None, None
 data = []
 for i, u in rows:
     pr = pulls.get(heads.get(i, '-')) or known.get(i)
@@ -75,14 +90,19 @@ def parent_of(i):
     if re.search(r'\.R\d+$', i): return re.sub(r'\.H\d+\.R\d+$', '', i)
     return re.sub(r'\.H\d+$', '', i)
 for d in data: d['ready'] = (d['id'] in OTHER) or (parent_of(d['id']) in merged)
+dead = sorted([d for d in data if is_dead(d['id'])], key=lambda d: d['pr'] or 0)
+data = [d for d in data if not is_dead(d['id'])]
 wait = [d for d in data if not d['pr'] and not d['merged']]
 opened = [d for d in data if d['pr'] and not d['merged']]
 done = [d for d in data if d['merged']]
 try: EXTRA_IDS = set(open(S + '/work/extra_ids.txt').read().split())
 except OSError: EXTRA_IDS = set()
-extra = [d for d in wait if d['id'] in EXTRA_IDS]; wait = [d for d in wait if d['id'] not in EXTRA_IDS]
-extra.sort(key=lambda d: (0 if d['ready'] else 1, d['depth'], d['id'].count('.'), d['id']))
-wait.sort(key=lambda d: (0 if d['id'] in OTHER else 1, 0 if d['ready'] else 1, d['depth'], [b for b, _ in BASES].index(next((b for b, _ in BASES if d['id'].startswith(b)), BASES[0][0])), d['id'].count('.'), d['id']))
+# "extra" is now the low-value group (3^7 branch); everything on the two open 3^11 branches is in the main list,
+# earlier batches first, and within a batch a reduction before the proofs that depend on it.
+extra = [d for d in wait if is_low(d['id'])]; wait = [d for d in wait if not is_low(d['id'])]
+extra.sort(key=lambda d: (1 if d['id'] in EXTRA_IDS else 0, 0 if d['ready'] else 1, d['depth'], d['id'].count('.'), d['id']))
+wait.sort(key=lambda d: (1 if d['id'] in EXTRA_IDS else 0, 0 if d['ready'] else 1, d['id'].count('.'), d['depth'], [b for b, _ in BASES].index(next((b for b, _ in BASES if d['id'].startswith(b)), BASES[0][0])), d['id']))
+opened_low = sum(1 for d in opened if is_low(d['id']))
 e = html.escape
 def row(d, n=None):
     tail = d['id'][-22:]
@@ -133,21 +153,28 @@ a.chip { text-decoration: underline; text-underline-offset: 2px; }
 .deadline { border: 1.5px solid var(--wait); border-radius: .5rem; padding: .6rem .8rem; max-width: none; }
 .deadline b { color: var(--wait); }
 .note { border-left: 3px solid var(--wait); padding-left:.8rem; color: var(--muted); font-size:.9rem; }
+section > p a { color: var(--go); text-underline-offset: 2px; }
 @media (max-width: 420px) { .row { grid-template-columns: auto minmax(0,1fr); } .row > .go, .row > .chip { grid-column: 2; justify-self:start; } ul .row > .chip { grid-column: 1 / span 2; } }
 </style>
 <div class="wrap">
 <header style="display:flex;flex-direction:column;gap:.5rem">
 <h1>Pull requests for Erdős problem 1052</h1>
-<p class="lede">Each button opens a prefilled GitHub form. Press <b>Create pull request</b> there and come back. Go top to bottom: the ones marked ready come first, and a reduction comes before the proofs that depend on it. Updated __NOW__.</p>
+<p class="lede">Each button opens a prefilled GitHub form. Press <b>Create pull request</b> there and come back. Go top to bottom; a link does not have to be marked ready to be opened, opening it before the deadline is what counts. Updated __NOW__.</p>
 </header>
 <p class="deadline" id="deadline">Pull requests count only if they are opened before <b>17:00 UTC on Sunday 29 November</b>. Merging can happen later.</p>
-<div class="bar"><div class="w"><b>__W__</b> <span>waiting for your click</span></div><div class="o"><b>__O__</b> <span>opened, in the checker</span></div><div class="d"><b>__D__</b> <span>merged and credited</span></div></div>
-<section><h2>Waiting for your click</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
+<div class="bar"><div class="w"><b>__W__</b> <span>worth opening now</span></div><div class="o"><b>__O__</b> <span>opened, in the checker</span></div><div class="d"><b>__D__</b> <span>merged and credited</span></div></div>
+<section><h2>Changed since you went to sleep</h2>
+<p>Two things happened upstream on the 3^7 branch (one of our three). Neither needs anything from you, but they change which links are worth your time.</p>
+<p><b>The 3^7 case was settled by someone else.</b> Another participant's proof (<a href="https://github.com/lefttosolve2/open-math-agents/pull/63360">#63360</a>, merged 07:19 UTC) rules out the whole case, and at 12:57 UTC the step our deeper 3^7 work sits under was closed directly (<a href="https://github.com/lefttosolve2/open-math-agents/pull/73700">#73700</a>). Our 3^7 proofs that are already merged stay on the public record as accepted; how the organisers weigh work on a case someone else settled is their decision. The 3^7 ones still to open or merge would pass the checker, but may well count for nothing, so they are now at the bottom of this page.</p>
+<p><b>__NDEAD__ pull requests on that branch are rejected for good.</b> A reduction by another participant (<a href="https://github.com/lefttosolve2/open-math-agents/pull/66841">#66841</a>, merged 09:23 UTC) took the same reduction number ours used, so ours is a duplicate and the proofs built on it cannot be accepted. They are listed at the very bottom.</p>
+<p>The two 3^11 branches are untouched: everything in the first list below is on them.</p></section>
+<section><h2>Worth opening now: __W__ links on the two open 3^11 branches</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
 __EXTRASEC__
 <p class="note">A new pull request for a proof whose reduction is not merged yet first shows a red ✗ and a comment saying the step is unknown. That is expected. Leave it open: it is re-pushed automatically when its reduction merges, and checked again.</p>
-<p class="note">Merging is slow at the moment. The organisers' merger takes pull requests oldest first and was at about number 70,400 at 11:00 UTC; yours opened after 09:25 UTC are numbered 78,500 and up, so they are expected to merge from about 16:00 UTC, and anything opened later will merge after the deadline. That still counts.</p>
-<section><h2>Opened, waiting for the checker</h2><ul>__OPEN__</ul></section>
+<p class="note">__MERGENOTE__</p>
+<section><h2>Opened, waiting for the checker</h2>__OPENNOTE__<ul>__OPEN__</ul></section>
 <section><h2>Merged and credited to ReSparkOS</h2><ul>__DONE__</ul></section>
+__DEADSEC__
 </div>
 <script>
 (function(){ var el=document.getElementById('deadline'); if(!el) return; var end=new Date('2026-11-29T17:00:00Z');
@@ -162,13 +189,25 @@ __EXTRASEC__
 </script>
 '''
 empty = '<li class="row"><div class="what" style="grid-column:1/-1"><span class="m">Nothing here right now.</span></div></li>'
-extrasec = ('<section><h2>One more round, if you want it</h2><p class="lede">%d further links, same kind of work. Each proof here is worth the same as the ones above; open them after the list above.</p><ol>%s</ol></section>' % (len(extra), ''.join(row(d, n) for n, d in enumerate(extra, 1)))) if extra else ''
+extrasec = ('<section><h2>Probably not worth your time: %d links on the settled 3^7 branch</h2><p class="lede">The checker would accept these, but the case they belong to is already settled (see the top of the page), so they may count for nothing. Open them only after the list above, if there is time left.</p><ol>%s</ol></section>' % (len(extra), ''.join(row(d, n) for n, d in enumerate(extra, 1)))) if extra else ''
 page = page.replace('__EXTRASEC__', extrasec)
-page = (page.replace('__NOW__', now).replace('__W__', str(len(wait) + len(extra))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))
+deadsec = ('<section><h2>Rejected for good: %d pull requests</h2><p class="lede">Their reduction number was taken by another participant\'s reduction first (see the top of the page). Nothing to do; you can close them on GitHub whenever you like.</p><ul>%s</ul></section>' % (len(dead), ''.join(row(dict(d, merged=False), None).replace(' opened</a>', ' rejected</a>') for d in dead))) if dead else ''
+page = page.replace('__DEADSEC__', deadsec).replace('__NDEAD__', str(len(dead)))
+fr, ft = frontier(); FIRST = 78190
+if fr and fr < FIRST:
+    eta = time.strftime('%H:%M UTC', time.gmtime(time.time() + (FIRST - fr) / 1800.0 * 3600))
+    mergenote = ('Merging is slow at the moment. The organisers\' merger takes pull requests oldest first and was at about number %s at %s, moving about 1,800 numbers an hour; yours opened after 09:25 UTC are numbered %s and up, so they are expected to start merging at about %s, and anything opened later will merge after the deadline. That still counts.'
+                 % (format(fr, ','), time.strftime('%H:%M UTC', time.gmtime(ft)), format(FIRST, ','), eta))
+elif fr:
+    mergenote = 'The organisers\' merger takes pull requests oldest first and has reached yours (it was at about number %s at %s). Each proof still needs its reduction merged first, so they come in waves; anything opened late will merge after the deadline, which still counts.' % (format(fr, ','), time.strftime('%H:%M UTC', time.gmtime(ft)))
+else:
+    mergenote = 'Merging is slow at the moment: the organisers\' merger takes pull requests oldest first and is hours behind. Anything opened late will merge after the deadline, which still counts.'
+page = page.replace('__MERGENOTE__', mergenote).replace('__OPENNOTE__', ('<p class="lede">%d of these are on the settled 3^7 branch and may count for nothing.</p>' % opened_low) if opened_low else '')
+page = (page.replace('__NOW__', now).replace('__W__', str(len(wait))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))
         .replace('__WAITNOTE__', '' if wait else '<p class="lede">You are caught up. New links appear here as soon as their files pass the checker.</p>')
         .replace('__WAIT__', ''.join(row(d, n) for n, d in enumerate(wait, 1)) or empty)
         .replace('__OPEN__', ''.join(row(d) for d in sorted(opened, key=lambda d: d['pr'])) or empty)
         .replace('__DONE__', ''.join(row(d) for d in done) or empty))
 open(S + '/page/pr-queue.html', 'w', encoding='utf-8').write(page)
-print('page: waiting %d, opened %d, merged %d, bytes %d' % (len(wait), len(opened), len(done), len(page)))
+print('page: worth opening %d, low-value %d, opened %d (of which 3^7: %d), merged %d, dead %d, frontier %s, bytes %d' % (len(wait), len(extra), len(opened), opened_low, len(done), len(dead), fr, len(page)))
 for d in wait[:60]: print('  WAIT', d['core'], '|', d['txt'][:70], '| …' + d['id'][-18:])

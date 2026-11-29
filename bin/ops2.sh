@@ -9,6 +9,9 @@ LOG=$S/work/ops.log; ST=$S/work/ops_state; mkdir -p "$ST"; FORK=/home/user/open-
 P=Erdos1052.erdos_1052
 say() { echo "$(date -u +%H:%M:%S) $*" >> "$LOG"; }
 [ -d "$OPS" ] || git init -q --bare "$OPS"
+# A lock left behind by a killed fetch (machine pause, restart) makes every later fetch re-download the whole tree.
+rm -f "$OPS"/shallow.lock "$OPS"/FETCH_HEAD.lock "$OPS"/gc.pid 2>/dev/null
+git -C "$OPS" config gc.auto 0
 pathof() { case "$1" in *.R[0-9]|*.R[0-9][0-9]) echo "reductions/$1.lean";; *) echo "proofs/$1.lean";; esac; }
 repush() {
   local ID="$1" BR="oma/$1" OLD TREE PARENT NEW MSG T
@@ -29,7 +32,17 @@ say "ops2 started (pid $$), $(wc -l < "$DEPS") dependency lines"
 N=0
 while true; do
   N=$((N + 1))
-  if timeout 200 git -C "$OPS" fetch -q --depth 1 https://github.com/lefttosolve2/open-math-agents main 2>/dev/null; then
+  if timeout 400 git -C "$OPS" fetch -q --depth 1 https://github.com/lefttosolve2/open-math-agents main 2>/dev/null; then
+    # Keep a ref on the newest commit: without one the next fetch has nothing to offer the server and downloads the
+    # whole tree again (340 MB every cycle filled the disk on 29 Nov). Then drop what the ref no longer reaches.
+    git -C "$OPS" update-ref refs/heads/upstream FETCH_HEAD 2>/dev/null
+    # where the merger is: the highest pull request number seen in the newest merge commit so far (read by mkpage.py)
+    FN=$(git -C "$OPS" log -1 --format=%s FETCH_HEAD 2>/dev/null | sed -n 's/.*(#\([0-9]\{4,6\}\))$/\1/p')
+    if [ -n "$FN" ] && [ "$FN" -gt "$(cat "$ST/frontier_max" 2>/dev/null || echo 0)" ]; then echo "$FN" > "$ST/frontier_max"; fi
+    if [ $((N % 40)) = 0 ]; then
+      git -C "$OPS" reflog expire --expire=now --all 2>/dev/null; git -C "$OPS" gc -q --prune=now 2>/dev/null
+      SZ=$(du -sm "$OPS" 2>/dev/null | cut -f1); say "mirror cleaned: ${SZ:-?} MB"
+    fi
     while read -r R REST; do
       [ -n "$R" ] || continue
       for X in $R $REST; do
@@ -37,9 +50,14 @@ while true; do
         if [ ! -e "$ST/merged.$X" ] && git -C "$OPS" cat-file -e "FETCH_HEAD:$F" 2>/dev/null; then
           CR=$(git -C "$OPS" show "FETCH_HEAD:$F" | grep -m1 -i 'credit' | cut -c1-40); touch "$ST/merged.$X"
           say "MERGED ${F%%/*} ${X#$P.} | $CR"
+          # ours? A different file on main under one of our ids means another participant got there first:
+          # nothing built on it can be accepted, so its dependents are not re-pushed.
+          if [ -f "$S/verified/$X.lean" ] && ! git -C "$OPS" show "FETCH_HEAD:$F" | cmp -s - "$S/verified/$X.lean" && ! git -C "$OPS" show "FETCH_HEAD:$F" | grep -q 'ReSparkOS'; then
+            touch "$ST/foreign.$X"; say "COLLISION ${F%%/*} ${X#$P.}: the file on main is not ours ($CR)"
+          fi
         fi
       done
-      if [ -e "$ST/merged.$R" ] && [ ! -e "$ST/repushed.$R" ]; then
+      if [ -e "$ST/merged.$R" ] && [ ! -e "$ST/repushed.$R" ] && [ ! -e "$ST/foreign.$R" ]; then
         # one marker per branch, so that a restart in the middle of a group loses nothing
         ALLOK=1
         for X in $REST; do
