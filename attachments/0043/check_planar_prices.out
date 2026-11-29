@@ -1,0 +1,6 @@
+orientation 0: all positions allowed: False, entries with problems: 0
+orientation 1: all positions allowed: True, entries with problems: 0
+allowed positions 1236 (4 x 309 cells)
+obstructions 76 total price 44 max price through one position 1
+=> every admissible subset of the allowed positions misses >= 44; area <= (1236 - 44)/4096 = 149/512
+exact minimum hitting set of the 76 supports: FEASIBLE 47 (bound 1)
