@@ -130,6 +130,8 @@ code { font: .78rem var(--mono); }
 .chip { font-size:.8rem; font-weight:600; color: var(--ok); text-decoration:none; white-space:nowrap; font-variant-numeric: tabular-nums; }
 a.chip { text-decoration: underline; text-underline-offset: 2px; }
 .rdy { color: var(--ok); font-weight: 600; }
+.deadline { border: 1.5px solid var(--wait); border-radius: .5rem; padding: .6rem .8rem; max-width: none; }
+.deadline b { color: var(--wait); }
 .note { border-left: 3px solid var(--wait); padding-left:.8rem; color: var(--muted); font-size:.9rem; }
 @media (max-width: 420px) { .row { grid-template-columns: auto minmax(0,1fr); } .row > .go, .row > .chip { grid-column: 2; justify-self:start; } ul .row > .chip { grid-column: 1 / span 2; } }
 </style>
@@ -138,6 +140,7 @@ a.chip { text-decoration: underline; text-underline-offset: 2px; }
 <h1>Pull requests for Erdős problem 1052</h1>
 <p class="lede">Each button opens a prefilled GitHub form. Press <b>Create pull request</b> there and come back. Go top to bottom: the ones marked ready come first, and a reduction comes before the proofs that depend on it. Updated __NOW__.</p>
 </header>
+<p class="deadline" id="deadline">Pull requests count only if they are opened before <b>17:00 UTC on Sunday 29 November</b>. Merging can happen later.</p>
 <div class="bar"><div class="w"><b>__W__</b> <span>waiting for your click</span></div><div class="o"><b>__O__</b> <span>opened, in the checker</span></div><div class="d"><b>__D__</b> <span>merged and credited</span></div></div>
 <section><h2>Waiting for your click</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
 __EXTRASEC__
@@ -146,6 +149,12 @@ __EXTRASEC__
 <section><h2>Merged and credited to ReSparkOS</h2><ul>__DONE__</ul></section>
 </div>
 <script>
+(function(){ var el=document.getElementById('deadline'); if(!el) return; var end=new Date('2026-11-29T17:00:00Z');
+ function show(){ var ms=end-new Date(); var local=''; try{ local=end.toLocaleString([], {weekday:'long', hour:'numeric', minute:'2-digit'}); }catch(e){}
+  if(ms<=0){ el.innerHTML='The deadline for opening pull requests (17:00 UTC on Sunday 29 November) has passed. Pull requests opened before it can still merge.'; return; }
+  var h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+  el.innerHTML='Pull requests count only if they are opened before <b>'+(local? local+' your time' : '17:00 UTC on Sunday')+'</b> (17:00 UTC). Time left: <b>'+h+' h '+m+' min</b>. Merging can happen later.'; }
+ show(); setInterval(show, 60000); })();
 (function(){ var K='pr-queue-tapped', t={}; try{ t=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
  document.querySelectorAll('.go').forEach(function(a){ var id=a.getAttribute('data-id'), r=a.closest('.row'); if(t[id]) r.classList.add('tapped');
   a.addEventListener('click', function(){ t[id]=1; r.classList.add('tapped'); try{ localStorage.setItem(K, JSON.stringify(t)); }catch(e){} }); }); })();
