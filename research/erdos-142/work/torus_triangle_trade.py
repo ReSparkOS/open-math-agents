@@ -218,6 +218,44 @@ def exchange(cells,base,edges,limit,seconds,conditional=(),caps=()):
     return "gain",chosen,len(live)
 
 
+def global_test(cells,edges,conditional,caps,target,seconds):
+    from pysat.card import CardEnc, EncType
+    from pysat.solvers import Solver
+    import threading
+    clauses=[[-(i+1) for i in e] for e in edges]
+    states={}
+    for a,b,s,t in conditional:
+        state=states.setdefault(s,tuple(len(cells)+4*s+j+1 for j in range(4)))
+        clauses.append([-(a+1),-(b+1),-state[t]])
+    top=len(cells)
+    for state in states.values():
+        clauses.append(list(state))
+        top=max(top,max(state))
+    for bound,weights in caps:
+        lits=[n+1 for n,w in weights.items() for _ in range(w)]
+        if len(lits)>bound:
+            cap=CardEnc.atmost(lits,bound=bound,top_id=top,encoding=EncType.seqcounter)
+            clauses.extend(cap.clauses)
+            top=cap.nv
+    least=CardEnc.atleast(list(range(1,1+len(cells))),bound=target,top_id=top,encoding=EncType.totalizer)
+    with Solver(name="glucose42",bootstrap_with=clauses+least.clauses) as solver:
+        timer=threading.Timer(seconds,solver.interrupt)
+        timer.start()
+        try:
+            sat=solver.solve_limited(expect_interrupt=True)
+        finally:
+            timer.cancel()
+        if sat is not True:
+            return ("infeasible" if sat is False else "timeout"),None,None
+        values=set(solver.get_model())
+    chosen={n for n in range(len(cells)) if n+1 in values}
+    modes={s:next(t for t in range(4) if state[t] in values) for s,state in states.items()}
+    assert len(chosen)>=target and all(not chosen.issuperset(e) for e in edges)
+    assert all(a not in chosen or b not in chosen or modes[s]!=t for a,b,s,t in conditional)
+    assert all(sum(w for n,w in weights.items() if n in chosen)<=bound for bound,weights in caps)
+    return "feasible",sorted(chosen),modes
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mesh",type=int,default=12)
@@ -228,12 +266,16 @@ if __name__=="__main__":
                    help="Use the necessary half-circle bound in place of a secondary height proof")
     from fractions import Fraction
     p.add_argument("--center",type=Fraction,help="Use the squared distance from this sum level as primary height")
+    p.add_argument("--global-target",type=int,help="Search the whole mesh for this many cells")
     args=p.parse_args()
     cells,base,edges,conditional=model(args.mesh,args.flexible or args.section_only,args.center)
     caps=section_caps(cells,args.mesh) if args.section_only else []
     if args.section_only: conditional=()
     print("cells",len(cells),"baseline",len(base),"forbidden pairs/triples",len(edges),
           "conditional pairs",len(conditional),flush=True)
+    if args.global_target is not None:
+        print(global_test(cells,edges,conditional,caps,args.global_target,args.seconds),flush=True)
+        raise SystemExit
     for r in range(1,args.budget+1):
         status,chosen,live=exchange(cells,base,edges,r,args.seconds,conditional,caps)
         print(r,status,"eligible new cells",live,flush=True)
