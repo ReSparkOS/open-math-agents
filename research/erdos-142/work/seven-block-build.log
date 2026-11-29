@@ -1,0 +1,2 @@
+'SevenTorusBlock.strict_on_block' depends on axioms: [propext, Quot.sound]
+'SevenTorusBlock.progression_free_power' depends on axioms: [propext, Classical.choice, Quot.sound]
