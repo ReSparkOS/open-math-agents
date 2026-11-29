@@ -2,7 +2,9 @@
 
 **LEAN-CHECKED.** The largest height-admissible subset of $\mathbb Z/m$ has $\lfloor m/2\rfloor+1$ elements for every $m\ge1$. On the unit circle the largest Lebesgue measure is exactly $1/2$, with no regularity assumption on the height. [Lean source](CircleHeightOptimum.lean) · [Build transcript](../work/phase2-circle-build.log)
 
-**PROVED ON PAPER + COMPUTED.** Take the published 309 centres in $(\mathbb Z/32)^2$, rescaled to the unit torus, with one square cell of side $1/32$ centred on each. Place an independently sized axis-aligned rectangle **centred** in each of those cells, inside its cell. Any admissible union of the rectangles has area at most $149/512=7/24-1/1536$. Empty cells, unequal side lengths and arbitrary real heights are allowed. For independently sized *squares* the certificate gives $591/2048$. The bounds apply after any common translation. The unrestricted planar optimum and the integer-interval record remain open. [Published centres](https://github.com/DasPechCodeWeg/z4-progression-free/blob/3137be316016a802fe0f43aa52c86d6cff32fc07/other_moduli/z32_2_309.json) · [Dual certificate](../work/grid-rectangle-packing.json) · [Independent referee](../work/rectangle_price_referee.py)
+**PROVED ON PAPER + COMPUTED.** Let $W$ be the union of the 309 grid cells of side $1/32$ centred on the published points in $(\mathbb Z/32)^2$. Every measurable admissible planar set $S$ satisfies
+$$\mu(S\cap W)\le149/512=7/24-1/1536.$$
+The same bound holds after any common translation of the pattern. It permits arbitrary shapes, holes and heights. A candidate of area greater than $7/24$ must place more than $1/1536$ of its area outside this footprint. The unrestricted planar optimum and the integer-interval record remain open. [Published grid](https://github.com/DasPechCodeWeg/z4-progression-free/blob/3137be316016a802fe0f43aa52c86d6cff32fc07/other_moduli/z32_2_309.json) · [Dual certificate](../work/grid-measurable-prices.json) · [Independent referee](../work/measurable_price_referee.py)
 
 ## The circle theorem
 
@@ -21,6 +23,12 @@
 **COMPUTED.** For moduli 1 through 16 there are 2,270 labelled minimal obstructions, in 120 rotation/reflection classes. Each class has an integer dual. A separate classifier marked their supersets and verified exact integer primal heights on 150 classes of maximal remaining sets. Together these checks account for all 131,070 subsets. In the catalogue, families distinguish regular cyclic flows, uniform or unequal stationary weights, and the need for tie rows in the chosen certificate. [Catalogue](../work/circle-minimal-duals.jsonl) · [Counts by modulus and family](../work/circle-obstruction-counts.log) · [Referee](../work/circle_obstruction_referee.py)
 
 ## How circle duals price planar area
+
+**PROVED ON PAPER.** Divide the 309 occupied cells into four equal subcells each. Translate a grid of side 64 by one common offset, so that exactly one test point lies in each subcell, outside cell-boundary exceptions of measure zero. In the 1,236 allowed positions, consider each embedded cyclic obstruction in the certificate. Its points cannot all belong to $S$, since summing its midpoint inequalities cancels the heights while requiring a positive gain. Each obstruction therefore covers at least one missing sample. Weight these statements. The total weight is 44 and the total weight through any one subcell is at most one. Thus at least 44 positions are missing, leaving at most 1,192. Integrating the sample count over a fundamental square of offsets gives $1192/64^2=149/512$. This uses measurability only of $S$ and no continuity, boundedness or measurability of its height. The argument also bounds inner measure for arbitrary sets.
+
+**COMPUTED.** There are 38 one-dimensional rules. Each is used twice, on the two parallel refined lines through a coarse row or column. The independent checker expands all 76 into actual coordinates modulo 64, verifies positive integral contradictions and adds the coverage prices with exact fractions. The proof only needs this checker, the JSON certificate and the pinned 309 points. [Search](../work/grid_measurable_pricing.py) · [Prices](../work/grid-measurable-prices.json) · [Checker](../work/measurable_price_referee.py) · [Transcript](../work/measurable-price-referee.log)
+
+**PROVED ON PAPER.** The following earlier rectangle certificate reaches the same area bound for centred rectangles by another argument. Its separate square bound is $591/2048$.
 
 **PROVED ON PAPER.** Put $q=32$. Along a row of centres, consider the two samples at signed displacement $1/(4q)$ from each centre, on the horizontal centreline. Up to translation these are indices $2j,2j+1$ in a cyclic group of order $2q$. A centred rectangle of width greater than $1/(2q)$ and positive height contains both samples in that row. Use vertical samples for columns. A weighted cyclic contradiction on a collection of samples therefore forces **at least one** supporting cell to have at most half the cell side in that direction. Treat an empty rectangle as thin in both directions. One can replace all rectangles by their interiors without changing area.
 
@@ -48,7 +56,7 @@
 
 ## Reproduce
 
-**COMPUTED / LEAN-CHECKED.** Run the following from the research directory with Python 3, NumPy and SciPy, with assertions enabled. The grid script downloads only the pinned public point data. The final rectangle referee uses only the standard library. To verify the existing rectangle certificate directly, run the first and third commands in the rectangle group. The Lean check used version 4.33.1, Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. In that Lake environment invoke the circle wrapper by path and run `lake env lean` on `ModFourAlphabet.lean`.
+**COMPUTED / LEAN-CHECKED.** Run the following from the research directory with Python 3, NumPy and SciPy, with assertions enabled. The grid script downloads only the pinned public point data. The measurable-area and rectangle referees use only the standard library. The first command in the second group fetches the pinned input files. Run the two referee commands directly on the supplied certificates to skip both searches. The Lean check used version 4.33.1, Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. In that Lake environment invoke the circle wrapper by path and run `lake env lean` on `ModFourAlphabet.lean`.
 
 ~~~sh
 python work/circle_obstruction_flows.py work/circle-minimal-duals.jsonl
@@ -59,6 +67,8 @@ python work/plane_line_relaxation.py work/plane-line-relaxation.json
 python work/mod_four_power_witness.py
 
 python work/even_grid_caps.py work/even-grid-caps.jsonl --multiple 64
+python work/grid_measurable_pricing.py work/public-grid-cache/z32_2_309.json work/grid-measurable-prices.json 2
+python work/measurable_price_referee.py work/public-grid-cache/z32_2_309.json work/grid-measurable-prices.json
 python work/grid_rectangle_packing.py work/public-grid-cache/z32_2_309.json work/grid-rectangle-packing.json 150
 python work/rectangle_price_referee.py work/public-grid-cache/z32_2_309.json work/grid-rectangle-packing.json
 python work/grid_box_obstructions.py work/public-grid-cache work/grid-box-obstructions.jsonl
