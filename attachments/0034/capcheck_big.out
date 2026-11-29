@@ -1,0 +1,2 @@
+M=1147 |S|=334 my least cap=2012 violations=0 | their file: {'modulus': 1147, 'size': 334, 'cap': 3668, 'feasible': True, 'minimum': 2012, 'height_cap': 2012, 'sweeps': 4716} | 118.2s
+M=1763 |S|=512 my least cap=2108 violations=0 | their file: {'modulus': 1763, 'size': 512, 'cap': 3877, 'feasible': True, 'minimum': 2108, 'height_cap': 2108, 'sweeps': 5254} | 417.9s
