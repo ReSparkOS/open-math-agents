@@ -1,0 +1,2 @@
+'PacketStepProfile.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketStepProfile.no_other_steps' depends on axioms: [propext, Classical.choice, Quot.sound]

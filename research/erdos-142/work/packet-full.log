@@ -1,0 +1,4 @@
+'LocalPacketClosure.extension_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPacketClosure.every_digit_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPacketClosure.multiplier_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPacketClosure.six_detects' depends on axioms: [propext, Classical.choice, Quot.sound]

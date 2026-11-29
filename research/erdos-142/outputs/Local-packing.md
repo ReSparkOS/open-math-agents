@@ -42,7 +42,16 @@ Choose $d$ large enough for the density Hales–Jewett theorem with alphabet $\{
 
 For any $M\ge1$, choose a largest progression-free $C\subseteq\{0,\ldots,M-1\}$. Iterating the theorem $d$ times gives a passing set $A=19^d C+D_d$. Different high digits give disjoint copies of $D_d$. Any subset taking at least a $\delta$ fraction of $A$ takes that fraction in one copy, and so contains a progression. With $N=19^d M$, $|A|=3^d r_3(M)$, while partition into intervals of length $M$ gives $r_3(N)\le19^d r_3(M)$. Hence $c_\delta=(3/19)^d$ suffices.
 
-Every progression in this example stays inside one fixed high-digit copy. In a midpoint equation, twice any low part is strictly less than $19^d$, so the high digits satisfy the same equation in $C$ and must agree. Within that copy, a midpoint equation holds independently in each low digit. There are five ordered choices per digit: three constant and two nonconstant. Hence the total number of nonconstant triples, with a progression and its reversal counted once, is exactly $r_3(M)(5^d-3^d)/2$. For fixed $\delta$ this is only a constant times $|A|$, even though a progression-free subset must discard more than a $1-\delta$ fraction.
+Every progression in this example stays inside one fixed high-digit copy. In a midpoint equation, twice any low part is strictly less than $19^d$, so the high digits satisfy the same equation in $C$ and must agree. Within that copy, a midpoint equation holds independently in each low digit. There are five ordered choices per digit, three constant and two nonconstant. Hence the total number of nonconstant triples, with a progression and its reversal counted once, is exactly $r_3(M)(5^d-3^d)/2$. For fixed $\delta$ this is only a constant times $|A|$, even though a progression-free subset must discard more than a $1-\delta$ fraction.
+
+The counts can be resolved by individual common difference. Write $u_C(h)=|\{x:x,x+h,x+2h\in C\}|$ for signed integer $h$, including zero. For **any** finite $C$ and $E(C)=19C+\{0,1,2\}$,
+
+$$
+u_{E(C)}(19h)=3u_C(h),\qquad
+u_{E(C)}(19h+1)=u_{E(C)}(19h-1)=u_C(h).
+$$
+
+All other residue classes have zero count. Indeed, the three low digits must be constant, traverse $0,1,2$, or traverse $2,1,0$. Each case determines the high-digit step. Iterating from a progression-free high part gives exactly $(3^d-1)/2$ positive common differences. Each has the form $\sum_{i<d}e_i19^i$ for $e_i\in\{-1,0,1\}$, with exactly $3^{|\{i:e_i=0\}|}|C|$ starts. Thus the high deletion cost can coexist with an explicitly located and counted family of progressions.
 
 The length cutoff is sharp for this conclusion. A set containing any progression $x,x+h,x+2h$ fails the test in the six-site window starting at $x$ with stride $h$ and repeated normalized steps $1,1$, because $9>6+2$. Windows are taken in the integer line, including windows extending beyond the containing interval.
 
@@ -56,6 +65,6 @@ For $L\ge p$, every direction nonzero modulo $p$ has a unique nonzero signed low
 
 Iterating from an extremal $k$-progression-free set and using density Hales–Jewett on $k$ letters now gives the stated examples. With $N=p^dM$, they have size $k^d r_k(M)\ge(k/p)^d r_k(N)$. Each contains exactly $r_k(M)((k+2)^d-k^d)/2$ nonconstant $k$-term progressions up to reversal. To see this, compare consecutive midpoint equations digitwise; $p>2(k-1)$ prevents carries. The high digits form a $k$-term progression in the original set so are constant. Each low digit is constant or traverses the entire alphabet in one of its two orders.
 
-The [Lean file](LocalPacketClosure.lean) verifies base-19 closure, its iteration at every finite depth, and the obstruction to smaller integer multipliers. The density Hales–Jewett deduction, exact progression counts, and extension to $k\ge4$ have written proofs above. An [independent enumeration](../work/short_base19_windows.py) tested 2,977 normalized masks for lengths 7 through 62. A [separate check](../work/packet_progression_counts.py) compared the exact formula with direct counts for three different progression lengths.
+The [Lean proof of the packing tests](LocalPacketClosure.lean) verifies base-19 closure, its iteration at every finite depth, the obstruction to smaller integer multipliers, and detection of every three-term progression at window length six. The [Lean proof of the step counts](PacketStepProfile.lean) verifies the one-step recurrence at each signed common difference and the vanishing of all other residue classes. The density Hales–Jewett deduction, summed counts, and extension to $k\ge4$ have written proofs above. An [independent enumeration](../work/short_base19_windows.py) tested 2,977 normalized masks for lengths 7 through 62. A [separate check](../work/packet_progression_counts.py) compared the exact formula with direct counts for three different progression lengths.
 
 These examples rule out recovering a fixed proportion of progression-free points from the numerical packing tests beginning at length seven, even when every arithmetic window is tested. They do not determine the extremal size of the passing sets or improve the known asymptotic estimates for $r_3(N)$.

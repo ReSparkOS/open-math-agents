@@ -20,10 +20,31 @@ def Fits (C : Set ℤ) (a : ℤ) (s L : ℕ) (I : Finset ℕ) (h : ℕ → ℕ)
     (B : Finset ℕ) : Prop :=
   ∀ b ∈ B, ∀ U ⊆ I, b+U.sum h < L ∧ a+(s:ℤ)*(b+U.sum h : ℕ) ∈ C
 
-def Passes (C : Set ℤ) : Prop :=
-  ∀ (a : ℤ) (s L : ℕ), 0<s → 7≤L → ∀ (I : Finset ℕ) (h : ℕ → ℕ)
+def PassesFrom (minLength : ℕ) (C : Set ℤ) : Prop :=
+  ∀ (a : ℤ) (s L : ℕ), 0<s → minLength≤L → ∀ (I : Finset ℕ) (h : ℕ → ℕ)
     (B : Finset ℕ), (∀ i ∈ I, 0<h i) → Fits C a s L I h B →
     3^I.card * B.card ≤ L+I.sum h
+
+abbrev Passes := PassesFrom 7
+
+/-- A length-six normalized window detects every genuine three-term
+progression, by using the unit step twice. -/
+theorem six_detects {C : Set ℤ} (a : ℤ) (s : ℕ) (hs : 0<s) (first : a ∈ C)
+    (middle : a+(s:ℤ) ∈ C) (last : a+2*(s:ℤ) ∈ C) : ¬ PassesFrom 6 C := by
+  intro claim
+  let I := Finset.range 2
+  have fit : Fits C a s 6 I (fun _ => 1) {0} := by
+    intro b hb U hu
+    obtain rfl := Finset.mem_singleton.mp hb
+    have count : U.card ≤ 2 := (Finset.card_le_card hu).trans_eq (Finset.card_range _)
+    simp only [Finset.sum_const,smul_eq_mul,mul_one,Nat.zero_add]
+    refine ⟨by omega,?_⟩
+    rcases (show U.card=0 ∨ U.card=1 ∨ U.card=2 by omega) with e|e|e
+    · simpa [e] using first
+    · simpa [e] using middle
+    · simpa [e,mul_comm] using last
+  have bound := claim a s 6 hs le_rfl I (fun _ => 1) {0} (fun _ _ => by decide) fit
+  norm_num [I] at bound
 
 private theorem cast_ne {x : ℕ} (h : ¬19∣x) : (x:F)≠0 := by
   intro eqn
@@ -281,4 +302,5 @@ theorem multiplier_sharp : Passes seed ∧ ∀ p, 2≤p → p<19 → ¬ Passes (
 #print axioms extension_passes
 #print axioms every_digit_depth
 #print axioms multiplier_sharp
+#print axioms six_detects
 end LocalPacketClosure
