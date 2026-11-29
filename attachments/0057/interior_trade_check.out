@@ -1,0 +1,17 @@
+baseline S0 (166 sites) admissible: True
+S0 + 3 interior, no deletions: False
+S0 + 3 interior - all five listed deletions: True
+S0 + 3 interior - the four upper-edge sites (fifth restored): True
+  restore (10, 23) as well (only three upper-edge deletions): False
+  restore (11, 22) as well (only three upper-edge deletions): False
+  restore (22, 11) as well (only three upper-edge deletions): False
+  restore (23, 10) as well (only three upper-edge deletions): False
+deletion sets of size 1 (within the five) that make it admissible: []
+deletion sets of size 2 (within the five) that make it admissible: []
+deletion sets of size 3 (within the five) that make it admissible: []
+only [(7, 11), (8, 11)] added: fewest deletions within the five = 3
+only [(7, 11), (9, 10)] added: fewest deletions within the five = 4
+only [(8, 11), (9, 10)] added: fewest deletions within the five = 4
+only (7, 11) added: fewest deletions within the five = 3
+only (8, 11) added: fewest deletions within the five = 2
+only (9, 10) added: fewest deletions within the five = 2
