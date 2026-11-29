@@ -2,13 +2,17 @@
 
 Pass the supplied mask JSON as a filename, or use - for standard input. The
 default replay checks a 114-site deletion set and a matching rational packing
-of violating rows. Use --generate with SciPy to reconstruct the certificate.
+of violating rows. Each packed row is checked throughout the entire open phase
+square by the four corners of its affine residual. Hence every measurable
+subset of the coarse-cell footprint with this fixed height has area at most
+598/2304 by translated-section averaging. Use --generate with SciPy to
+reconstruct the single-phase LP certificate and check its uniformity.
 """
 import argparse
 import json
 import sys
 from fractions import Fraction as F
-from itertools import product
+from itertools import permutations, product
 from math import lcm
 from pathlib import Path
 
@@ -34,6 +38,29 @@ def violating_edges(pts, q, phase):
             if height[i] + height[k] - 2 * height[j] < cost:
                 edges.append(tuple(sorted({i, j, k})))
     return edges
+
+
+def uniform_margin(edge, pts):
+    # Choose an orientation that is a modular row for all common offsets.
+    # For repeated endpoints there are two orientations of a two-site support.
+    orientations = (permutations(edge) if len(edge) == 3 else
+                    ((edge[0], edge[1], edge[0]), (edge[1], edge[0], edge[1])))
+    for i, j, k in orientations:
+        x, y, z = pts[i], pts[j], pts[k]
+        if any((a + c - 2 * b) % 48 for a, b, c in zip(x, y, z)):
+            continue
+        cost = sum((a - c)**2 for a, c in zip(x, z))
+        residuals = []
+        for u, v in product((0, 1), repeat=2):
+            # Heights times 48², extended from inside the indexed subcell.
+            # The terms in (u+v)² and u² cancel between the three heights.
+            def h(p):
+                a, b = p
+                return 3456 * (a + b + u + v)**2 + 6 * (a % 24 + u)**2
+            residuals.append(h(x) + h(z) - 2 * h(y) - cost)
+        if max(residuals) < 0:
+            return -max(residuals)
+    raise AssertionError(f'No uniformly violating orientation for {edge}')
 
 
 def main():
@@ -83,8 +110,10 @@ def main():
     supports = set(edges)
     loads = [0] * len(pts)
     total = 0
+    margins = []
     for weight, *e in cert['packing']:
         assert type(weight) is int and weight > 0 and tuple(e) in supports
+        margins.append(uniform_margin(e, pts))
         total += weight
         for j in e:
             loads[j] += weight
@@ -93,6 +122,8 @@ def main():
         CERTIFICATE.write_text(json.dumps(cert, separators=(',', ':')) + '\n', encoding='utf-8')
     print('minimum deletions: 114; maximum retained: 598; weighted certificate rows:',
           len(cert['packing']), 'common denominator:', d)
+    print('continuum footprint upper bound at fixed height:', F(598, 48**2),
+          'minimum certified corner margin:', F(min(margins), 48**2))
 
 
 if __name__ == '__main__':
