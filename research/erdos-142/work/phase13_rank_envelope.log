@@ -1,0 +1,21 @@
+24 bins; 10 nonempty rectangles; vertical grid 12000000
+certified areas [292748946251/1000000000000,10627842143161/36000000000000] = [0.2927489463,0.2952178373]
+inner excess over eight -2158973/2419200000; certified coefficient < 26625283/10000000 = 2.6625283
+96 bins; 54 nonempty rectangles; vertical grid 12000000
+certified areas [42253555182019/144000000000000,21168440614447/72000000000000] = [0.2934274665,0.2940061196]
+inner excess over eight -41399737/193536000000; certified coefficient < 13300091/5000000 = 2.6600182
+3072 bins; 1867 nonempty rectangles; vertical grid 12000000
+certified areas [676663293740429/2304000000000000,1353461369465233/4608000000000000] = [0.2936906657,0.2937199152]
+inner excess over eight 152620361/3096576000000; certified coefficient < 5318091/2000000 = 2.6590455
+1 tangent/secant subdivisions of each chamber; 7 nonempty cells
+certified rational enclosure [2936606459/10000000000,2938267767/10000000000] = [0.2936606459,0.2938267767]
+inner excess over eight > 910367009/47250000000000; certified coefficient < 6647891/2500000 = 2.6591564
+2 tangent/secant subdivisions of each chamber; 10 nonempty cells
+certified rational enclosure [2936887013/10000000000,1468660537/5000000000] = [0.2936887013,0.2937321074]
+inner excess over eight > 2235984659/47250000000000; certified coefficient < 415477/156250 = 2.6590528
+8 tangent/secant subdivisions of each chamber; 26 nonempty cells
+certified rational enclosure [2936988731/10000000000,734280851/2500000000] = [0.2936988731,0.2937123404]
+inner excess over eight > 2716602209/47250000000000; certified coefficient < 3323769/1250000 = 2.6590152
+1 subdivisions: physical disjointness, all per-cell quadratic minima, and shoelace area floor 2936606459/10000000000 verified
+2 subdivisions: physical disjointness, all per-cell quadratic minima, and shoelace area floor 2936887013/10000000000 verified
+8 subdivisions: physical disjointness, all per-cell quadratic minima, and shoelace area floor 2936988731/10000000000 verified

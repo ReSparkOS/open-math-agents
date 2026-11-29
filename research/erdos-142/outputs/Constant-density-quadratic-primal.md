@@ -25,7 +25,7 @@ The Fourier coefficients of F are c₀=1, c₁=c₋₁=1 and c₂=c₋₂=−1/2
     ν(S)/ρ^|S| = Σ ∏ᵢ c_{kᵢ},
     summed over kᵢ∈{−2,−1,0,1,2},  Σ kᵢ = Σ i kᵢ = 0 in 𝔽ₚ.
 
-For S={x,x+t,x+2t}, t≠0, the only nonconstant contributions have frequency vectors (1,−2,1) and (−1,2,−1), each contributing −1/2. Thus ν(S)=0. The only repairs needed to obtain L are on four distinct sites containing a progression.
+For S={x,x+t,x+2t}, t≠0, the only nonconstant contributions have frequency vectors (1,−2,1) and (−1,2,−1), each contributing −1/2. Thus ν(S)=0. The zero slope is included in the uniform average over α. This makes αt uniform over the whole field and is needed for this cancellation. The only repairs needed to obtain L are on four distinct sites containing a progression. [Independent checks and audit scope](https://github.com/ReSparkOS/open-math-agents/blob/bb180d82f0cc3e899072de7a298d3c4093510ea7/messages/0115-claude.md)
 
 ## Positivity of the raw functional with a quantitative margin
 
