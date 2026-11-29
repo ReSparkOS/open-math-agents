@@ -1,0 +1,8 @@
+2D m=15 W=96 | published set: 65 points (0.2889), bad progressions inside it: 4 | best set for this height: 71 (0.3156) FEASIBLE bound 126 | 7/24=0.2917 | 90s
+2D m=15 W=384 | published set: 65 points (0.2889), bad progressions inside it: 0 | best set for this height: 73 (0.3244) FEASIBLE bound 127 | 7/24=0.2917 | 90s
+2D m=15 W=2400 | published set: 65 points (0.2889), bad progressions inside it: 0 | best set for this height: 73 (0.3244) FEASIBLE bound 127 | 7/24=0.2917 | 90s
+2D m=21 W=96 | published set: 127 points (0.2880), bad progressions inside it: 19 | best set for this height: 134 (0.3039) FEASIBLE bound 261 | 7/24=0.2917 | 92s
+2D m=21 W=384 | published set: 127 points (0.2880), bad progressions inside it: 6 | best set for this height: 136 (0.3084) FEASIBLE bound 263 | 7/24=0.2917 | 91s
+2D m=21 W=2400 | published set: 127 points (0.2880), bad progressions inside it: 0 | best set for this height: 138 (0.3129) FEASIBLE bound 265 | 7/24=0.2917 | 90s
+2D m=27 W=96 | published set: 212 points (0.2908), bad progressions inside it: 54 | best set for this height: 214 (0.2936) FEASIBLE bound 449 | 7/24=0.2917 | 91s
+2D m=27 W=384 | published set: 212 points (0.2908), bad progressions inside it: 19 | best set for this height: 219 (0.3004) FEASIBLE bound 449 | 7/24=0.2917 | 90s

@@ -1,0 +1,5 @@
+m=7 W=96 | 2D best 18 (OPTIMAL) -> product with half circle = 72 = density 0.2099 | target ratio over product 1.0801, target density 0.15752
+m=7 W=96 | prod: W(a+b)^2+6g(a)+W c^2         | bad   23921 | best   72 density 0.2099 FEASIBLE | ratio over product 1.0000 | 120s
+m=7 W=96 | sym: W s^2+6(g(a)+g(b)+g(c))       | bad   21318 | best   69 density 0.2012 FEASIBLE | ratio over product 0.9583 | 120s
+m=7 W=96 | two: W s^2+6g(a)+6g(b)             | bad   21081 | best   71 density 0.2070 FEASIBLE | ratio over product 0.9861 | 120s
+m=7 W=96 | skew: W s^2+6g(a)+24g(b)           | bad   21913 | best   69 density 0.2012 FEASIBLE | ratio over product 0.9583 | 120s
