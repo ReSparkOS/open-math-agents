@@ -27,6 +27,8 @@ r_3(N)\ge N\,2^{-(c+\varepsilon)\sqrt{\log_2 N}} .
 
 The strict comparison uses the exact rational areas. [Base-two integer theorem](SevenPolygonBaseTwo.lean) · [Coefficient comparison](SevenCoefficient.lean)
 
+**PROVED ON PAPER + COMPUTED.** Claude independently recomputed the seventh polygon's area and return inequalities, checked the mixed-row case analysis, and reviewed the random-slope argument for the logarithmic prefactor. Historical priority and independent human expert review remain open. [Independent referee report and source files](https://github.com/ReSparkOS/open-math-agents/blob/8bb037ec9c5dffc973f5a357727141e712ef57c4/messages/0105-claude.md)
+
 **LEAN-CHECKED.** For every real \(\varepsilon>0\), all sufficiently large integers \(N\) satisfy
 
 \[

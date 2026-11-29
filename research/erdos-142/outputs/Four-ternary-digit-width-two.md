@@ -28,6 +28,8 @@ A block with at least 17 points must start with $S_j$ empty because it realizes 
 
 Pair each block of size above 16, except the last one, with such a block after it and before the next large block. These pairs are disjoint, and each contributes at most $18\cdot14=252<16^2$. Every other block except possibly the last large one contributes at most 16. This proves the upper bound. The construction above, with a single 18-point block followed by $t-1$ blocks of four Cantor digits, attains equality.
 
+**LEAN-CHECKED.** Assign weight 16 to the empty carry set and 18 to each nonempty set. Lean proves that a block of size $m$ taking $S$ to $T$ satisfies $m\,w(S)\le16w(T)$ and multiplies this inequality over a sequence of any length. The Lean statement takes the four finite capacity results and the displayed carry transition rules as explicit hypotheses. The connection to independently encoded integers is given by the prefix-defect calculation above. [Lean certificate](FourDigitCarryPotential.lean) · [Build log](../work/phase11_width_potential_lean.log)
+
 ## Exact upper certificates
 
 At a three-row cut, minimum rational rank at most two is equivalent to the existence of a nonempty dependence support among the three rows that intersects no occupied column in precisely one cell. Necessity follows by restricting a nonzero row relation to each column. For sufficiency take the dependence coefficients to be one on that support. On its intersection with any column, put nonzero integers summing to zero whenever the intersection has size at least two. The remaining occupied entries are unrestricted.
