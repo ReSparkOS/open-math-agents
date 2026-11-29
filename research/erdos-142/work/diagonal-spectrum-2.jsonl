@@ -1,0 +1,8 @@
+{"digits": 2, "model": "unordered", "degree": 12, "dimension": 9, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 11, "dimension": 9, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 10, "dimension": 9, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 9, "dimension": 9, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 8, "dimension": 8, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 7, "dimension": 4, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 6, "dimension": 1, "active": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"digits": 2, "model": "unordered", "degree": 5, "dimension": 0, "active": []}

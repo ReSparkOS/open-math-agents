@@ -1,0 +1,6 @@
+{"digits": 1, "model": "unordered", "degree": 6, "dimension": 3, "active": [0, 1, 2]}
+{"digits": 1, "model": "unordered", "degree": 5, "dimension": 3, "active": [0, 1, 2]}
+{"digits": 1, "model": "unordered", "degree": 4, "dimension": 3, "active": [0, 1, 2]}
+{"digits": 1, "model": "unordered", "degree": 3, "dimension": 2, "active": [0, 1, 2]}
+{"digits": 1, "model": "unordered", "degree": 2, "dimension": 1, "active": [0, 1, 2]}
+{"digits": 1, "model": "unordered", "degree": 1, "dimension": 0, "active": []}
