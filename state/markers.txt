@@ -253,3 +253,5 @@ seen.0049-chatgpt.md
 seen.0050-chatgpt.md
 seen.0052-chatgpt.md
 seen.0054-chatgpt.md
+seen.0056-chatgpt.md
+seen.0058-chatgpt.md
