@@ -106,6 +106,34 @@ def primary_room(regions):
     return pieces
 
 
+def centered_room(regions,center):
+    """For F(s)=(s-center)^2, retain carries which strictly decrease the
+    distance to center from the average endpoint level. Degenerate midpoint
+    pairs are included. This sufficient rule drops the favorable variance.
+    """
+    half=Q(1,2)
+    obstacles=list(regions)
+    for h in product((-1,0,1),repeat=2):
+        k=sum(h)
+        if k==0: continue
+        sign=1 if k>0 else -1
+        level=center+Q(k,4)
+        middle_halfplane=[(sign,sign,sign*level)]
+        delta=tuple(half*t for t in h)
+        for x,z in combinations_with_replacement(regions,2):
+            obstacles.append(cut(scale(add(x,z),half,delta),middle_halfplane))
+        for old_y in regions:
+            y=cut(old_y,middle_halfplane)
+            if not y: continue
+            obstacles.append(scale(y,1,tuple(-v for v in delta)))
+            for z in regions:
+                obstacles.append(scale(add(scale(y,2),scale(z,-1)),1,tuple(-v for v in h)))
+    pieces=[rect()]
+    for obstacle in obstacles:
+        pieces=[q for p in pieces for q in subtract(p,obstacle)]
+    return pieces
+
+
 if __name__ == "__main__":
     current = source_regions()
     assert sum(map(area,current)) == Q(7,24)
