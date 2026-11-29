@@ -1,0 +1,97 @@
+catalogue 8742384 highZero 217728
+through 10 reps 10369 partners
+through 20 reps 19368 partners
+through 30 reps 29047 partners
+through 40 reps 40571 partners
+through 50 reps 51992 partners
+through 60 reps 59300 partners
+through 70 reps 68070 partners
+through 80 reps 76510 partners
+Partner count 84268  H sizes 1:84268
+Deficient second candidate checks 3492046; no witness
+Decision nodes 779217
+Large second 1000 partners, 176728 full tests, seconds 0.917656
+Large second 2000 partners, 301904 full tests, seconds 1.77575
+Large second 3000 partners, 453614 full tests, seconds 2.66438
+Large second 4000 partners, 558416 full tests, seconds 3.50497
+Large second 5000 partners, 700036 full tests, seconds 4.39245
+Large second 6000 partners, 880828 full tests, seconds 5.31767
+Large second 7000 partners, 1057524 full tests, seconds 6.23651
+Large second 8000 partners, 1205535 full tests, seconds 7.11667
+Large second 9000 partners, 1350562 full tests, seconds 8.00428
+Large second 10000 partners, 1542184 full tests, seconds 8.95608
+Large second 11000 partners, 1738058 full tests, seconds 9.9089
+Large second 12000 partners, 1833190 full tests, seconds 10.7401
+Large second 13000 partners, 1990568 full tests, seconds 11.6443
+Large second 14000 partners, 2079882 full tests, seconds 12.4546
+Large second 15000 partners, 2159040 full tests, seconds 13.2627
+Large second 16000 partners, 2257967 full tests, seconds 14.0882
+Large second 17000 partners, 2433707 full tests, seconds 15.001
+Large second 18000 partners, 2614543 full tests, seconds 15.9186
+Large second 19000 partners, 2711744 full tests, seconds 16.7455
+Large second 20000 partners, 2858893 full tests, seconds 17.6372
+Large second 21000 partners, 2960936 full tests, seconds 18.5543
+Large second 22000 partners, 3048176 full tests, seconds 19.3897
+Large second 23000 partners, 3136923 full tests, seconds 20.2122
+Large second 24000 partners, 3226285 full tests, seconds 21.0316
+Large second 25000 partners, 3311464 full tests, seconds 21.8447
+Large second 26000 partners, 3397263 full tests, seconds 22.6595
+Large second 27000 partners, 3479937 full tests, seconds 23.4681
+Large second 28000 partners, 3621432 full tests, seconds 24.3389
+Large second 29000 partners, 3718102 full tests, seconds 25.1672
+Large second 30000 partners, 3904518 full tests, seconds 26.0899
+Large second 31000 partners, 3994829 full tests, seconds 26.9069
+Large second 32000 partners, 4091456 full tests, seconds 27.7377
+Large second 33000 partners, 4180674 full tests, seconds 28.555
+Large second 34000 partners, 4266388 full tests, seconds 29.3649
+Large second 35000 partners, 4356233 full tests, seconds 30.1822
+Large second 36000 partners, 4443757 full tests, seconds 30.992
+Large second 37000 partners, 4529244 full tests, seconds 31.8056
+Large second 38000 partners, 4645669 full tests, seconds 32.6585
+Large second 39000 partners, 4822567 full tests, seconds 33.5757
+Large second 40000 partners, 4997371 full tests, seconds 34.4994
+Large second 41000 partners, 5182061 full tests, seconds 35.4205
+Large second 42000 partners, 5321669 full tests, seconds 36.2915
+Large second 43000 partners, 5405168 full tests, seconds 37.1049
+Large second 44000 partners, 5492155 full tests, seconds 37.9212
+Large second 45000 partners, 5597161 full tests, seconds 38.7537
+Large second 46000 partners, 5777721 full tests, seconds 39.6774
+Large second 47000 partners, 5863576 full tests, seconds 40.493
+Large second 48000 partners, 5950166 full tests, seconds 41.3603
+Large second 49000 partners, 6035648 full tests, seconds 42.1778
+Large second 50000 partners, 6117893 full tests, seconds 42.982
+Large second 51000 partners, 6199302 full tests, seconds 43.7868
+Large second 52000 partners, 6289823 full tests, seconds 44.6064
+Large second 53000 partners, 6463508 full tests, seconds 45.5292
+Large second 54000 partners, 6549212 full tests, seconds 46.3444
+Large second 55000 partners, 6636884 full tests, seconds 47.1731
+Large second 56000 partners, 6722258 full tests, seconds 47.9857
+Large second 57000 partners, 6807386 full tests, seconds 48.7992
+Large second 58000 partners, 6897845 full tests, seconds 49.6175
+Large second 59000 partners, 6983487 full tests, seconds 50.4275
+Large second 60000 partners, 7129845 full tests, seconds 51.3264
+Large second 61000 partners, 7302651 full tests, seconds 52.2424
+Large second 62000 partners, 7387284 full tests, seconds 53.0544
+Large second 63000 partners, 7477637 full tests, seconds 53.8714
+Large second 64000 partners, 7565031 full tests, seconds 54.6822
+Large second 65000 partners, 7654512 full tests, seconds 55.492
+Large second 66000 partners, 7736907 full tests, seconds 56.3006
+Large second 67000 partners, 7821997 full tests, seconds 57.1159
+Large second 68000 partners, 7911534 full tests, seconds 57.9306
+Large second 69000 partners, 7999325 full tests, seconds 58.744
+Large second 70000 partners, 8086556 full tests, seconds 59.5565
+Large second 71000 partners, 8179219 full tests, seconds 60.3761
+Large second 72000 partners, 8269216 full tests, seconds 61.1965
+Large second 73000 partners, 8356532 full tests, seconds 62.0115
+Large second 74000 partners, 8444131 full tests, seconds 62.8244
+Large second 75000 partners, 8526402 full tests, seconds 63.6333
+Large second 76000 partners, 8609055 full tests, seconds 64.439
+Large second 77000 partners, 8695662 full tests, seconds 65.2615
+Large second 78000 partners, 8782743 full tests, seconds 66.078
+Large second 79000 partners, 8871392 full tests, seconds 66.8939
+Large second 80000 partners, 8958509 full tests, seconds 67.7076
+Large second 81000 partners, 9048705 full tests, seconds 68.5267
+Large second 82000 partners, 9134619 full tests, seconds 69.3362
+Large second 83000 partners, 9221598 full tests, seconds 70.1522
+Large second 84000 partners, 9310139 full tests, seconds 70.9631
+Large second finished 84268 of 84268 partners, checks 9335721
