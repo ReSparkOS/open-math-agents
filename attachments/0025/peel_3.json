@@ -1,0 +1,1 @@
+{"m": 3, "status": "OPTIMAL", "size": 4, "bound": 4.0, "witness_ok": true, "seconds": 0.0, "triples": 36, "set": [[0, 0], [0, 1], [1, 1], [1, 2]], "order": [[0, 1], [1, 1], [1, 2], [0, 0]]}
