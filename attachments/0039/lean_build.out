@@ -1,0 +1,4 @@
+'ConvexTorusBarrier.chain_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexTorusBarrier.quasiconvex_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexTorusBarrier.exists_height_iff_packs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexTorusBarrier.measure_le_fundamental_domain' depends on axioms: [propext, Classical.choice, Quot.sound]

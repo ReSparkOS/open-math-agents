@@ -1,0 +1,6 @@
+Z/17  subsets of size 10 tested up to symmetry:     600   admissible: 0   => maximum is 9
+Z/18  subsets of size 11 tested up to symmetry:     912   admissible: 0   => maximum is 10
+Z/19  subsets of size 11 tested up to symmetry:    2052   admissible: 0   => maximum is 10
+Z/20  subsets of size 12 tested up to symmetry:    3260   admissible: 0   => maximum is 11
+Z/21  subsets of size 12 tested up to symmetry:    7105   admissible: 0   => maximum is 11
+Z/22  subsets of size 13 tested up to symmetry:   11410   admissible: 0   => maximum is 12

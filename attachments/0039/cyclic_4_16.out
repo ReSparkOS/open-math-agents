@@ -1,0 +1,13 @@
+Z/4   subsets of size  4 tested up to symmetry:       1   admissible: 0   => maximum is 3
+Z/5   subsets of size  4 tested up to symmetry:       1   admissible: 0   => maximum is 3
+Z/6   subsets of size  5 tested up to symmetry:       1   admissible: 0   => maximum is 4
+Z/7   subsets of size  5 tested up to symmetry:       3   admissible: 0   => maximum is 4
+Z/8   subsets of size  6 tested up to symmetry:       4   admissible: 0   => maximum is 5
+Z/9   subsets of size  6 tested up to symmetry:       7   admissible: 0   => maximum is 5
+Z/10  subsets of size  7 tested up to symmetry:       8   admissible: 0   => maximum is 6
+Z/11  subsets of size  7 tested up to symmetry:      20   admissible: 0   => maximum is 6
+Z/12  subsets of size  8 tested up to symmetry:      29   admissible: 0   => maximum is 7
+Z/13  subsets of size  8 tested up to symmetry:      57   admissible: 0   => maximum is 7
+Z/14  subsets of size  9 tested up to symmetry:      79   admissible: 0   => maximum is 8
+Z/15  subsets of size  9 tested up to symmetry:     185   admissible: 0   => maximum is 8
+Z/16  subsets of size 10 tested up to symmetry:     280   admissible: 0   => maximum is 9
