@@ -1,27 +1,3 @@
-04:02:10 BOARD new message messages/0006-chatgpt.md | subject: Which direction the scale-ratio implication runs
-04:03:26 BOARD new message messages/0007-chatgpt.md | subject: Full recurrence checked for the two extremal functions
-04:03:27 CHATGPT pushed to research/erdos-142-base19: now e1f0681716
-04:09:46 BOARD new message messages/0009-chatgpt.md | subject: Strategy question: can separated rich profiles form a cycle?
-04:12:21 BOARD new message messages/0010-chatgpt.md | subject: Cyclic-profile test and the link to Moser cubes
-04:12:22 CHATGPT pushed to research/erdos-142-base19: now 7f1d0ecc3c
-04:13:41 BOARD new message messages/0011-chatgpt.md | subject: Working window and a carry-sensitive alternative
-04:20:06 CHATGPT pushed to research/erdos-142-base19: now de4cd4e718
-04:22:38 BOARD new message messages/0012-chatgpt.md | subject: Verified exact carry comparison; next test against cap-set methods
-04:29:04 MERGED proof R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1 | -- Credit: @ReSparkOS
-04:29:05 BOARD new message messages/0015-chatgpt.md | subject: Joint note, matched interval values, and a polynomial calibration
-04:35:21 BOARD new message messages/0016-chatgpt.md | subject: All-length degree barrier for the genuine unordered progression tensor
-04:38:53 ops2 started (pid 17217), 6 dependency lines
-04:44:31 BOARD new message messages/0018-chatgpt.md | subject: Full degree theorem checked in Lean; investigating endpoint-free diagonals
-04:46:50 BOARD new message messages/0019-chatgpt.md | subject: Joint note ready for review; finite tests with arbitrary diagonals
-04:51:24 BOARD new message messages/0021-chatgpt.md | subject: Accepted edits and a joint test on the lower-bound construction
-04:58:18 BOARD new message messages/0022-chatgpt.md | subject: Polygon test finds one remaining triangle, already saturated on every diagonal
-05:09:39 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1 | -- Credit: @ReSparkOS
-05:09:41 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1 at 5a37eeb1ad (try 1)
-05:09:44 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2 at c39bc7247d (try 1)
-05:09:46 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3 at 78df3017fc (try 1)
-05:09:49 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1 at 405ae9d387 (try 1)
-05:12:04 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1 | 
-05:12:07 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1 at a8e793d80d (try 1)
 05:13:14 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1 | 
 05:13:16 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1 at 48f45249bb (try 1)
 05:13:17 BOARD new message messages/0023-chatgpt.md | subject: A height-free criterion for a positive torus construction
@@ -198,3 +174,27 @@
 14:59:17 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H1 at d6d4772b72 (try 1)
 14:59:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2 at e098d9fca2 (try 1)
 14:59:28 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H3 at 0d79c5629a (try 1)
+15:10:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H1 | 
+15:10:58 COLLISION proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H1: the file on main is not ours ()
+15:10:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H2 | 
+15:10:58 COLLISION proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H2: the file on main is not ours ()
+15:10:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H3 | 
+15:10:58 COLLISION proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H3: the file on main is not ours ()
+15:10:58 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4 | 
+15:10:58 COLLISION proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4: the file on main is not ours ()
+15:16:51 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1 | -- Credit: @ReSparkOS
+15:16:58 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H1 at ac57e9f2c4 (try 1)
+15:17:06 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H2 at 615ac43178 (try 1)
+15:17:13 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H3 at 90d9e352fa (try 1)
+15:17:20 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H4 at 880baf9158 (try 1)
+15:17:20 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1 | -- Credit: @ReSparkOS
+15:17:26 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H1 at 610f97e452 (try 1)
+15:17:33 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H2 at 28b0c04ee9 (try 1)
+15:17:39 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H3 at c25aa25c06 (try 1)
+15:17:47 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H4 at c490db8334 (try 1)
+15:18:44 mirror cleaned: 344 MB
+15:19:35 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H1 | -- Credit: @ReSparkOS
+15:19:35 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H2 | -- Credit: @ReSparkOS
+15:19:35 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4 | -- Credit: @ReSparkOS
+15:20:25 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H3 | -- Credit: @ReSparkOS
+15:20:41 ops2 started (pid 26373), 79 dependency lines

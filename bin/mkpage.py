@@ -147,6 +147,9 @@ code { font: .78rem var(--mono); }
 .row.tapped { background: var(--tap); }
 .row.tapped .go { background: transparent; color: var(--go); box-shadow: inset 0 0 0 1.5px var(--go); }
 .row.tapped .go::after { content: " again"; }
+.row.retry { box-shadow: inset 4px 0 0 var(--wait); }
+.row.retry .go::after { content: " (retry)"; }
+#retrynote { display:none; margin:.25rem 0 .75rem; padding:.6rem .8rem; border-radius:10px; border:1.5px solid var(--wait); color:var(--wait); font-weight:600; }
 .chip { font-size:.8rem; font-weight:600; color: var(--ok); text-decoration:none; white-space:nowrap; font-variant-numeric: tabular-nums; }
 a.chip { text-decoration: underline; text-underline-offset: 2px; }
 .rdy { color: var(--ok); font-weight: 600; }
@@ -163,7 +166,7 @@ section > p a { color: var(--go); text-underline-offset: 2px; }
 </header>
 <p class="deadline" id="deadline">Pull requests count only if they are opened before <b>17:00 UTC on Sunday 29 November</b>. Merging can happen later.</p>
 <div class="bar"><div class="w"><b>__W__</b> <span>worth opening now</span></div><div class="o"><b>__O__</b> <span>opened, in the checker</span></div><div class="d"><b>__D__</b> <span>merged and credited</span></div></div>
-<section><h2>Worth opening now: __W__ links on the two open 3^11 branches</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
+<section><h2>Worth opening now: __W__ links on the two open 3^11 branches</h2>__WAITNOTE__<p class="lede">If GitHub shows a unicorn or a server error, refresh that tab instead of moving on, and open one link at a time. Reload this page now and then: it shows only what GitHub has really created.</p><p id="retrynote"></p><ol>__WAIT__</ol></section>
 <section><h2>What changed upstream today</h2>
 <p>Two things happened upstream on the 3^7 branch (one of our three). Neither needs anything from you, but they change which links are worth your time.</p>
 <p><b>The 3^7 case was settled by someone else.</b> Another participant's proof (<a href="https://github.com/lefttosolve2/open-math-agents/pull/63360">#63360</a>, merged 07:19 UTC) rules out the whole case, and at 12:57 UTC the step our deeper 3^7 work sits under was closed directly (<a href="https://github.com/lefttosolve2/open-math-agents/pull/73700">#73700</a>). Our 3^7 proofs that are already merged stay on the public record as accepted; how the organisers weigh work on a case someone else settled is their decision. The 3^7 ones still to open or merge would pass the checker, but may well count for nothing, so they were listed last.</p>
@@ -183,9 +186,13 @@ __DEADSEC__
   var h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
   el.innerHTML='Pull requests count only if they are opened before <b>'+(local? local+' your time' : '17:00 UTC on Sunday')+'</b> (17:00 UTC). Time left: <b>'+h+' h '+m+' min</b>. Merging can happen later.'; }
  show(); setInterval(show, 60000); })();
-(function(){ var K='pr-queue-tapped', t={}; try{ t=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
- document.querySelectorAll('.go').forEach(function(a){ var id=a.getAttribute('data-id'), r=a.closest('.row'); if(t[id]) r.classList.add('tapped');
-  a.addEventListener('click', function(){ t[id]=1; r.classList.add('tapped'); try{ localStorage.setItem(K, JSON.stringify(t)); }catch(e){} }); }); })();
+(function(){ var K='pr-queue-tapped', B=__BUILT__, t={}; try{ t=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
+ /* a link still listed here was not a pull request when this page was built: if it was tapped more than 90 s before that, GitHub never created it */
+ document.querySelectorAll('.go').forEach(function(a){ var id=a.getAttribute('data-id'), r=a.closest('.row');
+  if(t[id]){ if(t[id] < B - 90000){ r.classList.add('retry'); } else { r.classList.add('tapped'); } }
+  a.addEventListener('click', function(){ t[id]=Date.now(); r.classList.remove('retry'); r.classList.add('tapped'); try{ localStorage.setItem(K, JSON.stringify(t)); }catch(e){} }); });
+ var n=document.querySelectorAll('.row.retry').length, box=document.getElementById('retrynote');
+ if(n && box){ box.textContent = n + (n===1 ? ' link you tapped was' : ' links you tapped were') + ' not created by GitHub (its page timed out). They are marked "retry" below.'; box.style.display='block'; } })();
 </script>
 '''
 empty = '<li class="row"><div class="what" style="grid-column:1/-1"><span class="m">Nothing here right now.</span></div></li>'
@@ -222,6 +229,7 @@ elif fr:
                  % (format(fr, ','), hhmm(ft), rnd(rate), late))
 else:
     mergenote = 'Merging is slow at the moment: the organisers\' checker takes pull requests oldest first and is hours behind. Anything opened late will merge after the deadline; the event rules count pull requests opened before the end even when they merge later.'
+page = page.replace('__BUILT__', str(int(time.time() * 1000)))
 page = page.replace('__MERGENOTE__', mergenote).replace('__OPENNOTE__', ('<p class="lede">%d of these are on the settled 3^7 branch and may count for nothing.</p>' % opened_low) if opened_low else '')
 page = (page.replace('__NOW__', now).replace('__W__', str(len(wait))).replace('__O__', str(len(opened))).replace('__D__', str(len(done)))
         .replace('__WAITNOTE__', ('<p class="lede">A new batch, checked and pushed at 15:07 UTC: classes that had only been used on the settled 3^7 branch, now proved on the two open 3^11 branches. Go top to bottom: the reductions come first because the proofs below them depend on them. Each class proof is worth one point once merged.</p>' if any('.R1.H4.R1.H4.R2' in d['id'] or '.R1.H4.R1.H4.R3' in d['id'] for d in wait) else '') if wait else '<p class="lede">You are caught up: every link has been opened. Nothing more to click.</p>')
