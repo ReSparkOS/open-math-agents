@@ -1,0 +1,6 @@
+N=81, density=2/9, Fourier-square density=7/27, ordinary step 3 residue=0 density=8/27
+N=27, density=8/27, Fourier-square density=10/27, ordinary step 3 residue=0 density=4/9
+N=9, density=4/9, Fourier-square density=5/9, ordinary step 3 residue=0 density=2/3
+golden frequency N=1000 width=1/8: longest progression=16, difference=55
+golden frequency N=10000 width=1/16: longest progression=33, difference=233
+golden frequency N=40000 width=1/64: longest progression=35, difference=987
