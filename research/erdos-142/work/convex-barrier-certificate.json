@@ -1,0 +1,900 @@
+{
+  "scope": "fixed-dimensional squared-distance torus construction",
+  "finite": [
+    {
+      "modulus": 4,
+      "feasible_counts_by_size": [
+        1,
+        4,
+        6,
+        4,
+        0
+      ],
+      "maximum": 3
+    },
+    {
+      "modulus": 5,
+      "feasible_counts_by_size": [
+        1,
+        5,
+        10,
+        10,
+        0,
+        0
+      ],
+      "maximum": 3
+    },
+    {
+      "modulus": 6,
+      "feasible_counts_by_size": [
+        1,
+        6,
+        15,
+        18,
+        9,
+        0,
+        0
+      ],
+      "maximum": 4
+    },
+    {
+      "modulus": 7,
+      "feasible_counts_by_size": [
+        1,
+        7,
+        21,
+        35,
+        35,
+        0,
+        0,
+        0
+      ],
+      "maximum": 4
+    },
+    {
+      "modulus": 8,
+      "feasible_counts_by_size": [
+        1,
+        8,
+        28,
+        56,
+        68,
+        32,
+        0,
+        0,
+        0
+      ],
+      "maximum": 5
+    },
+    {
+      "modulus": 9,
+      "feasible_counts_by_size": [
+        1,
+        9,
+        36,
+        81,
+        108,
+        81,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maximum": 5
+    },
+    {
+      "modulus": 10,
+      "feasible_counts_by_size": [
+        1,
+        10,
+        45,
+        120,
+        200,
+        200,
+        70,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maximum": 6
+    }
+  ],
+  "chain": [
+    {
+      "half_period": 2,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 3,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "weights": [
+        "1/3",
+        "1/3",
+        "1/3",
+        "1/6",
+        "1/6"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 4,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          0,
+          4
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/8",
+        "1/8"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 5,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "weights": [
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/10",
+        "1/10"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 6,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          6,
+          0,
+          6
+        ],
+        [
+          1,
+          7,
+          1
+        ]
+      ],
+      "weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/12",
+        "1/12"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 7,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          7,
+          0,
+          7
+        ],
+        [
+          1,
+          8,
+          1
+        ]
+      ],
+      "weights": [
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/7",
+        "1/14",
+        "1/14"
+      ],
+      "normalized_contradiction": "1"
+    },
+    {
+      "half_period": 8,
+      "triples": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          8,
+          0,
+          8
+        ],
+        [
+          1,
+          9,
+          1
+        ]
+      ],
+      "weights": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/16",
+        "1/16"
+      ],
+      "normalized_contradiction": "1"
+    }
+  ],
+  "quasiconvex_local_dual": {
+    "variables": [
+      "a",
+      "b",
+      "c",
+      "A",
+      "B"
+    ],
+    "rows": [
+      [
+        1,
+        -2,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "weights": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "convention": "coefficients dot heights >= last entry; a=A, b=B by doubling"
+  },
+  "stability": [
+    {
+      "dimension": 2,
+      "chain_length_parameter": 144,
+      "excess_floor": "1/24",
+      "holes_coefficient": 1166,
+      "total_translation_cost": "6",
+      "hole_bound": "1/27984",
+      "dual_terms": [
+        {
+          "signed_doubled_shift": [
+            -1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/144"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/288"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/144"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/288"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/288"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/144"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/288"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/144"
+        }
+      ],
+      "occupancy_weight": "1"
+    },
+    {
+      "dimension": 3,
+      "chain_length_parameter": 864,
+      "excess_floor": "1/32",
+      "holes_coefficient": 22514,
+      "total_translation_cost": "27",
+      "hole_bound": "1/720448",
+      "dual_terms": [
+        {
+          "signed_doubled_shift": [
+            -1,
+            -1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            -1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            -1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            0,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            0,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            0,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            -1,
+            1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            -1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            -1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            -1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            0,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            0,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            0,
+            1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            -1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            -1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            -1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            0,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            0,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/1728"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            0,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            1,
+            -1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            1,
+            0
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/864"
+        },
+        {
+          "signed_doubled_shift": [
+            1,
+            1,
+            1
+          ],
+          "weight": "1",
+          "boundary_rhs": "-1/576"
+        }
+      ],
+      "occupancy_weight": "1"
+    }
+  ],
+  "triangle": {
+    "denominator": 3,
+    "vertices": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "area": "1/6",
+    "height": "2 * squared_norm"
+  },
+  "triangle_search": [
+    {
+      "denominator": 2,
+      "triples_tested": 84,
+      "largest_area": "1/8",
+      "maximizers": 32
+    },
+    {
+      "denominator": 3,
+      "triples_tested": 560,
+      "largest_area": "1/6",
+      "maximizers": 32
+    },
+    {
+      "denominator": 4,
+      "triples_tested": 2300,
+      "largest_area": "1/8",
+      "maximizers": 232
+    },
+    {
+      "denominator": 5,
+      "triples_tested": 7140,
+      "largest_area": "7/50",
+      "maximizers": 120
+    },
+    {
+      "denominator": 6,
+      "triples_tested": 18424,
+      "largest_area": "1/6",
+      "maximizers": 60
+    },
+    {
+      "denominator": 7,
+      "triples_tested": 41664,
+      "largest_area": "1/7",
+      "maximizers": 504
+    },
+    {
+      "denominator": 8,
+      "triples_tested": 85320,
+      "largest_area": "19/128",
+      "maximizers": 192
+    }
+  ],
+  "cube": {
+    "set": "open half cube",
+    "height": "2 * squared_norm",
+    "fraction": "1/2^d"
+  },
+  "orbit_dual": {
+    "index": "all binary d-vectors",
+    "capacity_per_orbit": 1,
+    "dual_weight": "1 on each capacity inequality"
+  }
+}
