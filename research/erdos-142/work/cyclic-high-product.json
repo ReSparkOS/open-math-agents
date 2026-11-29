@@ -1,0 +1,17 @@
+{
+  "modulus": 6818299114022030635,
+  "cutoff": 1024,
+  "reverse": true,
+  "combinations": 16384,
+  "count": 19622557,
+  "height": 16937,
+  "files": [
+    "cyclic-heights-35.json",
+    "cyclic-minimum-143.json",
+    "cyclic-minimum-323.json",
+    "cyclic-minimum-667.json",
+    "cyclic-shift-1147.json",
+    "cyclic-shift-1763.json",
+    "cyclic-minimum-3127.json"
+  ]
+}

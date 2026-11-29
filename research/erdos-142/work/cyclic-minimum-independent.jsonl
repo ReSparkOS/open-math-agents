@@ -1,0 +1,3 @@
+{"modulus": 35, "status": 0, "optimal": true, "objective": 4.0, "dual_bound": 4.0}
+{"modulus": 143, "status": 0, "optimal": true, "objective": 61.0, "dual_bound": 61.0}
+{"modulus": 323, "status": 0, "optimal": true, "objective": 330.0, "dual_bound": 330.0}

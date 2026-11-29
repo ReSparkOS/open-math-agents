@@ -1,0 +1,3 @@
+'HeightCurvature.midpoint_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightCurvature.cap_on_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightCurvature.sharp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
