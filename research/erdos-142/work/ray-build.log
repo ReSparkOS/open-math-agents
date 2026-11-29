@@ -1,0 +1,3 @@
+'DoublingRay.dual_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublingRay.boundary_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublingRay.integer_progression_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

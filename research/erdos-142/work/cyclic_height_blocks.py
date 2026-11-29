@@ -117,11 +117,37 @@ def build(p,q,rounds,rng):
     return best
 
 
-def fixed_budget(p,q,rounds,rng,multiple):
+def shifted_seed(p,q,resolution):
+    """Sample the limiting polygons at translated grids; compare exact areas by counting."""
+    m=p*q
+    denominator=m*resolution
+    best=[]
+    best_shift=(0,0)
+    for i in range(resolution):
+        for j in range(resolution):
+            points=[]
+            for x in range(m):
+                a=(resolution*(x%p)+i)*q
+                b=(resolution*(x%q)+j)*p
+                s=a+b
+                if ((2*a>=denominator and 4*denominator<6*s<=7*denominator)
+                    or (14*denominator<12*s<=17*denominator and
+                        ((2*a>=denominator and 2*b<denominator) or
+                         (2*a<denominator and 2*b>=denominator and 2*(a+s)>3*denominator)))):
+                    points.append(x)
+            if len(points)>len(best):
+                best,best_shift=points,(i,j)
+    return best,best_shift
+
+
+def fixed_budget(p,q,rounds,rng,multiple,resolution=0):
     assert math.gcd(p,q)==1 and p%2 and q%2
     m=p*q
     cap=multiple*m
-    initial=list(bits(seed(p,q,Fraction(1,100))))
+    if resolution:
+        initial,shift=shifted_seed(p,q,resolution)
+    else:
+        initial=list(bits(seed(p,q,Fraction(1,100))))
     initial_heights=compress(m,initial)
     if initial_heights is None:
         raise RuntimeError("failed to compress the original seed")
@@ -153,6 +179,9 @@ def fixed_budget(p,q,rounds,rng,multiple):
     S=sorted(best)
     data={"modulus":m,"factors":[p,q],"seed_size":len(initial),"budget_multiple":multiple,
           "height_cap":max(best.values()),"residues":S,"heights":[best[x] for x in S]}
+    if resolution:
+        data["grid_resolution"]=resolution
+        data["grid_shift_numerators"]=shift
     verify(data)
     return data
 
@@ -163,8 +192,9 @@ if __name__=="__main__":
     p.add_argument("--rounds",type=int,default=4)
     p.add_argument("--seed",type=int,default=142)
     p.add_argument("--budget-multiple",type=int)
+    p.add_argument("--grid-resolution",type=int,default=0)
     args=p.parse_args()
     rng=random.Random(args.seed)
     data=(build(args.p,args.q,args.rounds,rng) if args.budget_multiple is None else
-          fixed_budget(args.p,args.q,args.rounds,rng,args.budget_multiple))
+          fixed_budget(args.p,args.q,args.rounds,rng,args.budget_multiple,args.grid_resolution))
     print(json.dumps(data),flush=True)

@@ -13,6 +13,29 @@ structure Block (m : ℕ) where
   gap : ∀ x∈points, ∀ y∈points, ∀ z∈points, x+z=y+y →
     2*height y ≤ height x+height z ∧ (x≠z → 2*height y < height x+height z)
 
+/-- A rescaled real height whose strict gaps reach two can be rounded down. -/
+noncomputable def ofRealHeight {m : ℕ} (S : Finset (ZMod m)) (f : ZMod m → ℝ)
+    (U : ℝ) (bounds : ∀ x ∈ S, 0 ≤ f x ∧ f x ≤ U)
+    (gaps : ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x+z=y+y →
+      2*f y ≤ f x+f z ∧ (x ≠ z → 2*f y+2 ≤ f x+f z)) : Block m where
+  points := S
+  height x := ⌊f x⌋₊
+  cap := ⌊U⌋₊
+  bounded x hx := Nat.floor_mono (bounds x hx).2
+  gap x hx y hy z hz eqn := by
+    obtain ⟨w,s⟩ := gaps x hx y hy z hz eqn
+    by_cases same : x = z
+    · subst z
+      have le : ⌊f y⌋₊ ≤ ⌊f x⌋₊ := Nat.floor_mono (by linarith)
+      exact ⟨by omega, by simp⟩
+    · have half := Nat.floor_le (bounds y hy).1
+      have lx := Nat.lt_floor_add_one (f x)
+      have lz := Nat.lt_floor_add_one (f z)
+      have strict : 2 * (⌊f y⌋₊ : ℝ) < (⌊f x⌋₊ : ℝ) + (⌊f z⌋₊ : ℝ) := by
+        linarith [s same]
+      have strictNat : 2 * ⌊f y⌋₊ < ⌊f x⌋₊ + ⌊f z⌋₊ := by exact_mod_cast strict
+      exact ⟨strictNat.le, fun _ => strictNat⟩
+
 private theorem in_crt {m n : ℕ} (c : m.Coprime n) (A : Block m) (B : Block n)
     (x : ZMod (m*n)) :
     x ∈ (A.points ×ˢ B.points).map (ZMod.chineseRemainder c).symm.toEquiv.toEmbedding ↔
@@ -102,6 +125,7 @@ theorem coprime_interval_bound {m n : ℕ} [NeZero (m*n)] (c : m.Coprime n)
   exact interval_bound (combine c A B)
 
 #print axioms combine_card
+#print axioms ofRealHeight
 #print axioms interval_bound
 #print axioms coprime_interval_bound
 end CoprimeHeightBlocks

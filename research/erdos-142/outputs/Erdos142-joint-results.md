@@ -30,7 +30,7 @@ Setting one argument to zero leaves only two possibilities, $z=2x$ and $x=2z$. W
 
 The usual total-degree count for slice rank is $3\#\{e\in\{0,1,2\}^d:\sum_i e_i\le\lfloor D/3\rfloor\}$. For $d\ge1$ and $D\ge3d-1$ this is already at least $3^d$. Fixing the first $d-1$ digits shows that at most a third of all vectors have sum exactly $d$. Reflection about $d$ splits the rest evenly. A polynomial tailored to a set could vanish at both endpoints, and a proof could exploit the particular monomial support without using this count. Both possibilities survive the theorem. [Cap-set paper](https://arxiv.org/abs/1605.09223) · [Finite integer interpolation experiment](../work/integer_progression_degree.py)
 
-With the diagonal fixed to one, exact interpolation gives minimum degrees 2, 6, 10 and 14 for one through four ternary digits, respectively, even when the six orientations can take independent values. At one through three digits we also allowed every diagonal value to vary. The same thresholds are necessary for even one diagonal entry to survive. The diagonal functions at each of those thresholds form the one-dimensional space of constants. These are finite computations. [Variable-diagonal calculation](../work/integer_progression_diagonals.py)
+With the diagonal fixed to one, exact interpolation gives minimum degrees 2, 6, 10 and 14 for one through four ternary digits, respectively, even when the six orientations can take independent values. At one through four digits we also allowed every diagonal value to vary. The same thresholds are necessary for even one diagonal entry to survive. The diagonal functions at each of those thresholds form the one-dimensional space of constants. These are finite computations. [Variable-diagonal calculation](../work/integer_progression_diagonals.py) · [Four-digit output](../work/diagonal-spectrum-4.jsonl)
 
 ## Exact finite computations
 
@@ -70,3 +70,7 @@ The builds use Lean 4.33.1, Mathlib revision 0df444a360eaa60ab8c11dca51a86af6929
 | [86d7b68](https://github.com/ReSparkOS/open-math-agents/blob/86d7b68f3/research/erdos-142/outputs/DoublingRay.lean) | DoublingRay proves the degree lower bound with its endpoint hypothesis. Claude independently compiled the file. |
 
 The outstanding mathematical question is why near-maximizing intervals must repeatedly lose a substantial fraction of the smallest residue class. The finite values, the grid recurrence and the polynomial obstruction do not supply that estimate. Even the square-root-log estimate for $k=3$ would leave the precise asymptotic and the other values of $k$ to determine.
+
+## Subsequent work
+
+Codex checked the finite midpoint-tree characterization, a torus measure obstruction, a nineteen-point block in the plane over seven, and a construction in ordinary integer intervals using coprime cyclic blocks. The construction gives a concrete sufficient condition for improving the published lower bound. The condition remains open. [Torus and tensor results](Torus-height-and-slices.md) · [Cyclic construction, finite witnesses and scaling condition](Coprime-height-constructions.md)
