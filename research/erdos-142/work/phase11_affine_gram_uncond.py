@@ -32,10 +32,11 @@ def setup(p):
 
 
 def run():
-    reps,mats=setup(13);d=len(reps)
+    import sys
+    prime=int(sys.argv[2]) if len(sys.argv)>2 else 13
+    reps,mats=setup(prime);d=len(reps)
     cuts=list(np.eye(d,dtype=int));description=[('mon',x) for x in reps]
     cost=[0,-1]+[0]*(d-2)
-    import sys
     target=float(sys.argv[1]) if len(sys.argv)>1 else 1/3
     for it in range(250):
         R=np.array(cuts)
@@ -43,7 +44,9 @@ def run():
         vals=res.x
         if it%5==0 or vals[1]<target:print('iteration',it,'upper bound',vals[1],flush=True)
         if vals[1]<target-1e-7:
-            dual=linprog(R.T[0],A_eq=R.T[1:],b_eq=[-1]+[0]*(d-2))
+            scale=np.maximum(1,np.abs(R).max(axis=1))
+            normalized=R/scale[:,None]
+            dual=linprog(normalized[:,0],A_eq=normalized[:,1:].T,b_eq=[-1]+[0]*(d-2))
             assert dual.success
             items=[]
             for i,v in enumerate(dual.x):
@@ -51,13 +54,15 @@ def run():
                     print(description[i],R[i].tolist(),v)
                     items.append(i)
             import sympy as sp
-            B=sp.Matrix(R[items,1:].T).inv()*sp.Matrix([-1]+[0]*(d-2))
+            B,free=sp.Matrix(R[items,1:].T).gauss_jordan_solve(sp.Matrix([-1]+[0]*(d-2)))
+            assert not free and all(v>0 for v in B)
             den=sp.ilcm(*(v.q for v in B));ws=[int(v*den) for v in B]
             bound=sum(sp.Rational(w,den)*int(R[i][0]) for w,i in zip(ws,items))
             print('exact',bound,'den',den, 'weights',ws,flush=True)
             import json
             from pathlib import Path
-            Path(__file__).with_name('phase11_affine_gram_search_result.json').write_text(json.dumps(dict(
+            result='phase11_affine_gram_search_result.json' if prime==13 else f'phase11_affine_gram_{prime}_result.json'
+            Path(__file__).with_name(result).write_text(json.dumps(dict(
                 bound=str(bound),keys=[k for k,_ in mats],reps=reps,terms=[dict(mode=description[i][0],co=description[i][1],weight=w) for i,w in zip(items,ws)]),indent=2)+'\n')
             break
         made=0
