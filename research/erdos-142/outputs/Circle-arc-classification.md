@@ -44,6 +44,12 @@ If both coarse counts are positive, this gives at least four endpoint choices. I
 
 ## Heights and quantitative gap
 
+**PROVED ON PAPER.** There is also a positive deletion bound for rational footprints. Let $U$ be a half-length union of cells of the $N$-grid outside the classified shapes. For every admissible measurable set $S$ on the circle,
+$$
+|U\setminus S|\ \geq\ \frac{1}{4N}.
+$$
+All $4N$-grids of the form $\alpha+\mathbb Z/(4N)$, $0<\alpha<1/(4N)$, meet exactly the same coarse cells at the same indices. Their occupied $U$-indices form the finite obstruction proved above, independent of $\alpha$. At least one of these indices must be missing from $S$ on each grid. Integrating that integer count over $\alpha$ gives the displayed lower bound. Points of $S$ outside $U$ may be arbitrary. If the endpoints move by at most $\Delta<1/(8N)$, the phases $\Delta<\alpha<1/(4N)-\Delta$ still realize the same obstruction and the resulting lower bound is $1/(4N)-2\Delta$.
+
 **PROVED ON PAPER.** For \(x\in E_b\) let \(\alpha_x=x\bmod(1/2)\in[0,1/2)\) and put \(h(x)=(1/2-\alpha_x)^2\). Call a point's tag zero on its first arc and one on its second. For two endpoints of the same tag, \(2\alpha_y=\alpha_x+\alpha_z\) at every allowable midpoint \(y\), since both sides represent the doubled physical midpoint modulo 1. Then
 
 \[
