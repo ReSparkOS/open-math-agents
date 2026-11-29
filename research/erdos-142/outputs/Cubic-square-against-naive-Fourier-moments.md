@@ -56,6 +56,19 @@ To see this, fix one ordered pair of blocks from Q² and one affine orbit with f
 
 For a legal five-set, Cauchy–Schwarz on its triple and complementary pair bounds the new absolute moment by √(ρ³ρ²)=ρ^(5/2). The raw absolute moment is at most (4ρ)⁵≤ρ^(5/2). One orbit therefore changes the square by at most 4·120·2ρ^(5/2)/p². At the stated prime threshold its original negative magnitude is at least 3ρ⁵/64, proving the bound.
 
+## Changing the two harmonics
+
+**PROVED ON PAPER.** The obstruction persists for every fixed real-even seed F(θ)=1+2a cos θ+2b cos(2θ) with zero signed mean progression count. Indeed that count is 1+2a²b, so a≠0 and b=−1/(2a²). For every fixed ρ>0, the same midpoint truncation of the resulting signed moments fails cubic positivity at sufficiently large primes. This statement addresses the two displayed harmonics and all choices of their real coefficients.
+
+In addition to D and S, use the pair average with positions x+t,x−2t. After dividing by ρ² and subtracting the constant, the three resulting signals are 2ab cos θₓ, 2a² cos(2θₓ)+2b² cos(4θₓ) and 2ab cos(3θₓ), respectively. Fix a common nonzero α-frequency s. Choosing anchors s, −s and s/3 gives pure cosine signals at β-frequencies 1,−1,3 in this common α-frequency, up to known nonzero scalar factors. An anchor s/2 gives a signal at β-frequency 2 with an additional orthogonal frequency-4 cosine, whose relative coefficient is τ=b²/a². All these centers are nonzero. The exceptional-direction proof still gives error tending to zero as p grows, with constants allowed to depend on a,b,ρ.
+
+Write z=a². If z<2/3, the equal-weight sum of the pure signals at frequencies −1,1,3 has twice its F-weighted mean square equal to 3+4b<0. If z≥2/3, combine the sum of the two pure frequencies 1,3 with the symmetric pair signal at frequency 2. The matrix of twice their weighted quadratic form is
+
+    [ 2+2b     2a   ]
+    [   2a    1+τ²  ].
+
+Here τ²=1/(16z⁶)≤729/1024<1 and 1+b>0. Its determinant is less than 4(1+b−z)=−2(2z²−2z+1)/z<0. Thus some real linear combination has strictly negative weighted square. In each case multiply the resulting quadratic observable by X₀ to obtain the cubic witness.
+
 **COMPUTED.** The [exact arithmetic verifier](../work/phase12_primal_cubic.py) checks the Fourier coefficients, the quadratic form and the absence of identities giving generic progressions. It certifies a negative sign for a specific prime by the finite error bound.
 
     python work/phase12_primal_cubic.py

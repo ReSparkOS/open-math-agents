@@ -45,6 +45,18 @@ def waves(forms):
     return [(a,b,c,w) for (a,b,c),w in terms.items() if w]
 
 
+def five_site_obstruction():
+    """No modular aliasing when p>2 sum(sites)=48."""
+    sites = (0,1,3,8,12)
+    assert all(x+z != 2*y for x,y,z in combinations(sites,3))
+    terms = defaultdict(int)
+    for h in product(CO,repeat=5):
+        if sum(h)==0 and sum(x*t for x,t in zip(sites,h))==0:
+            terms[sum(v!=0 for v in h)] += prod(CO[v] for v in h)
+    assert terms == {0:32,4:16,5:-72}
+    assert Fraction(sum(terms.values()),2**len(sites)) == Fraction(-3,4)
+
+
 def evaluate(p,rho,direct=False):
     assert p >= 13 and prime(p)
     def line(form):
@@ -135,5 +147,6 @@ if __name__ == "__main__":
     parser.add_argument("--rho",type=Fraction,default=Fraction(1,10000))
     parser.add_argument("--direct",action="store_true")
     args=parser.parse_args()
+    five_site_obstruction()
     value=evaluate(args.prime,args.rho,args.direct)
     print(f"p={args.prime} rho={args.rho} L(P²)/rho={value} ({float(value):.12g})")

@@ -63,6 +63,8 @@ The signed extension fails for every fixed density once \(p\) grows sufficiently
 
 ## Exact finite check
 
+**PROVED ON PAPER, COMPUTED.** The five ordinary integers \(S=\{0,1,3,8,12\}\) also rule out a genuine probability distribution for these moments on just five sites. They contain no progression. For every prime \(p>48\) the Fourier prescription gives \(L(X_S)=-3\rho^5/4\). To check this, use the integral Fourier coefficients of \(2F\) on \((-2,-1,0,1,2)\), which are \((-1,2,2,2,-1)\). Among frequency assignments satisfying \(\sum h_i=\sum i h_i=0\) for sites \(i\in S\), the total coefficient contributions from zero, four and five nonzero frequencies are respectively \(32,16,-72\). These are all the contributions. Division by \(2^5\) gives \(-3/4\). The calculation is over ordinary integers since every weighted sum has absolute value at most \(48\). The five-site obstruction and rooted cubic square test different positivity requirements.
+
 **COMPUTED.** Already at \(p=1000000007\) and \(\rho=1/10000\),
 
 \[

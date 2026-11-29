@@ -77,9 +77,39 @@ def orbit_certificate():
     return highest
 
 
+def both_harmonics():
+    def cosine(alpha, beta):
+        return {(alpha, beta): F(1, 2), (-alpha, -beta): F(1, 2)}
+
+    def plus(left, right, scale=1):
+        out = defaultdict(F, left)
+        for k, v in right.items():
+            out[k] += scale*v
+        return out
+
+    assert 1 / (16 * F(2, 3)**6) == F(729, 1024) < 1
+    for a in [F(1, 3), F(4, 5), F(9, 10), F(2), F(-3, 2)]:
+        z = a*a
+        b = -1/(2*z)
+        tau = b*b/z
+        f = {(0, 0): 1, (0, 1): a, (0, -1): a, (0, 2): b, (0, -2): b}
+        one_three = plus(cosine(1, 1), cosine(1, 3))
+        if z < F(2, 3):
+            signal = plus(one_three, cosine(1, -1))
+            assert 2*multiply(f, multiply(signal, signal))[0, 0] == 3+4*b < 0
+        else:
+            even = plus(cosine(1, 2), cosine(2, 4), tau)
+            B = 2*multiply(f, multiply(one_three, even))[0, 0]
+            A = 2*multiply(f, multiply(one_three, one_three))[0, 0]
+            C = 2*multiply(f, multiply(even, even))[0, 0]
+            assert (A, B, C) == (2+2*b, 2*a, 1+tau*tau)
+            assert A*C-B*B < 4*(1+b-z) < 0
+
+
 def main():
     coefficient = harmonic_certificate()
     exception_certificate()
+    both_harmonics()
     print("Largest orbit multiplicity at p=23 across the nine blocks:", orbit_certificate())
     # Lucas–Lehmer at the prime exponent 89 is an exact primality certificate.
     assert all(89 % divisor for divisor in range(2, 10))
