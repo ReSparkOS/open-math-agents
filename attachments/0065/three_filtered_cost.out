@@ -1,0 +1,2 @@
+sites [(2, 23), (9, 10), (22, 21)] forced in, every other vacancy out, any of the 166 old sites deletable: minimum deletions 6 (OPTIMAL, 13s)
+ChatGPT six-deletion repair admissible (greedy): True
