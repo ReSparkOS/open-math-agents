@@ -1,0 +1,20 @@
+# A sharp limitation of slice lengths and prescribed reflections
+
+**PROVED ON PAPER.** Fix any finite list of parameters t₁,…,tₖ in the two-dimensional unit torus. For every 0 < p < 1/2 there is an open footprint of area p satisfying both conditions below.
+
+- Every affine circle in every primitive integer direction meets the footprint in normalized length strictly less than 1/2.
+- For each prescribed t, the footprint and its reflection through the map z ↦ t−z are disjoint.
+
+The supremum under these simultaneous tests is exactly 1/2, by integrating the horizontal-section constraint. The example also has an exposed point z in its essential closure with zero overlap under reflection about z. In particular the same obstruction to proving 7/24 persists when that single, adaptively chosen zero-overlap reflection is added to the tests. The construction fails the midpoint condition on an explicit order-three subgroup. Testing the midpoint configurations within slices or applying the reflection condition to every measurable subset imposes stronger conditions.
+
+## A symmetric phase
+
+**PROVED ON PAPER.** Take an integer M divisible by 36 with 5/√M < 1/2−p. In the coordinate −1/2 ≤ y ≤ 1/2 define f(y) = M y |y| modulo one. The endpoint values differ by an integer, so f is a continuous odd circle map with Lipschitz constant at most M in circle distance. Let a=(1/2−p)/2, I=(a,a+p), and let F be the inverse image of I under Φ(x,y)=x+f(y) modulo one. The interval is centered at 1/4. Its circular distance from −I is at least 2a. Thus F misses t−F whenever (1+M) times the torus sup distance from t to zero is less than 2a. This follows from oddness and the Lipschitz bound for Φ.
+
+**PROVED ON PAPER.** Every horizontal section of F has length p. For a circle with integer direction (u,v), v≠0, split it into its |v| sheets over the y-coordinate. Its normalized section length is the average of integrals of the indicator of I at f(y)+(u/v)y+b over −1/2 ≤ y ≤ 1/2, with a sheet-dependent intercept b. On each half the phase is quadratic with second derivative ±2M. The interval on which its derivative has absolute value below √M has length at most 1/√M. This contributes at most 1/√M discrepancy from its mean per half. On each of at most two monotone tails per half, change variable to the phase. The weight 1/|Φ′| is monotone and at most 1/√M. A periodic primitive of the indicator of I minus p has oscillation p(1−p) ≤ 1/4, so its weighted integral has magnitude at most 1/(4√M) per tail by integration by parts. The discrepancy over both halves is therefore at most 3/√M, within the stated conservative margin. This bound is uniform in the intercept and direction. [Detailed weighted-integral argument](Slice-density-relaxation.md)
+
+## Meeting every prescribed test
+
+**PROVED ON PAPER.** There is an integer q ≥ 1 such that each qtⱼ lies within sup distance 2a/(1+M) of zero. For instance, box the 2k-dimensional unit torus into cubes of side smaller than this threshold and compare two of the first sufficiently many multiples of (t₁,…,tₖ) in the same cube. Take S to be the inverse image of F under multiplication by q. This map preserves Haar area and pushes normalized length on a primitive affine circle onto normalized length on a parallel circle. The reflection disjointness for F at qtⱼ implies that for S at tⱼ. For a reflection chosen from the footprint's own boundary, use z=(a/q,0). The image of S under reflection about z has phase in 2a−I after multiplication by q, disjoint from I.
+
+**COMPUTED + PROVED ON PAPER.** The three points (1/(4q), j/3), j=0,1,2, are all in S. Their phases equal 1/4 since qj/3 has centered representative 0 or ±1/3 and M is divisible by 9. Each is a midpoint of the other two. No real height can be strictly midpoint-convex there. At p=1/3, M=1296, the conservative slice bound p+5/√M is 17/36, already strictly below 1/2. For these parameters distance less than 1/7782 suffices for every reflection of F. [Exact arithmetic check](../work/phase7_prescribed_reflections.py)

@@ -1,0 +1,6 @@
+q=24, physical polygon edges only, radius >=3/2 grid steps: 292 candidates, 4 individually free, 11 individually one-deletion
+successful pairs by class {'already_jointly_free': 2, 'free_and_cost_one': 36, 'free_free_needs_deletion': 3}
+before 38 after 41
+recovered pair, one working donor, verified ordered midpoint rows ((9, 11), (23, 22), (13, 9), 7529)
+recovered pair, one working donor, verified ordered midpoint rows ((10, 11), (23, 21), (21, 1), 7549)
+recovered pair, one working donor, verified ordered midpoint rows ((10, 11), (23, 22), (12, 9), 7549)
