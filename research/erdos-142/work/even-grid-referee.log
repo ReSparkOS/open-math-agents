@@ -1,0 +1,11 @@
+z8_2_27 height lower bound 83 attained True box dual rhs 13
+z12_2_56 height lower bound 2002 attained True box dual rhs 5
+z15_2_77 height lower bound 14401 attained False box dual rhs 7
+z16_2_91 height lower bound 4178 attained True box dual rhs 32
+z30_2_308 height lower bound 57601 attained False box dual rhs 13
+z32_2_309 height lower bound 1394 attained True box dual rhs 12
+z5_3_36 height lower bound 1601 attained False box dual rhs None
+z7_3_85 height lower bound 3137 attained False box dual rhs None
+z8_3_145 height lower bound 2051 attained True box dual rhs None
+z8_4_751 height lower bound 4097 attained False box dual rhs None
+PASS. All ten height bounds, all six geometric duals and planar tag sums.
