@@ -1,0 +1,16 @@
+1 1 0 0 {}
+2 2 0 0 {}
+3 2 1 1 {'regular_polygon': 1}
+4 3 1 1 {'regular_polygon': 1}
+5 3 5 1 {'uniform_no_ties': 1}
+6 4 2 1 {'regular_polygon': 1}
+7 4 21 3 {'weighted_no_ties': 2, 'uniform_no_ties': 1}
+8 5 18 2 {'weighted_with_ties': 1, 'regular_polygon': 1}
+9 5 30 4 {'weighted_no_ties': 3, 'regular_polygon': 1}
+10 6 40 4 {'uniform_no_ties': 1, 'weighted_with_ties': 1, 'uniform_with_ties': 2}
+11 6 77 6 {'weighted_no_ties': 5, 'uniform_no_ties': 1}
+12 7 55 5 {'weighted_with_ties': 1, 'uniform_no_ties': 1, 'regular_polygon': 2, 'uniform_with_ties': 1}
+13 7 468 22 {'weighted_no_ties': 16, 'uniform_no_ties': 6}
+14 8 308 16 {'weighted_no_ties': 2, 'weighted_with_ties': 7, 'uniform_no_ties': 2, 'uniform_with_ties': 5}
+15 8 440 22 {'weighted_no_ties': 20, 'uniform_no_ties': 1, 'regular_polygon': 1}
+16 9 804 32 {'weighted_with_ties': 21, 'uniform_no_ties': 3, 'weighted_no_ties': 3, 'uniform_with_ties': 4, 'regular_polygon': 1}
