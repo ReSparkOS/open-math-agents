@@ -19,6 +19,14 @@ r_3(N)\ \ge\ c_0 N(\log_2 N)^{1/4}
 
 ## What Lean proves for integers
 
+**LEAN-CHECKED.** Write \(c=2\sqrt{\log_2(1/\theta)}\). The headline theorem proves both \(c<2\sqrt{\log_2(24/7)}\) and, for every \(\varepsilon>0\), the following bound for all sufficiently large integers \(N\):
+
+\[
+r_3(N)\ge N\,2^{-(c+\varepsilon)\sqrt{\log_2 N}} .
+\]
+
+The strict comparison uses the exact rational areas. [Base-two integer theorem](SevenPolygonBaseTwo.lean) · [Coefficient comparison](SevenCoefficient.lean)
+
 **LEAN-CHECKED.** For every real \(\varepsilon>0\), all sufficiently large integers \(N\) satisfy
 
 \[

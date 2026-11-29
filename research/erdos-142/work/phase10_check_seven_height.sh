@@ -22,7 +22,7 @@ if [ "$#" -eq 0 ]; then
     RefinedRowGeometry RefinedTileHeight RefinedOldHeight SevenRowGeometry \
     SevenScoreReturns SevenTileHeight RefinedTileArea SevenTileArea \
     IntegerHeightSlice RadixHeightSlope HaarOffsetCount HeavyHeightSlice \
-    TileHaarMass RadixBoundOptimization SevenPolygonIntegerBound
+    TileHaarMass RadixBoundOptimization SevenPolygonIntegerBound SevenCoefficient SevenPolygonBaseTwo
 fi
 "$bin" --version
 cd "$root"
