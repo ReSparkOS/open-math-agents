@@ -1,0 +1,13 @@
+points added by the optimal exchange on band [5/8, 19/24), q = 24 (none removed)
+grid (11, 4)  diagonal 15  a = 0.4643  b = 0.1742  a+b = 0.6385
+grid (11, 5)  diagonal 16  a = 0.4643  b = 0.2159  a+b = 0.6802
+grid (11, 6)  diagonal 17  a = 0.4643  b = 0.2576  a+b = 0.7219
+grid (11, 7)  diagonal 18  a = 0.4643  b = 0.2992  a+b = 0.7635
+grid (12, 3)  diagonal 15  a = 0.5060  b = 0.1326  a+b = 0.6385
+grid (13, 2)  diagonal 15  a = 0.5476  b = 0.0909  a+b = 0.6385
+grid (14, 1)  diagonal 15  a = 0.5893  b = 0.0492  a+b = 0.6385
+grid (15, 0)  diagonal 15  a = 0.6310  b = 0.0076  a+b = 0.6385
+grid (16,23)  diagonal 15  a = 0.6726  b = 0.9659  a+b = 1.6385
+grid (17,23)  diagonal 16  a = 0.7143  b = 0.9659  a+b = 1.6802
+grid (18,23)  diagonal 17  a = 0.7560  b = 0.9659  a+b = 1.7219
+grid (19,23)  diagonal 18  a = 0.7976  b = 0.9659  a+b = 1.7635

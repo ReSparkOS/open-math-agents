@@ -1,0 +1,26 @@
+n=12 q=24 phase=(Fraction(1, 7), Fraction(2, 11))  |S0| = 166  (density 0.28819 vs 7/24 = 0.29167)
+{"start": 0, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 48, "best_in_band": 52, "upper_bound": 56, "delta": 4, "delta_over_q2": "1/144"}
+{"start": 1, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 47, "best_in_band": 52, "upper_bound": 63, "delta": 5, "delta_over_q2": "5/576"}
+{"start": 2, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 46, "best_in_band": 52, "upper_bound": 66, "delta": 6, "delta_over_q2": "1/96"}
+{"start": 3, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 44, "best_in_band": 49, "upper_bound": 65, "delta": 5, "delta_over_q2": "5/576"}
+{"start": 4, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 40, "best_in_band": 48, "upper_bound": 59, "delta": 8, "delta_over_q2": "1/72"}
+{"start": 5, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 35, "best_in_band": 37, "upper_bound": 37, "delta": 2, "delta_over_q2": "1/288"}
+{"start": 6, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 28, "best_in_band": 28, "upper_bound": 48, "delta": 0, "delta_over_q2": "0"}
+{"start": 7, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 18, "best_in_band": 18, "upper_bound": 30, "delta": 0, "delta_over_q2": "0"}
+{"start": 8, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 10, "best_in_band": 10, "upper_bound": 10, "delta": 0, "delta_over_q2": "0"}
+{"start": 9, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 4, "best_in_band": 4, "upper_bound": 4, "delta": 0, "delta_over_q2": "0"}
+{"start": 10, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 0, "best_in_band": 0, "upper_bound": 0, "delta": 0, "delta_over_q2": "0"}
+{"start": 11, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 0, "best_in_band": 0, "upper_bound": 0, "delta": 0, "delta_over_q2": "0"}
+{"start": 12, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 0, "best_in_band": 6, "upper_bound": 6, "delta": 6, "delta_over_q2": "1/96"}
+{"start": 13, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 5, "best_in_band": 13, "upper_bound": 13, "delta": 8, "delta_over_q2": "1/72"}
+{"start": 14, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 11, "best_in_band": 21, "upper_bound": 21, "delta": 10, "delta_over_q2": "5/288"}
+{"start": 15, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 18, "best_in_band": 30, "upper_bound": 30, "delta": 12, "delta_over_q2": "1/48"}
+{"start": 16, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 26, "best_in_band": 34, "upper_bound": 34, "delta": 8, "delta_over_q2": "1/72"}
+{"start": 17, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 30, "best_in_band": 39, "upper_bound": 39, "delta": 9, "delta_over_q2": "1/64"}
+{"start": 18, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 34, "best_in_band": 44, "upper_bound": 44, "delta": 10, "delta_over_q2": "5/288"}
+{"start": 19, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 38, "best_in_band": 46, "upper_bound": 46, "delta": 8, "delta_over_q2": "1/72"}
+{"start": 20, "status": "FEASIBLE", "free_points": 96, "baseline_in_band": 42, "best_in_band": 49, "upper_bound": 51, "delta": 7, "delta_over_q2": "7/576"}
+{"start": 21, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 45, "best_in_band": 52, "upper_bound": 52, "delta": 7, "delta_over_q2": "7/576"}
+{"start": 22, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 47, "best_in_band": 52, "upper_bound": 52, "delta": 5, "delta_over_q2": "5/576"}
+{"start": 23, "status": "OPTIMAL", "free_points": 96, "baseline_in_band": 48, "best_in_band": 52, "upper_bound": 52, "delta": 4, "delta_over_q2": "1/144"}
+done in 687s
