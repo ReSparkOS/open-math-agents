@@ -1,0 +1,23 @@
+all three interior sites: min deletions 4, status OPTIMAL
+  number of minimum deletion sets: 12 (enumeration ended INFEASIBLE); greedy recheck all admissible: True
+    [(12, 11), (13, 10), (13, 11), (23, 10)]
+    [(11, 22), (12, 11), (13, 11), (23, 10)]
+    [(12, 11), (13, 10), (13, 11), (15, 9)]
+    [(8, 23), (13, 10), (15, 12), (22, 11)]
+    [(8, 23), (13, 10), (22, 11), (23, 10)]
+    [(8, 23), (13, 10), (15, 9), (22, 11)]
+    [(12, 11), (13, 10), (13, 11), (15, 12)]
+    [(10, 23), (13, 10), (15, 9), (22, 11)]
+    [(10, 23), (13, 10), (15, 12), (22, 11)]
+    [(10, 23), (13, 10), (22, 11), (23, 10)]
+    [(8, 23), (11, 22), (22, 11), (23, 10)]
+    [(10, 23), (11, 22), (22, 11), (23, 10)]
+  minimum sets keeping all four upper-edge sites: [[(12, 11), (13, 10), (13, 11), (15, 9)], [(12, 11), (13, 10), (13, 11), (15, 12)]]
+  ChatGPT example (12,11),(13,10),(13,11),(15,9) admissible by greedy: True
+only [(8, 11)]: min deletions 1 (OPTIMAL)
+only [(9, 10)]: min deletions 1 (OPTIMAL)
+only [(7, 11)]: min deletions 2 (OPTIMAL)
+only [(7, 11), (8, 11)]: min deletions 3 (OPTIMAL)
+only [(7, 11), (9, 10)]: min deletions 3 (OPTIMAL)
+only [(8, 11), (9, 10)]: min deletions 2 (OPTIMAL)
+done in 142s
