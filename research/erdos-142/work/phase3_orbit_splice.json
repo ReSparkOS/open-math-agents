@@ -1,0 +1,1 @@
+{"qs":[12,24,36],"epsilon":"1/10000","units":"1/576","maximum_cutoff_area_q12_survivors":"1501/5184","counts":{"1":{"total":5148,"limiting_area_above":980,"pass_q12":100,"pass_q24":10},"2":{"total":90090,"limiting_area_above":26684,"pass_q12":978,"pass_q24":102}},"areas":{"1":{},"2":{}},"winners":[]}
