@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'PrimeIntervalTransfer.interval_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeIntervalTransfer.interval_le_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeIntervalTransfer.modular_le_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeIntervalTransfer.modular_le_twice_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

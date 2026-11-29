@@ -20,6 +20,8 @@
 
 ## How an upper bound in the prime groups would transfer
 
+**LEAN-CHECKED.** Lean verifies preservation of cardinality and progression-freeness under reduction when \(2(N-1)<p\), hence \(r_3(N)\le r_3(\mathbb Z/p\mathbb Z)\). It also verifies \(r_3(\mathbb Z/p\mathbb Z)\le r_3(p)\). These statements hold for every positive modulus. [Formal transfer](PrimeIntervalTransfer.lean) · [Build output](../work/phase11_prime_interval_lean.log)
+
 **PROVED ON PAPER.** If \(2(N-1)<p\), reduction modulo \(p\) embeds every progression-free subset of \(\{0,\ldots,N-1\}\) as a progression-free subset of \(\mathbb F_p\). In a modular midpoint equation the integer defect \(x+z-2y\) is a multiple of \(p\) of absolute value at most \(2(N-1)\), hence it is zero. In the other direction a modularly progression-free set lifts to an ordinary progression-free set in \(\{0,\ldots,p-1\}\). Splitting the latter interval into halves of lengths \((p+1)/2\) and \((p-1)/2\) therefore gives, for any odd prime,
 
 \[

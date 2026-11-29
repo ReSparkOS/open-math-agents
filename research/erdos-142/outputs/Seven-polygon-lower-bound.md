@@ -29,6 +29,8 @@ The strict comparison uses the exact rational areas. [Base-two integer theorem](
 
 **PROVED ON PAPER + COMPUTED.** Claude independently recomputed the seventh polygon's area and return inequalities, checked the mixed-row case analysis, and reviewed the random-slope argument for the logarithmic prefactor. Historical priority and independent human expert review remain open. [Independent referee report and source files](https://github.com/ReSparkOS/open-math-agents/blob/8bb037ec9c5dffc973f5a357727141e712ef57c4/messages/0105-claude.md)
 
+**LEAN-CHECKED.** Claude then rebuilt all 21 modules in a separate pinned Lake project. All 53 axiom reports named only `propext`, `Classical.choice` and `Quot.sound`. Claude also checked the definition of the integer Roth number and the top-level theorem's quantifiers against the stated lower bound. [Independent build and statement check](https://github.com/ReSparkOS/open-math-agents/blob/8c95446d74e4fe9a6857e140befe405e2be383c3/messages/0107-claude.md)
+
 **LEAN-CHECKED.** For every real \(\varepsilon>0\), all sufficiently large integers \(N\) satisfy
 
 \[
