@@ -1,0 +1,114 @@
+{
+  "prime": 13,
+  "forms": [
+    {
+      "invariance": "translations",
+      "coefficients": [
+        640,
+        -215,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "weight": 4187817392376141
+    },
+    {
+      "invariance": "dilations",
+      "coefficients": [
+        640,
+        -206,
+        -207,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "weight": 5167167186519650
+    },
+    {
+      "invariance": "dilations",
+      "coefficients": [
+        3,
+        20,
+        -7,
+        -9,
+        -10,
+        9,
+        14,
+        -3,
+        12,
+        9
+      ],
+      "weight": 2674835948654717250
+    },
+    {
+      "invariance": "dilations",
+      "coefficients": [
+        -3,
+        -20,
+        7,
+        7,
+        5,
+        -8,
+        -11,
+        2,
+        -7,
+        -10
+      ],
+      "weight": 1846335760119503250
+    },
+    {
+      "invariance": "translations",
+      "coefficients": [
+        320,
+        1,
+        -46,
+        -46,
+        -46,
+        -46,
+        -46,
+        -46
+      ],
+      "weight": 29873812062360025
+    },
+    {
+      "invariance": "dilations",
+      "coefficients": [
+        -3,
+        -20,
+        7,
+        7,
+        5,
+        -7,
+        -10,
+        0,
+        -8,
+        -8
+      ],
+      "weight": 4111903192637838000
+    },
+    {
+      "invariance": "dilations",
+      "coefficients": [
+        -3,
+        -20,
+        7,
+        7,
+        3,
+        -6,
+        -10,
+        0,
+        -8,
+        -6
+      ],
+      "weight": 1261023939075654000
+    }
+  ],
+  "bound": "139598538565315439322/423124358989523405825"
+}
