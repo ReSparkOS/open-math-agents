@@ -1,0 +1,4 @@
+points 82 dimension 4 midpoint triples 1588 -> ADMISSIBLE (height exists)
+three-distinct-point midpoint triples inside S: 1036 (nonzero is fine: the height handles them)
+points 247 dimension 5 midpoint triples 11361 -> ADMISSIBLE (height exists)
+three-distinct-point midpoint triples inside S: 8427 (nonzero is fine: the height handles them)
