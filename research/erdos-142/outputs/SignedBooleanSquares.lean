@@ -143,9 +143,59 @@ theorem coefficient_vanishes {k : ℕ} (q : I → ℝ) {support : Finset (Finset
   intro S hS
   exact if_neg (fun inc => (Nat.not_le_of_lt large) ((Finset.card_le_card inc).trans (degree S hS)))
 
+private theorem lower_entry (u x y : ℝ) :
+    -(|u| * (x^2+y^2)) ≤ 2 * (u*x*y) := by
+  by_cases h : 0 ≤ u
+  · rw [abs_of_nonneg h]
+    nlinarith only [mul_nonneg h (sq_nonneg (x+y))]
+  · rw [abs_of_neg (lt_of_not_ge h)]
+    nlinarith only [mul_nonneg (neg_nonneg.mpr (le_of_lt (lt_of_not_ge h))) (sq_nonneg (x-y))]
+
+omit [DecidableEq I] in
+/-- A symmetric perturbation with uniformly bounded absolute row sums
+costs at most R times the squared coefficient norm. -/
+theorem gram_loss (A : I → I → ℝ) (v : I → ℝ) {R : ℝ}
+    (sym : ∀ i j, A i j = A j i) (rows : ∀ i, (∑ j, |A i j|) ≤ R) :
+    -(R * ∑ i, (v i)^2) ≤ ∑ i, ∑ j, A i j * v i * v j := by
+  classical
+  have bounds : (∑ i, ∑ j, |A i j| * (v i)^2) ≤ R * ∑ i, (v i)^2 := by
+    simp only [← Finset.sum_mul, Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    exact mul_le_mul_of_nonneg_right (rows i) (sq_nonneg _)
+  have reverse : (∑ i, ∑ j, |A i j| * (v j)^2) = ∑ i, ∑ j, |A i j| * (v i)^2 := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [sym j i]
+  have both := Finset.sum_le_sum (s:=Finset.univ) (fun i _ =>
+    Finset.sum_le_sum (s:=Finset.univ) (fun j _ => lower_entry (A i j) (v i) (v j)))
+  simp only [mul_add, Finset.sum_neg_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at both
+  linarith only [bounds,reverse,both]
+
+omit [DecidableEq I] in
+/-- Bounding the number and magnitude of nonzero entries gives the row-sum
+bound, with no restrictions on the signs of entries. -/
+theorem sparse_gram_loss (A : I → I → ℝ) (v : I → ℝ) (nbr : I → Finset I)
+    {K : ℕ} {M : ℝ} (hM : 0 ≤ M)
+    (sym : ∀ i j, A i j = A j i) (cover : ∀ i j, j ∉ nbr i → A i j=0)
+    (size : ∀ i, (nbr i).card ≤ K) (entry : ∀ i j, |A i j| ≤ M) :
+    -((K:ℝ)*M * ∑ i, (v i)^2) ≤ ∑ i, ∑ j, A i j * v i * v j := by
+  apply gram_loss A v sym
+  intro i
+  calc
+    _ = ∑ j ∈ nbr i, |A i j| :=
+      (Finset.sum_subset (Finset.subset_univ _) (fun j _ hj => by simp [cover i j hj])).symm
+    _ ≤ ∑ _j ∈ nbr i, M := Finset.sum_le_sum (fun j _ => entry i j)
+    _ = ((nbr i).card:ℝ)*M := by simp
+    _ ≤ (K:ℝ)*M := mul_le_mul_of_nonneg_right (by exact_mod_cast size i) hM
+
 #print axioms inner
 #print axioms signed_square
 #print axioms ordinary_square
 #print axioms coefficient_vanishes
+#print axioms sparse_gram_loss
 end
 end SignedBooleanSquares
