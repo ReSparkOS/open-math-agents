@@ -1,0 +1,7 @@
+  found 27 at 0s
+  found 28 at 0s
+  found 29 at 0s
+  found 30 at 0s
+  found 31 at 3s
+  found 32 at 3s
+{"moduli": [5, 5, 5], "cap": 16, "status": "FEASIBLE", "size": 32, "bound": 125.0, "violations": 0, "max_height": 16, "seconds": 420.0}
