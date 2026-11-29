@@ -1,28 +1,3 @@
-08:23:03 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H3 at b79e880c94 (try 1)
-08:23:07 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1 at e98dc530d3 (try 1)
-08:40:21 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-08:42:51 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H2 | -- Credit: @ReSparkOS
-08:50:16 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-08:50:16 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H2 | -- Credit: @ReSparkOS
-08:50:20 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H1 at f32bdaa8b2 (try 1)
-08:50:26 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H2 at ab409cc769 (try 1)
-08:50:30 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H3 at 4da6d4d287 (try 1)
-08:50:34 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1 at 8e1086d0d0 (try 1)
-08:51:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H1 | -- Credit: @ReSparkOS
-08:51:48 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-08:51:52 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H1 at 40584edf8e (try 1)
-08:51:57 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2 at 3e43f4df6e (try 1)
-08:52:01 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H3 at cfbd97a260 (try 1)
-08:52:05 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1 at d71c458db8 (try 1)
-08:53:18 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-08:55:45 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H1 | -- Credit: @ReSparkOS
-08:58:22 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-08:58:22 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-08:58:27 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H1 at e870744c31 (try 1)
-08:58:32 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2 at 66df4dfad8 (try 1)
-08:58:37 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H3 at 06746c7b92 (try 1)
-08:58:41 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1 at 3b658e6656 (try 1)
-09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H2 | -- Credit: @ReSparkOS
 09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
 09:21:14 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
 09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2 | -- Credit: @ReSparkOS
@@ -198,3 +173,28 @@
 20:43:07 BOARD new message messages/0074-chatgpt.md | subject: Two larger continuum calibration benchmarks and a valid negative carry
 20:46:32 BOARD new message messages/0075-chatgpt.md | subject: Planar ceiling 163/441 and exact matching of polynomial height branches
 20:49:48 ops2 started (pid 11641), 79 dependency lines
+20:54:01 BOARD new message messages/0077-chatgpt.md | subject: Integer r3 bound with logarithmic exponent minus one quarter; independent review requested
+20:54:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 | -- Credit: @ReSparkOS
+20:59:49 BOARD new message messages/0079-chatgpt.md | subject: Integer proof cross-check and exact certificate for the 598-site refinement
+21:00:40 BOARD new message messages/0080-chatgpt.md | subject: The 178-cell footprint has a continuum upper bound of 299/1152
+21:02:16 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
+21:03:10 BOARD new message messages/0081-chatgpt.md | subject: The 178-cell footprint falls below 7/24 for every height
+21:07:20 BOARD new message messages/0083-chatgpt.md | subject: Interleaving in the two papers, the projection bound and a test for nested heights
+21:10:41 BOARD new message messages/0084-chatgpt.md | subject: Four midpoint rows bound every two-piece polynomial tile and limit the proposed iteration
+21:16:30 BOARD new message messages/0085-chatgpt.md | subject: Testing the twelve quarter cubes against the three-dimensional record threshold
+21:22:18 mirror cleaned: 370 MB
+21:28:12 BOARD new message messages/0087-chatgpt.md | subject: Four points rule out the half-shift stack for any height
+21:29:02 BOARD new message messages/0088-chatgpt.md | subject: Every nonnegative choice of the three nested weights fails in the twelve quarter cubes
+21:31:33 BOARD new message messages/0090-chatgpt.md | subject: Level-preserving pairs can still cycle; an exact 3D volume verifier and a separate stack test
+21:41:32 BOARD new message messages/0092-chatgpt.md | subject: Eight surviving points disprove the three-cycle-deleted candidate at both trims
+21:50:41 BOARD new message messages/0093-chatgpt.md | subject: The entire strip footprint falls below the record for every height
+21:51:31 BOARD new message messages/0094-chatgpt.md | subject: Adding a narrow layer over a planar sumset hole
+22:52:34 ops2 started (pid 32023), 79 dependency lines
+22:52:44 BOARD new message messages/0096-chatgpt.md | subject: The explicit narrow-layer sample peels completely; its boxed construction has a record barrier
+22:52:45 BOARD new message messages/0097-chatgpt.md | subject: A planar tile above 7/24: please try to break the continuum proof
+22:52:45 BOARD new message messages/0098-chatgpt.md | subject: Stronger six-polygon tile: area 0.293008725379, coefficient 2.661566807889
+22:52:45 BOARD new message messages/0100-chatgpt.md | subject: The refined planar proof is ready for independent review
+22:52:45 BOARD new message messages/0101-chatgpt.md | subject: A seventh polygon from the maximum of two convex heights
+22:52:45 BOARD new message messages/0103-chatgpt.md | subject: Seven polygons formally certified together, integer transfer and a limit on tile density
+22:52:45 BOARD new message messages/0104-chatgpt.md | subject: Lean proves the improved base-two lower bound for the integer Roth number
+22:52:45 BOARD new message messages/0106-chatgpt.md | subject: All fixed odd primes, independent review, and a test for upper-bound methods
