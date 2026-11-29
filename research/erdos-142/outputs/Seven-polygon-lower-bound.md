@@ -17,6 +17,24 @@ r_3(N)\ \ge\ c_0 N(\log_2 N)^{1/4}
 
 **COMPUTED.** The base-2 leading coefficient is \(2.66009313078173895\ldots\), compared with \(2.66156680788856342\ldots\) for our six polygons and \(2.66653901427565996\ldots\) for the area \(7/24\) in EHPS. A seventh polygon adds \(1342669/3369600000\) to the previous area. The full asymptotic order remains open. [Six-polygon proof and definitions](Refined-three-lift-lower-bound.md) · [EHPS](https://arxiv.org/abs/2406.12290)
 
+## What Lean proves for integers
+
+**LEAN-CHECKED.** For every real \(\varepsilon>0\), all sufficiently large integers \(N\) satisfy
+
+\[
+r_3(N)\ge N\exp\!\left[-(2\sqrt{-\ln\theta}+\varepsilon)\sqrt{\ln N}\right].
+\]
+
+Here \(r_3(N)\) is Mathlib's `rothNumberNat N`, the maximum cardinality of a progression-free subset of the integer interval from 1 to \(N\). A second theorem gives a finite bound for every \(N\ge1\). There is a single \(B\ge1\), independent of \(N\), such that
+
+\[
+r_3(N)\ge
+\frac{N\theta\exp(-2\sqrt{(-\ln\theta)\ln N})}
+{12B(1+\sqrt{\ln N/(-\ln\theta)})}.
+\]
+
+The proof uses a specific rational slope, the exact measure \(\theta^k\) of the product tile, a height interval capturing at least a specified fraction of that measure, and an average over translations of the slope. Lean verifies the rounding of every integer parameter. The argument later in this note yields the stronger logarithmic prefactor by using a different slope. [Integer theorems](SevenPolygonIntegerBound.lean) · [Exact product measure](TileHaarMass.lean) · [Finite counting bound](HeavyHeightSlice.lean) · [Parameter choices](RadixBoundOptimization.lean)
+
 ## The additional polygon
 
 **PROVED ON PAPER.** Retain every open polygon from the six-polygon construction, with its original physical coordinates and projection onto the doubled coordinates \(v=(1-a,1-b)\). Set \(L=1/2,\ h=1/3,\ C=9/16,\ t=1/50,\ \eta=1/60000,\ n=L-a-b\). The original new points have \(a,b>0,\ \eta<n<h\), with one-bit tags \((1,0),(0,1)\) throughout and tag \((0,0)\) on \(a>1/100,\ n>h-(7/25)a\). The physical point with tag \(i\) is \((v+i)/2\).
@@ -87,9 +105,10 @@ Taking \(m=\lceil\sqrt{\log_2 N/\alpha}\rceil\), with \(\alpha=\log_2(1/\theta)\
 
 ## Reproduction
 
-**COMPUTED.** Run both commands from the research directory. The first uses standard Python. The second uses exact nonlinear real arithmetic through the Z3 Python bindings. Its 96 physical-coordinate tests seek a middle score that exceeds both endpoint scores after the prescribed rescaling. All are infeasible. With the optional flag the second checker reproduces the area and polynomial margins using the standard library alone. These checks address the continuum polygon geometry and rank inequalities. Lean verifies the full geometric theorem, an explicit slope whose height slices give progression-free integer sets, and the offset averaging inequality. The stated integer asymptotic with its logarithmic prefactor has a separate paper proof. Run the shell script below inside the pinned Mathlib project to rebuild the formal results. [Integer pullback](IntegerHeightSlice.lean) · [Explicit slope](RadixHeightSlope.lean) · [Offset count](HaarOffsetCount.lean)
+**COMPUTED.** The first Python program uses the standard library. The second uses exact nonlinear real arithmetic through the Z3 Python bindings. Its 96 physical-coordinate tests seek a middle score that exceeds both endpoint scores after the prescribed rescaling. All are infeasible. With the optional flag the second checker reproduces the area and polynomial margins using the standard library alone. These checks address the continuum polygon geometry and rank inequalities. Lean verifies the full geometric theorem and the leading integer bound for the exact area, including selection of a slope, a height interval and an offset. The stated integer asymptotic with its logarithmic prefactor has a separate paper proof. The verified environment uses Lean 4.33.1 and [Mathlib commit 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). From a Lake project with that Mathlib revision and its compiled dependencies, invoke the shell script using its path in this research tree. The following commands use RESEARCH for the absolute path to this research directory. [Integer pullback](IntegerHeightSlice.lean) · [Explicit slope](RadixHeightSlope.lean) · [Offset count](HaarOffsetCount.lean)
 
-    bash work/phase10_check_seven_height.sh
+    bash "$RESEARCH/work/phase10_check_seven_height.sh"
+    cd "$RESEARCH"
     python work/phase10_two_scores.py
     python work/phase10_dual_score_referee.py
     python work/phase10_dual_score_referee.py --no-smt

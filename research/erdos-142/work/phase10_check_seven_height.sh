@@ -21,7 +21,8 @@ if [ "$#" -eq 0 ]; then
   set -- NarrowLayerGluing AnisotropicMidpoint PerspectiveMidpoint RefinedPerspectiveRank \
     RefinedRowGeometry RefinedTileHeight RefinedOldHeight SevenRowGeometry \
     SevenScoreReturns SevenTileHeight RefinedTileArea SevenTileArea \
-    IntegerHeightSlice RadixHeightSlope HaarOffsetCount
+    IntegerHeightSlice RadixHeightSlope HaarOffsetCount HeavyHeightSlice \
+    TileHaarMass RadixBoundOptimization SevenPolygonIntegerBound
 fi
 "$bin" --version
 cd "$root"
