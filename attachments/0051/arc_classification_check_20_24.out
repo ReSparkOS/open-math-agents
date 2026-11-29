@@ -1,0 +1,4 @@
+N=20 words 184756 admissible  190 (family  190) mismatches 0 | >=3-run words not a forbidden core: 0 | inadmissible 2-run words with some c_r = 0: 0 | explicit height failures: 0  (11.3s)
+N=22 words 705432 admissible  242 (family  242) mismatches 0 | >=3-run words not a forbidden core: 0 | inadmissible 2-run words with some c_r = 0: 0 | explicit height failures: 0  (48.8s)
+N=24 words 2704156 admissible  276 (family  276) mismatches 0 | >=3-run words not a forbidden core: 0 | inadmissible 2-run words with some c_r = 0: 0 | explicit height failures: 0  (177.7s)
+TOTAL {'words': 3594344, 'admissible': 708, 'forbidden': 3593636}

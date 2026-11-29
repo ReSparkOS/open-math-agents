@@ -1,0 +1,48 @@
+c = 1/96    arcs [1/2, 1)                                                      semicircle
+c = 1/32    arcs [1/2, 1)                                                      semicircle
+c = 5/96    arcs [1/2, 1)                                                      semicircle
+c = 7/96    arcs [1/2, 1)                                                      semicircle
+c = 3/32    arcs [1/2, 1)                                                      semicircle
+c = 11/96   arcs [1/2, 1)                                                      semicircle
+c = 13/96   arcs [1/2, 1)                                                      semicircle
+c = 5/32    arcs [1/2, 1)                                                      semicircle
+c = 17/96   arcs [31/96, 1/2), [65/96, 1)                                      reflected two-arc E_b, b = 17/96 (pattern run 17/96 gap 17/96 run 31/96 gap 31/96)
+c = 19/96   arcs [29/96, 1/2), [67/96, 1)                                      reflected two-arc E_b, b = 19/96 (pattern run 19/96 gap 19/96 run 29/96 gap 29/96)
+c = 7/32    arcs [9/32, 1/2), [23/32, 1)                                       reflected two-arc E_b, b = 7/32 (pattern run 7/32 gap 7/32 run 9/32 gap 9/32)
+c = 23/96   arcs [25/96, 1/2), [71/96, 1)                                      reflected two-arc E_b, b = 23/96 (pattern run 23/96 gap 23/96 run 25/96 gap 25/96)
+c = 25/96   arcs [25/96, 1/2), [73/96, 1)                                      length 23/48
+c = 9/32    arcs [9/32, 1/2), [25/32, 1)                                       length 7/16
+c = 29/96   arcs [29/96, 1/2), [77/96, 1)                                      length 19/48
+c = 31/96   arcs [31/96, 1/2), [79/96, 1)                                      length 17/48
+c = 11/32   arcs [11/32, 1/2), [27/32, 1)                                      length 5/16
+c = 35/96   arcs [35/96, 1/2), [83/96, 1)                                      length 13/48
+c = 37/96   arcs [37/96, 1/2), [85/96, 1)                                      length 11/48
+c = 13/32   arcs [13/32, 1/2), [29/32, 1)                                      length 3/16
+c = 41/96   arcs                                                               length 0
+c = 43/96   arcs                                                               length 0
+c = 15/32   arcs                                                               length 0
+c = 47/96   arcs                                                               length 0
+c = 49/96   arcs                                                               length 0
+c = 17/32   arcs                                                               length 0
+c = 53/96   arcs                                                               length 0
+c = 55/96   arcs                                                               length 0
+c = 19/32   arcs                                                               length 0
+c = 59/96   arcs                                                               length 0
+c = 61/96   arcs                                                               length 0
+c = 21/32   arcs                                                               length 0
+c = 65/96   arcs [1/2, 65/96)                                                  length 17/96
+c = 67/96   arcs [1/2, 67/96)                                                  length 19/96
+c = 23/32   arcs [1/2, 23/32)                                                  length 7/32
+c = 71/96   arcs [1/2, 71/96)                                                  length 23/96
+c = 73/96   arcs [1/2, 73/96)                                                  length 25/96
+c = 25/32   arcs [1/2, 25/32)                                                  length 9/32
+c = 77/96   arcs [1/2, 77/96)                                                  length 29/96
+c = 79/96   arcs [1/2, 79/96)                                                  length 31/96
+c = 27/32   arcs [1/2, 27/32)                                                  length 11/32
+c = 83/96   arcs [1/2, 83/96)                                                  length 35/96
+c = 85/96   arcs [1/2, 85/96)                                                  length 37/96
+c = 29/32   arcs [1/2, 29/32)                                                  length 13/32
+c = 89/96   arcs [1/2, 89/96)                                                  length 41/96
+c = 91/96   arcs [1/2, 91/96)                                                  length 43/96
+c = 31/32   arcs [1/2, 31/32)                                                  length 15/32
+c = 95/96   arcs [1/2, 95/96)                                                  length 47/96

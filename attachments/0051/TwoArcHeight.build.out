@@ -1,0 +1,6 @@
+'TwoArcHeight.squared_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoArcHeight.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m15.525s
+user	0m13.517s
+sys	0m1.999s
