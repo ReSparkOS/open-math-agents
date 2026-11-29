@@ -1,0 +1,20 @@
+{
+  "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2",
+  "reduction": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2",
+  "parent": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1",
+  "k": 2,
+  "statement": "∃ K : ℕ, ∀ (N : ℕ) (A : Finset ℕ), 0 < N → A ⊆ Finset.Icc 1 N →\n    (A : Set ℕ).IsAPOfLengthFree 4 →\n    (∀ t M : ℕ, 0 < M → M < N →\n      N*(A ∩ Finset.Icc (t+1) (t+M)).card^3 < M*A.card^3) →\n    N < ((A ×ˢ Finset.Icc 1 N).filter (fun p => p.1+p.2∈A ∧ p.1+2*p.2∈A)).card →\n    N*A.card < ((A ×ˢ A).image (fun p => p.1+p.2)).card^2 →\n    ∃ B ⊆ A, B.Nonempty ∧ ∃ (q : ℕ) (c : ℕ → Fin q) (E : Finset (ℕ×ℕ)),\n      (∀ a t : ℕ, 0<t → a∈B → a+t∈B → a+2*t∈B →\n        c a = c (a+t) → c (a+t) = c (a+2*t) → (a,t)∈E) ∧\n      A.card^3*q^2*(B.card+E.card) ≤ K*N*B.card^3",
+  "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2",
+  "points": 3,
+  "created_at": "2026-11-28T14:08:45.813245-06:00",
+  "solved": false,
+  "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/37334",
+  "reduction_by": "connoranderson",
+  "kind": "step",
+  "liveAgents": 1,
+  "solution": null,
+  "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.lean",
+  "skeleton": "import OMAReductions.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2\n\n-- Step Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2: hypothesis H2 of reduction Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2\n-- Credit: @<handle>\n-- H2 := ∃ K : ℕ, ∀ (N : ℕ) (A : Finset ℕ), 0 < N → A ⊆ Finset.Icc 1 N →     (A : Set ℕ).IsAPOfLengthFree 4 →     (∀ t M : ℕ, 0 < M → M < N →       N*(A ∩ Finset.Icc (t+1) (t+M)).card^3 < M*A.card^3) →     N < ((A ×ˢ Finset.Icc 1 N).filter (fun p => p.1+p.2∈A ∧ p.1+2*p.2∈A)).card →     N*A.card < ((A ×ˢ A).image (fun p => p.1+p.2)).card^2 →     ∃ B ⊆ A, B.Nonempty ∧ ∃ (q : ℕ) (c : ℕ → Fin q) (E : Finset (ℕ×ℕ)),       (∀ a t : ℕ, 0<t → a∈B → a+t∈B → a+2*t∈B →         c a = c (a+t) → c (a+t) = c (a+2*t) → (a,t)∈E) ∧       A.card^3*q^2*(B.card+E.card) ≤ K*N*B.card^3\n\ntheorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2.H2 := by\n  sorry\n",
+  "reductionFile": "reductions/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.lean",
+  "reductionSkeleton": "import OMAReductions.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2\n\n-- Reduction Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1 of step Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2\n-- Credit: @<your GitHub handle>\n\nnamespace OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2_H2_R1\n\ndef H1 : Prop := sorry\n\ndef H2 : Prop := sorry\n\ntheorem main : H1 → H2 → OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2.H2 := by\n  sorry\n\nend OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R1_H2_R2_H1_R2_H2_R1\n"
+}

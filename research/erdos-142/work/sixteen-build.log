@@ -1,0 +1,12 @@
+work/SixteenPointTest.lean:98:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  0 ≤ b ≤ 4
+  2*b - c ≥ 0
+  a ≥ 9
+where
+ a := ↑(rothNumberNat 16)
+ b := ↑(rothNumberNat 8)
+ c := ↑(rothNumberNat (8 + 8))
+'SixteenPointTest.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixteenPointTest.true_maximum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

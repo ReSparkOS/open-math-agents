@@ -1,0 +1,7 @@
+work/MidpointProfiles.lean:190:4: error: Type mismatch: After simplification, term
+  bound
+ has type
+  (pack (2 * L) V C).card ≤ addRothNumber (pack m rightSeed C)
+but is expected to have type
+  5 * C.card ≤ addRothNumber (pack (2 * L) rightSeed C)
+'MidpointProfiles.interval_twins' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

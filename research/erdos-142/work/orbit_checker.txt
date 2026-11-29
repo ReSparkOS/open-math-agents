@@ -1,0 +1,44 @@
+-- Each internal node considers whether one digit occurs. A leaf either has at
+-- most ten possible digits left or identifies one of the explicit patterns.
+private inductive Tree where
+  | small
+  | found (i : Fin patterns.length)
+  | ask (i : ℕ) (included excluded : Tree)
+
+private def verify : Tree → List ℕ → List ℕ → Bool
+  | .small, may, _ => decide (may.length ≤ 10)
+  | .found i, _, must => patterns[i].x.all (fun j => must.contains j)
+  | .ask i a b, may, must =>
+    verify a may (i::must) && verify b (may.erase i) must
+
+private theorem verified_tree (t : Tree) (may must w : List ℕ)
+    (h : verify t may must = true) (hm : w ⊆ may) (hr : must ⊆ w) :
+    w.toFinset.card ≤ 10 ∨ ∃ r ∈ patterns, ∀ i ∈ r.x, i ∈ w := by
+  induction t generalizing may must with
+  | small =>
+    exact Or.inl ((Finset.card_le_card (List.toFinset_subset_toFinset.mpr hm)).trans
+      (List.toFinset_card_le.trans (of_decide_eq_true h)))
+  | found i =>
+    refine Or.inr ⟨patterns[i], List.getElem_mem _, fun j hj => hr ?_⟩
+    exact List.contains_iff_mem.mp (List.all_eq_true.mp h j hj)
+  | ask i a b ha hb =>
+    obtain ⟨h1,h2⟩ := Bool.and_eq_true_iff.mp h
+    by_cases hi : i ∈ w
+    · exact ha may (i::must) h1 hm (List.cons_subset.mpr ⟨hi,hr⟩)
+    · apply hb (may.erase i) must h2 _ hr
+      intro j hj
+      have hji : j ≠ i := fun he => hi (he ▸ hj)
+      exact (List.mem_erase_of_ne hji).mpr (hm hj)
+
+@TREE@
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 10000000 in
+private theorem checked : verify searchTree (List.range 19) [] = true := by decide
+
+private theorem hit (w : List ℕ) (hd : ∀ i ∈ w, i < 19) (hc : 10 < w.toFinset.card) :
+    ∃ t ∈ patterns, ∀ i ∈ t.x, i ∈ w := by
+  exact (verified_tree searchTree (List.range 19) [] w checked
+    (fun i hi => List.mem_range.mpr (hd i hi)) (List.nil_subset _)).resolve_left
+    (Nat.not_le_of_gt hc)
+

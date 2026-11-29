@@ -1,0 +1,2 @@
+'TernaryRigidity.rigid_near_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryRigidity.no_injective_cap_model' depends on axioms: [propext, Classical.choice, Quot.sound]

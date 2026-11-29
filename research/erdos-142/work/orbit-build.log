@@ -1,0 +1,19 @@
+work/DigitOrbit19.lean:180:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+work/DigitOrbit19.lean:166:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+work/DigitOrbit19.lean:203:8: error: (kernel) unknown constant '_private._stdin.0.DigitOrbit19.hit'
+'DigitOrbit19.eleven_digits_force_progression' depends on axioms: [propext,
+ Classical.choice,
+ eleven_digits_force_progression,
+ Quot.sound]
+work/DigitOrbit19.lean:252:11: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'DigitOrbit19.symmetric_family_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

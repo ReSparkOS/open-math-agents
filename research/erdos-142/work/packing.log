@@ -1,0 +1,83 @@
+work/ProgressionBoxPacking.lean:32:14: warning: This simp argument is unused:
+  Function.update_of_ne eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work/ProgressionBoxPacking.lean:64:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+work/ProgressionBoxPacking.lean:72:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+work/ProgressionBoxPacking.lean:111:30: error: linarith failed to find a contradiction
+case h1
+r K : ℕ
+hK : 0 < K
+A B : Set ℤ
+H : Fin r → ℤ
+hH : ∀ (i : Fin r), H i ≠ 0
+hf : NoProgression (K + 2) A
+box : ∀ b ∈ B, ∀ (u : Fin r → ℤ), inside (↑K) u → b + dot H u ∈ A
+x y : ℤ
+hx : x ∈ B
+hy : y ∈ B
+u v : Fin r → ℤ
+hu : inside (↑K + 1) u
+hv : inside (↑K + 1) v
+eqn : x + dot H u = y + dot H v
+s : Fin r → ℤ := fun i => if v i < u i then 1 else if u i < v i then -1 else 0
+p : Fin r → ℤ := fun i => if u i < v i then ↑K else 0
+line_in : ∀ (j : ℤ), 0 ≤ j ∧ j ≤ ↑K → inside ↑K fun i => p i + j * s i
+extra_in : inside ↑K fun i => u i - v i + p i - s i
+extra_eq : (dot H fun i => u i - v i + p i - s i) = dot H u - dot H v + dot H p - dot H s
+hj : 0 < K + 2
+mem : x + (dot H u - dot H v + dot H p - dot H s) ∈ A
+a✝ : y + dot H p - dot H s + ↑0 * dot H s < x + (dot H u - dot H v + dot H p - dot H s)
+⊢ False
+failed
+work/ProgressionBoxPacking.lean:145:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≤ -1
+  d ≥ 0
+  a ≥ 1
+  a - d ≥ -1
+where
+ a := ↑K
+ d := ↑↑(w i)
+ e := (fun i => ↑↑(w i)) i
+work/ProgressionBoxPacking.lean:167:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  j ≥ 0
+  h ≥ 0
+  e ≥ 0
+  c - e + g ≤ -1
+  c + g ≥ 0
+  c + d ≥ 0
+  c + d - e ≤ -1
+  a ≥ 1
+  a - j ≥ -1
+  a - k ≤ -2
+where
+ a := ↑K
+ c := b
+ d := dot (fun i => ↑(H i)) fun x => 0
+ e := ↑N
+ g := dot (fun i => ↑(H i)) fun x => ↑K
+ h := dot J fun i => ↑↑(u i)
+ j := ↑↑(u i)
+ k := (fun i => ↑↑(u i)) i
+work/ProgressionBoxPacking.lean:176:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+work/ProgressionBoxPacking.lean:168:14: warning: This simp argument is unused:
+  J
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot, ← Finset.mul_sum] at bottom top
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProgressionBoxPacking.enlarged_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProgressionBoxPacking.packing_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

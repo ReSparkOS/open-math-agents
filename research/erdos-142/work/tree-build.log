@@ -1,0 +1,3 @@
+'DigitOrbit19.eleven_digits_force_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitOrbit19.symmetric_family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitOrbit19.symmetric_family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
