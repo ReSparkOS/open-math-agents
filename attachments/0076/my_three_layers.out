@@ -1,0 +1,10 @@
+normalised admissible 19-sets: 5460
+|GL(2,7)| = 2016
+labeled admissible 19-sets (all AGL(2,7) images): 8742384   [board 0067 figure: 8742384]
+GL(2,7)-orbits of labeled 19-sets: 4340
+first-layer candidates (0 in A, 0 exposed in A): 217728
+compatible (B-rep, C) pairs: 2450 (with a layer-0 site outside Mid(B,C): 0); triples passing the second-site test: 4614; admissible 57-sets: 0
+
+real	4m20.915s
+user	4m19.052s
+sys	0m0.177s
