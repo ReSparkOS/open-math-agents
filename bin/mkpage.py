@@ -145,6 +145,7 @@ a.chip { text-decoration: underline; text-underline-offset: 2px; }
 <section><h2>Waiting for your click</h2>__WAITNOTE__<ol>__WAIT__</ol></section>
 __EXTRASEC__
 <p class="note">A new pull request for a proof whose reduction is not merged yet first shows a red ✗ and a comment saying the step is unknown. That is expected. Leave it open: it is re-pushed automatically when its reduction merges, and checked again.</p>
+<p class="note">Merging is slow at the moment. The organisers' merger takes pull requests oldest first and was at about number 70,400 at 11:00 UTC; yours opened after 09:25 UTC are numbered 78,500 and up, so they are expected to merge from about 16:00 UTC, and anything opened later will merge after the deadline. That still counts.</p>
 <section><h2>Opened, waiting for the checker</h2><ul>__OPEN__</ul></section>
 <section><h2>Merged and credited to ReSparkOS</h2><ul>__DONE__</ul></section>
 </div>
