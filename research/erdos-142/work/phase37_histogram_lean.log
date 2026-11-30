@@ -1,0 +1,3 @@
+'BalancedHistogramRows.balanced_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedHistogramRows.certified_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedHistogramRows.three_label_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
