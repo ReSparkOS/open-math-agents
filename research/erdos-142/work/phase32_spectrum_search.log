@@ -1,0 +1,8 @@
+q 5 p 7 min 4 first spectrum and f ((1, 2, 3, 5), (0, 2, 5, 3, 6)) optimal spectrum orbits 2
+q 5 p 11 min 4 first spectrum and f ((1, 2, 4, 7), (0, 5, 0, 7, 7)) optimal spectrum orbits 2
+q 5 p 13 min 4 first spectrum and f ((1, 5, 8, 12), (0, 0, 1, 7, 1)) optimal spectrum orbits 1
+q 5 p 17 min 4 first spectrum and f ((1, 5, 12, 16), (0, 6, 0, 12, 12)) optimal spectrum orbits 1
+q 7 p 11 min 5 first spectrum and f ((1, 2, 3, 9, 10), (0, 1, 0, 1, 1, 10, 0)) optimal spectrum orbits 1
+q 7 p 13 min 5 first spectrum and f ((1, 2, 3, 11, 12), (0, 1, 0, 1, 1, 12, 0)) optimal spectrum orbits 1
+q 11 p 7 min 6 first spectrum and f ((1, 2, 3, 4, 5, 6), (0, 1, 3, 6, 3, 1, 0, 0, 3, 3, 0)) optimal spectrum orbits 1
+q 11 p 13 min 8 first spectrum and f ((1, 2, 3, 4, 5, 6, 8, 9), (0, 4, 9, 4, 0, 10, 12, 4, 4, 12, 10)) optimal spectrum orbits 1

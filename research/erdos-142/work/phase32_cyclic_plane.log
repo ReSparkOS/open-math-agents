@@ -1,0 +1,5 @@
+first row (0, 0, 1, 0, 1, 1, 2) orbit 280
+first row (0, 0, 1, 3, 1, 2, 4) orbit 840
+partial row counts [(1, 2), (2, 2240), (3, 175)]
+No F7^2->F5 graph avoids all proper arithmetic progressions.
+Affine four-layer strips: 168. Minimum hitting set: 5; witness ((0, 0), (1, 0), (0, 1), (0, 3), (3, 0))

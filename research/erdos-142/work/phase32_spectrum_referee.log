@@ -1,0 +1,9 @@
+independent raw tables, q 5 p 7 minimum 4 multiplicative orbits [(1, 2, 3, 5), (1, 2, 5, 6)]
+independent raw tables, q 5 p 11 minimum 4 multiplicative orbits [(1, 2, 4, 7), (1, 3, 8, 10)]
+independent raw tables, q 5 p 13 minimum 4 multiplicative orbits [(1, 5, 8, 12)]
+independent raw tables, q 5 p 17 minimum 4 multiplicative orbits [(1, 5, 12, 16)]
+F5 x F7 -> F11, graph size 35 verified proper ordered domain rows 1190 image [0, 2, 3, 4, 5, 7, 8, 10]
+independent raw tables, q 7 p 11 minimum 5 multiplicative orbits [(1, 2, 3, 9, 10)]
+F7 x F7 -> F11 cannot use a separable scalar graph; every possible optimal-orbit pairing intersects.
+unequal near-prime inputs (4294967279, 4294967231) output 4294967291 dimension 2 bound 2976391089 proper arithmetic progression in labels (0, 6561, 13122)
+interval extraction at q 7 p 101 s 5 multiplier 9 length 5 largest extracted set (0, 2, 6)

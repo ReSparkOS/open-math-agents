@@ -1,0 +1,21 @@
+19-point witness; 33 retained affine lines; every one uses exactly two of the three labels
+normalized seven-hole masks 1786 affine types 16
+seven holes [0, 1, 2, 3, 4, 5, 9] partition states 430743
+seven holes [0, 1, 2, 3, 4, 6, 9] partition states 630889
+seven holes [0, 1, 2, 3, 4, 9, 10] partition states 636021
+seven holes [0, 1, 2, 3, 4, 9, 12] partition states 753954
+seven holes [0, 1, 2, 3, 4, 9, 18] partition states 698244
+seven holes [0, 1, 2, 3, 4, 9, 21] partition states 696656
+seven holes [0, 1, 2, 3, 4, 9, 24] partition states 747583
+seven holes [0, 1, 2, 3, 4, 9, 25] partition states 863574
+seven holes [0, 1, 2, 3, 6, 9, 13] partition states 514486
+seven holes [0, 1, 2, 3, 6, 9, 18] partition states 440648
+seven holes [0, 1, 2, 3, 6, 9, 19] partition states 452831
+seven holes [0, 1, 2, 3, 6, 9, 22] partition states 529657
+seven holes [0, 1, 2, 3, 9, 12, 16] partition states 736617
+seven holes [0, 1, 3, 4, 9, 10, 12] partition states 332385
+seven holes [0, 1, 3, 4, 9, 10, 14] partition states 548088
+seven holes [0, 3, 6, 9, 12, 15, 18] partition states 734793
+all unrestricted-color cases rejected; total distinct partition states across types 9747169
+plane has 36 pairs, 12 lines, 54 four-point caps
+upper density exponent using x=3/5: tau squared 0.006002716

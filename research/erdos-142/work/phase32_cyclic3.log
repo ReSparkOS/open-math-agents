@@ -1,0 +1,8 @@
+p=3; normalized interval maximum 8; none extend to 9
+1 and 2 have constant maps (no distinct input triple)
+3 1 001
+4 2 0220
+5 3 -
+6 5 001001
+7 5 -
+8 3 02200220
