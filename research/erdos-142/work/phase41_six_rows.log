@@ -1,0 +1,4 @@
+colored role 0 component edge counts [1, 1, 2, 2, 3, 3]
+colored role 1 component edge counts [1, 1, 2, 2, 3, 3]
+colored role 2 component edge counts [1, 1, 2, 2, 3, 3]
+alternating identity {(1, 1): 4, (1, 2): -4} residue 8 excluded in all 729 assignments

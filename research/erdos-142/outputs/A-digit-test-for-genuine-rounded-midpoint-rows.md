@@ -43,6 +43,24 @@ For site separation, each same-role pair before cropping is uniform on ordered d
 
 The exceptional probability for size, distance, and the false-row tests together is \(o(1)\). The expected number of surviving designated ordered rows on the good event is at least \((1/8-o(1))2W(A)\), since the count off that event is at most \(2W(A)\). In particular a good choice retains at least \(W(A)/8\) distinct tagged endpoint pairs for all large \(m\). Combining the preliminary factor 32 proves \(w/256\).
 
+### Four alternating edges can be ruled out one digit at a time
+
+**PROVED ON PAPER.** Join \(u\in X\) to \(s\in Z\) when a transversal row passes everywhere, and color the edge by its middle \(v\in Y\). The color is unique and the coloring is proper. Even if one forgets the integer representatives, the strengthened digit promises above rule out a path or cycle of four edges in two alternating colors.
+
+Write the four proposed rows as \((u_0,v,s_0),(u_1,v',s_0),(u_1,v,s_1),(u_2,v',s_1)\) with \(v\ne v'\). Properness forces \(u_0\ne u_1\). At a single digit let \(e_1,\ldots,e_4\) be the four local residues, taken modulo 16. Then
+\[
+               e_1-e_2-e_3+e_4 = u_{0,i}+u_{2,i}-2u_{1,i}\pmod{16}.
+\]
+When the four rows all pass this digit, the right side has cyclic distance at most four from zero. On the other hand the internal triple \((u_0,u_1,u_2)\) has local distance greater than four on at least \((1/4-\epsilon)k\) digits. This applies when \(u_0=u_2\) too. Thus at each of those positions at least one of the four candidate rows fails. For a path starting on the other side interchange the endpoint roles.
+
+The graph property is called a *star edge coloring*. Its connection with progression-free integer sets predates this calculation. The digit proof also counts how often at least one of the four tests must reject when a putative configuration is presented. A bound strong enough for Erdős 142 would need more than the exclusion of this one pattern. [Dvořák, Mohar and Šámal](https://arxiv.org/abs/1011.3376)
+
+### A six-edge obstruction missed by all three star colorings
+
+**PROVED ON PAPER.** Take the six endpoint edges in cyclic order \((u_0,s_0),(u_1,s_0),(u_1,s_1),(u_2,s_1),(u_2,s_2),(u_0,s_2)\). Assign them three distinct middle labels in order \(a,b,c,a,c,b\). Regard each of the three roles in turn as the color of an edge between the other two. All three graphs are properly star edge colored. Nevertheless the six triples cannot all be ordinary rows. The alternating sum of their residuals cancels both endpoint sets and gives \(4(b-c)\), which is nonzero for distinct integer labels.
+
+The randomly chosen words in the reduction can also make the low two bits of any two distinct sites differ by 2 modulo 4 on at least \((1/4-\epsilon)k\) positions: apply the pair concentration argument to this event of probability \(1/4\) for independent hexadecimal digits. At any such position for \(b,c\), the six residuals have alternating sum 8 modulo 16. Six residues with cyclic distances at most one cannot have this sum. Hence a positive fraction of positions already reject at least one of these six candidate rows. [Exact check of each colored projection and all 729 local error assignments](../work/phase41_six_rows.py) · [Output](../work/phase41_six_rows.log)
+
 ### Verification
 
 **LEAN-CHECKED.** Lean verifies the two base-16 carry implications and both modulo-256 tag classifications. These are the local arithmetic statements. The probabilistic reduction above is proved on paper. [Lean source](MidpointDigitSeparation.lean) · [Axiom reports](../work/phase41_digit_lean.log)
