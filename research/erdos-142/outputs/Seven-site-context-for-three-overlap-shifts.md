@@ -44,3 +44,7 @@ $$
  D\ge n/2-4r/13+(10/39)M.
 $$
 Dropping its nonnegative last term proves the stated bounds. [Geometric census](../work/phase24_sharp_face_discharge.py) · [Joint displacement and charge check](../work/phase24_seven_context.py)
+
+**LEAN-CHECKED finite pieces.** Lean checked the two charge tables on all 54 listed signatures, the 729 mixed-discrepancy bitmask inclusions, pairwise incompatibility of intersecting digit shapes, validity and width of the replacement alphabets, and the final cardinal arithmetic. The geometric completeness of the radius-three census, its interpretation on physical integers, and the joint replacement argument above are proved on paper and checked by the linked Python programs. [Lean source](SharpFaceDischarge.lean) · [Pinned kernel log](../work/phase24_sharp_face_lean.log) · [Source generator](../work/phase24_generate_sharp_face_lean.py)
+
+**COMPUTED independent referee.** A second implementation assigns a Boolean indicator to every site of the radius-three lattice ball, imposes every local arithmetic progression and root cube exclusion, and exhausts the resulting signatures with Z3. It matches all 54 signatures from the subset enumerator, with counts $1,4,16,33$ by root degree. [Independent full-ball model](../work/phase24_face_z3_referee.py) · [Exact comparison](../work/phase24_face_z3_referee.log)

@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SharpFaceDischarge.all_local_balances' depends on axioms: [propext]
+'SharpFaceDischarge.mixed_discrepancies' depends on axioms: [propext]
+'SharpFaceDischarge.disjoint_source_shapes' depends on axioms: [propext]
+'SharpFaceDischarge.replacement_valid' depends on axioms: [propext]
+'SharpFaceDischarge.seven_context_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

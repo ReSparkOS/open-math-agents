@@ -1,0 +1,29 @@
+0 /1024 area 296274333448 296274333449 gain -1 1 over 1000000000000
+1 /1024 area 296309983642 296309983643 gain 35650194 35650195 over 1000000000000
+2 /1024 area 296343462051 296343462052 gain 69128603 69128604 over 1000000000000
+4 /1024 area 296404020723 296404020724 gain 129687275 129687276 over 1000000000000
+8 /1024 area 296500085626 296500085627 gain 225752177 225752178 over 1000000000000
+12 /1024 area 296563301941 296563301942 gain 288968493 288968494 over 1000000000000
+16 /1024 area 296594053371 296594053372 gain 319719922 319719923 over 1000000000000
+20 /1024 area 296592586132 296592586133 gain 318252684 318252685 over 1000000000000
+24 /1024 area 296559078808 296559078809 gain 284745360 284745361 over 1000000000000
+32 /1024 area 296396464015 296396464016 gain 122130566 122130567 over 1000000000000
+40 /1024 area 296107062952 296107062953 gain -167270496 -167270495 over 1000000000000
+xi = 1/98 profile tangents = [(Fraction(25188265, 49970761), Fraction(98332416, 49970761)), (Fraction(21039761, 38427601), Fraction(43703296, 38427601)), (Fraction(1241125, 2076481), Fraction(1536444, 2076481))] old separator = 1/1000000000
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+positive-trim area 296594052462 296594052513 over 1000000000000
+rational upper gain displacement 47963977/3198128704 height width 1/64 trim 1/1000000000
+excluded geometric failures 211 {'old pairs never have new middles': 9, 'disjoint': 27, 'zero abscissa': 9, 'three new sites': 81, 'odd level doubling': 18, 'upper sum return root at C0': 18, 'lower sum margin on level and cap': 18, 'lower guard at C0': 1, 'positive-trim odd root ratio': 1, 'positive-trim zero root ratio': 1, 'zero points miss low guard': 1, 'old primary': 3, 'old secondary': 24}

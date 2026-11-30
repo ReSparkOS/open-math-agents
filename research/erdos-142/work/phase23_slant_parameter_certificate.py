@@ -58,7 +58,7 @@ class Tile:
         return A,B,c,h,T,D,H,K,slope,b0,C0
 
 
-def check_rows(tile,profile=None):
+def check_rows(tile,profile=None,low_keep=None):
     A,B,c,h,T,D,H,K,slope,b0,C0=tile.derive()
     X,lam,mu,eps,L=tile.xi,tile.lam,tile.mu,tile.eps,tile.L
     C=C0+eps
@@ -73,7 +73,7 @@ def check_rows(tile,profile=None):
     def old(x,y):
         s=x+y
         return z3.And(x>0,x<1,y>0,y<1,s<c,z3.Or(
-            z3.And(x>Q(1,2),s>A,s<B),
+            z3.And(x>Q(1,2),s>A,s<B,True if low_keep is None else low_keep(x,s)),
             z3.And(x>Q(1,2),s>B+eps,y<Q(1,2)-tau(s)),
             z3.And(x<Q(1,2),y>Q(1,2),s>B+eps,s+x>Q(3,2)+gap-tau(s))))
 
