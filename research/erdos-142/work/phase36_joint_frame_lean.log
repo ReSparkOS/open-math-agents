@@ -1,0 +1,2 @@
+'JointCornerFrame.all_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerFrame.zero_level_min' depends on axioms: [propext, Classical.choice, Quot.sound]

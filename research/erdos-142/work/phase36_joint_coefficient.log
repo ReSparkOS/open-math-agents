@@ -1,0 +1,3 @@
+Building JointCornerCoefficient
+'JointCornerCoefficient.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerCoefficient.coefficient_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

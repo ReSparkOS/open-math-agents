@@ -1,0 +1,10 @@
+Building JointCornerBase
+'JointCornerBase.witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerBase.volume_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building JointCornerCurves
+Building JointCornerMass
+'JointCornerMass.old_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerMass.old_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerMass.new_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerMass.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerMass.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

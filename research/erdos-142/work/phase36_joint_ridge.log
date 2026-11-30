@@ -1,0 +1,16 @@
+fixed L 0.577 optimum delta 0.0501060997012797 candidate limit 0.29714301439679114
+fixed L 0.57735 optimum delta 0.049862609955292896 candidate limit 0.2971430496678971
+fixed L 0.578 optimum delta 0.04940912206476573 candidate limit 0.29714293568860806
+fixed L 0.579 optimum delta 0.04870807885543232 candidate limit 0.2971423073639135
+fixed L 0.58 optimum delta 0.048002947084639674 candidate limit 0.29714113425154703
+fixed L 0.581 optimum delta 0.047293634503650865 candidate limit 0.2971394212302951
+fixed L 0.582 optimum delta 0.04658005812876096 candidate limit 0.2971371732308827
+numerical stationary parameters (0.5773571483740669, 0.04985763351526857, 0.002740830785881764, 0.010614386104900786) limiting area 0.29714304968200345
+parameters L displacement notch depth 153/265 35/702 1/365 9/848
+roof 37801900001358019/2716038000000000000 affine sections 18 reciprocal sections 6
+certified area lower 2971430496001119/10000000000000000 0.2971430496001119 coefficient upper 26463336594379143/10000000000000000 2.646333659437914
+rational Minkowski tests passed
+parameters L displacement notch depth 153/265 35/702 1/365 9/848
+roof 37801900001358019/2716038000000000000 affine sections 18 reciprocal sections 6
+certified area lower 2971430496001119/10000000000000000 0.2971430496001119 coefficient upper 26463336594379143/10000000000000000 2.646333659437914
+solver 5.4.1 exact nonlinear UNSAT {'old+old -> new': 4, 'old/new disjoint': 3, 'one old -> new with bad rank': 27, 'all new, bad tags or nonordinary base': 27}
