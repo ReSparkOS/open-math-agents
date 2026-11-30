@@ -1,0 +1,5 @@
+caps of size 9: 210, of size 10: 0 [1s]
+disjoint pairs of 9-caps: 630; pairwise disjoint triples: 420 [1s]
+over all disjoint 9-cap pairs, largest two-cap total in the 17 leftover sites: {14: 210, 15: 420}
+max four-cap total containing two 9-caps: 33 -> 34 sites IMPOSSIBLE [8s]
+nonconstant graph rows: f17 0, f35 0, f35five 0; f17 equals the Lean table: True

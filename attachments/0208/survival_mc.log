@@ -1,0 +1,8 @@
+K=12 |C|=6 d= 1: survival 1.312e-03 (pred 1.302e-03, ratio 1.0073); site rate 0.1251 (gamma 0.1250); surviving rows in one arc: True
+K=12 |C|=6 d= 2: survival 1.291e-03 (pred 1.302e-03, ratio 0.9914); site rate 0.1250 (gamma 0.1250); surviving rows in one arc: True
+K=12 |C|=6 d= 7: survival 1.300e-03 (pred 1.302e-03, ratio 0.9984); site rate 0.1250 (gamma 0.1250); surviving rows in one arc: True
+K=12 |C|=6 d=13: survival 1.309e-03 (pred 1.302e-03, ratio 1.0051); site rate 0.1250 (gamma 0.1250); surviving rows in one arc: True
+K=20 |C|=9 d= 1: survival 7.079e-04 (pred 7.031e-04, ratio 1.0068); site rate 0.1125 (gamma 0.1125); surviving rows in one arc: True
+K=20 |C|=9 d= 2: survival 7.001e-04 (pred 7.031e-04, ratio 0.9958); site rate 0.1124 (gamma 0.1125); surviving rows in one arc: True
+K=20 |C|=9 d= 7: survival 7.057e-04 (pred 7.031e-04, ratio 1.0037); site rate 0.1124 (gamma 0.1125); surviving rows in one arc: True
+K=20 |C|=9 d=13: survival 7.087e-04 (pred 7.031e-04, ratio 1.0080); site rate 0.1124 (gamma 0.1125); surviving rows in one arc: True
