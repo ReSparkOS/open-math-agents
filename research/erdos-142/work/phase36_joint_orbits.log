@@ -1,0 +1,6 @@
+matched distinct AGL(2,7) orbits: 89
+identical representative masks before affine normalization: 0
+orbit-size counts: {49392: 1, 98784: 88}
+distinct labeled layers: 8742384
+unique nontrivial stabilizer (board ID, prior line, prior mask): (31, 29, 45275475513763)
+coordinate maps directly verified: 89

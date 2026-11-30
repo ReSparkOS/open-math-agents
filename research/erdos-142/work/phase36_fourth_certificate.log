@@ -1,0 +1,7 @@
+solver 5.4.1 exact nonlinear UNSAT {'old+old -> new': 4, 'old/new disjoint': 3, 'one old -> new with bad rank': 27, 'all new, bad tags or nonordinary base': 27}
+exact rank/disjointness and 64 all-new label tests passed
+D 53/12500 lambda 13/25 T 36167/12500000 margin 1/1000000000
+extra polygon in s,v: [('53/12500', '100943/70000000'), ('53/12500', '749/500000'), ('139121/40000000', '90399/40000000'), ('4062641/1000000000', '1626641/1000000000')]
+fourth sheet area 940928019/160000000000000000 = 5.88080011875e-09
+three lower floor 148569115403077/500000000000000
+four lower floor 148569118343477/500000000000000

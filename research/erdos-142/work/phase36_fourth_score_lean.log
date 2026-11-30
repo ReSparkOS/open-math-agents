@@ -1,0 +1,4 @@
+'FourthHingeScore.exponent_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourthHingeScore.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourthHingeScore.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourthHingeScore.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
