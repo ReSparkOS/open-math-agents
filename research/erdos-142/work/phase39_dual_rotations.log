@@ -1,0 +1,6 @@
+Input and tags: [0, 1, 3, 4] [0, 1, 3, 4, 9, 10, 12, 13]
+Cyclic rotations: [18, 22, 21, 20, 15, 5, 15, 9]
+Ordinary cap density: 32/2187
+Linear forms: 2106 phase probabilities tested: 6318
+Worst absolute phase discrepancy: 43/96
+Integer discrepancy numerator histogram: [(2, 258), (4, 198), (5, 300), (7, 264), (8, 270), (10, 186), (11, 192), (13, 90), (14, 138), (16, 60), (17, 42), (19, 24), (20, 24), (23, 6), (25, 18), (26, 12), (28, 12), (32, 6), (43, 6)]
