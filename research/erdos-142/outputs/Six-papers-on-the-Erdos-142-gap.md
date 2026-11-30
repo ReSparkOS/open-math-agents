@@ -1,5 +1,7 @@
 # What the six papers contribute to Erdős 142
 
+**Later preprint.** The \(1/9\) exponent below is the strongest in these six attachments. Raghavan's 2026 Theorem 1.4 sharpens the integer density upper bound to \(\exp[-\Omega((\log N/\log\log N)^{1/6})]\). The displayed final inequality in its proof gives the theorem's log-log correction. A November review draft claims removal of that correction. [Raghavan, Theorem 1.4](https://arxiv.org/html/2603.27045v3#S1) · [Kıral's draft](https://doi.org/10.5281/zenodo.24643030) · [What this changes in our sifting test](One-unsifted-endpoint-in-the-Roth-argument.md)
+
 **PROVED ON PAPER (published).** The six supplied versions trace two developments. The joint [Elsholtz–Hunter–Proske–Sauermann paper](https://arxiv.org/html/2406.12290v1) replaces the two earlier construction manuscripts. Their Proposition 2.2 puts a bounded height on a planar set of area approaching \(7/24\), with gain at every modular midpoint at least the squared ordinary distance between the endpoints. Theorem 1.1 transfers this to an integer lower bound whose base-two coefficient is \(2\sqrt{\log_2(24/7)}\). Immediately after Theorem 1.3 the authors identify increasing the area as a way to improve the coefficient. Our [critical-cut theorem and build](Critical-cut-reproduction.md) address that specific numerical target.
 
 | Attached paper | What to use |
