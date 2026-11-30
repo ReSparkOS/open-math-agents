@@ -1,0 +1,4 @@
+ordered ten-row tables=625; {'coincidence': 216, 'forced zero squared distance': 6, 'progression': 403}
+In each remaining table the two input spheres force distinct sites to have distance zero.
+All six are in one orbit under independent label permutations and role permutations.
+The common square centered at (1/2,1/2) attains nine rows.
