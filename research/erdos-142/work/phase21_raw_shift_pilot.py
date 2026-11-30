@@ -5,6 +5,7 @@ visits every such progression-free subset in increasing order. Exact
 integer dot products give both the raw and the centered profile scores.
 """
 from fractions import Fraction
+from collections import Counter
 
 def maximum_caps(p):
     half = pow(2, -1, p)
@@ -58,8 +59,32 @@ def compare(p):
     print(p,k,len(winners),extrema,"misses",missed,"example",witness)
     return missed
 
+
+def window_test():
+    p, length = 53, 17
+    directions = range(1,(p+1)//2)
+    histogram = Counter()
+    for points in maximum_caps(p):
+        A = set(points)
+        k = len(A)
+        C = [sum((x+d)%p in A for x in A) for d in range(p)]
+        H = {d: sum(C[t]*C[(t+d)%p] for t in range(p)) for d in directions}
+        peak = max(H.values())
+        # 90 percent of the excess over the spatial mean k^4/p.
+        assert p*peak > k**4
+        shortlist = [d for d in directions if 10*p*H[d] >= 9*p*peak+k**4]
+        def largest_window(d):
+            return max(sum((a+j*d)%p in A for j in range(length)) for a in range(p))
+        best = {d: largest_window(d) for d in directions}
+        restricted = max(best[d] for d in shortlist)
+        unrestricted = max(best.values())
+        histogram[restricted,unrestricted] += 1
+    assert histogram == {(6,7):440,(7,7):110,(5,7):110,(8,8):110}
+    print("maximum occupancies in length-17 windows (shortlist, unrestricted)",histogram)
+
 if __name__ == "__main__":
     for p in (11,13,17,19,23,29,31,37,41,43,47):
         assert compare(p) == 0
     assert compare(53) == 110
+    window_test()
 

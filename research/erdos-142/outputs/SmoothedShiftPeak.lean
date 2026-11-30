@@ -32,4 +32,34 @@ theorem crossValues : smoothed 12 = 298 ∧ smoothed 41 = 298 ∧
 #print axioms smoothedPeaks
 #print axioms crossValues
 
+namespace DensityWindow
+
+def sites : List Nat := [0,1,3,4,11,14,31,33,36,37,40]
+def counts : Array Nat := ((List.range 53).map fun d =>
+  (sites.filter fun x => sites.contains ((x + d) % 53)).length).toArray
+def agreement (d : Nat) : Nat :=
+  ((List.range 53).map fun t => counts[t]! * counts[(t+d)%53]!).sum
+def window (d a : Nat) : Nat :=
+  ((List.range 17).filter fun j => sites.contains ((a + j*d) % 53)).length
+
+theorem cap : (sites.all fun x => sites.all fun y => sites.all fun z =>
+    decide (x = y ∨ (x+z)%53 ≠ (2*y)%53)) = true := by decide
+theorem best : (shifts.filter fun d => decide (356 ≤ agreement d)) = [3,50] ∧
+    agreement 3 = 356 ∧ agreement 50 = 356 := by decide
+-- Integer rearrangement of H(d) - mean(H) ≥ (9/10)(356 - mean(H)).
+theorem shortlist :
+    (shifts.filter fun d => decide (9*53*356 + 11^4 ≤ 10*53*agreement d)) = [3,50] := by
+  decide
+theorem limitedWindows :
+    ([3,50].all fun d => (List.range 53).all fun a => decide (window d a ≤ 5)) = true ∧
+    window 3 51 = 5 := by decide
+theorem otherWindow : window 10 40 = 7 := by decide
+
+#print axioms cap
+#print axioms best
+#print axioms shortlist
+#print axioms limitedWindows
+#print axioms otherWindow
+
+end DensityWindow
 end SmoothedShiftPeak
