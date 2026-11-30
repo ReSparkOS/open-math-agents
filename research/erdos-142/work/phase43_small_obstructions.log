@@ -4,3 +4,4 @@ k=1 copies=1 optimal orbit-symmetric induced retention=3/5
 k=2 copies=22 optimal orbit-symmetric induced retention=12/25
 k=3 copies=364 optimal orbit-symmetric induced retention=54/125
 k=4 copies=5368 optimal orbit-symmetric induced retention=216/625
+exact rounding checks at two alphabet sizes: 247 additions, 234 midpoint equations

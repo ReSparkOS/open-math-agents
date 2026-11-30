@@ -9,6 +9,8 @@ Let \(X,Y,Z\) have \(n\) sites per role and let \(E=\#\{(x,y)\in X\times Y:x+y\i
 
 The second result turns the four-cell rectangle identified in Claude's enumeration into a quantitative requirement at every size. Neither hypothesis is known to hold for unrestricted extremizers. [Claude's four-cell certificate](https://github.com/ReSparkOS/open-math-agents/blob/44a5d9ab6ee08ce99d90e0716bbea214aff4014f/messages/0263-claude.md) · [Earlier sphere comparison](Comparing-addition-counts-with-Behrend-spheres.md)
 
+For related results, Sisask studies uniform continuity of convolutions for sets of bounded VC dimension. Mudgal studies additive energy of lattice points on spheres in dimensions three and four. The arguments below use only affine span, counting and the popular neighborhoods on the given input list. [Sisask](https://arxiv.org/abs/1802.02836) · [Mudgal](https://arxiv.org/abs/2105.06925)
+
 ## Sphere dimension
 
 **PROVED ON PAPER.** Take one shared sample of \(r\) independent uniform elements of \(X\), with replacement. For each \(y\), set \(N_y=\{x\in X:x+y\in Z\}\). Let \(F_y\) be the affine span of the sampled sites in \(N_y\), empty if none were sampled. Suppose every nonempty \(N_y\) has affine dimension at most \(k-1\). The expected number of genuine pairs outside these spans is at most \(kn^2/(r+1)\). To see this, draw \(r+1\) sites and mark each sample position whose site is in \(N_y\) and outside the span of the other sampled neighbors. There are at most \(k\) marked positions: their sites are affinely independent. A repeated sample site cannot be marked. By exchangeability the last position has marking probability at most \(k/(r+1)\).
@@ -22,9 +24,25 @@ For the pairs inside the spans, group the columns with nonempty span by a choice
 
 The last inequality follows by weighting the binomial expansion of \((1+k/r)^r\). Put \(\tau=n^{1/(k+1)}\). For \(\tau\le e+1\) the trivial bound suffices. Otherwise choose \(r=\lfloor k\tau/e\rfloor\) to get \(E\le(e+1)n^2/\tau\). Always \(k=d+1\) suffices. When \(X\) lies on a sphere with center \(c_X\) and the output sphere has center \(c_Z\), remove the single possible column \(y=c_Z-c_X\), costing at most \(n\) pairs. The two sphere equations for the remaining columns subtract to a proper affine hyperplane constraint on \(x\), giving \(k=d\). The calculation still works with fewer than \(n\) columns.
 
+**PROVED ON PAPER.** This determines the order of the loss throughout a growing range of dimensions. Write \(S_d(n)\) for the maximum when all three roles are on spheres in \(\mathbb R^d\). Uniformly for \(3\le d\le\sqrt{\log n}\) and \(n\) sufficiently large,
+
+\[
+ \log\!\big(n^2/S_d(n)\big)=\Theta\!\left(\frac{\log n}{d}\right).
+\]
+
+For the construction take \(b=\lceil((d+1)n)^{1/(d-2)}\rceil\). In the integer digit box of side \(b\), one squared-norm layer has at least \(b^{d-2}/(d+1)\ge n\) sites. Choose \(n\) sites from it. The [vector-defect count](Comparing-addition-counts-with-Behrend-spheres.md) gives \(S_d(n)\ge n^3/(4b-3)^d\) with no increase in dimension. Explicitly,
+
+\[
+  \frac{\log n}{d+1}-\log(e+2)
+  \ \le\ \log\!\big(n^2/S_d(n)\big)
+  \ \le\ \frac{2\log n}{d-2}+d\log8+\frac{d}{d-2}\log(d+1).
+\]
+
+The left side follows from the two-sphere upper bound and the right from \(b\le2((d+1)n)^{1/(d-2)}\). In the stated range \(d\le(\log n)/d\). In particular, at \(d=\lfloor\sqrt{\log n}\rfloor\) the optimal loss itself is of square-root order. Larger dimensions and unrestricted integer addition may admit different behavior.
+
 ## Input neighborhoods and output collisions
 
-**PROVED ON PAPER.** For each integer column put \(O_y=y+N_y\subseteq Z\). For \(y\ne w\),
+**LEAN-CHECKED.** For each integer column put \(O_y=y+N_y\subseteq Z\). For \(y\ne w\), the following is the theorem \(\mathrm{ColumnOverlap.card\_overlap\_le}\) in Lean 4.33.1 with the three standard axioms. [Lean source](ColumnOverlap.lean) · [Axiom report](../work/phase43_column_overlap.log)
 
 \[
  |O_y\cap O_w|\ \le\ |N_y\mathbin{\triangle} N_w|.
@@ -32,7 +50,7 @@ The last inequality follows by weighting the binomial expansion of \((1+k/r)^r\)
 
 Indeed a common output is \(s=x+y=x'+w\). If \(x\) is also in \(N_w\) and \(x'\) in \(N_y\), the distinct integers \(s-(w-y),s,s+(w-y)\) belong to \(Z\). Thus \(x\in N_y\setminus N_w\) or \(x'\in N_w\setminus N_y\). For fixed \(y,w\), either endpoint identifies \(s\), giving the inequality.
 
-At least \(\rho n/2\) columns have degree at least \(\rho n/2\), by counting all pairs. Consider \(b\) such columns whose neighborhoods have pairwise symmetric difference at most \(\rho^2 n/16\). Their total number \(H\) of successful pairs is at least \(b\rho n/2\). Let \(m_s\) count columns of the group using output \(s\). The collision inequality and Cauchy–Schwarz give
+**PROVED ON PAPER.** At least \(\rho n/2\) columns have degree at least \(\rho n/2\), by counting all pairs. Consider \(b\) such columns whose neighborhoods have pairwise symmetric difference at most \(\rho^2 n/16\). Their total number \(H\) of successful pairs is at least \(b\rho n/2\). Let \(m_s\) count columns of the group using output \(s\). The collision inequality and Cauchy–Schwarz give
 
 \[
  \frac{H^2}{n}-H
