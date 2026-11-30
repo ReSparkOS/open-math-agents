@@ -1,0 +1,2 @@
+'SharedAnchorHoles.reflected_hole' depends on axioms: [propext, Quot.sound]
+'SharedAnchorHoles.tag_residual' does not depend on any axioms

@@ -1,0 +1,3 @@
+All 105 nonempty caps in [0,8) tested; 338 designated edges in total.
+Planted input (edges, ordered proper rectangles, largest translation family): (16, 16, 4)
+All reflected holes, role exclusions and integer counting inequalities passed.
