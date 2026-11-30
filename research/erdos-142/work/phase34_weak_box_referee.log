@@ -1,0 +1,10 @@
+threefold pullback of the half square area 1/4 branches {'total': 162, 'open': 6, 'positive': 0, 'zero': 6, 'negative': 0} infimum 0
+  three-cycle: (1/12, 1/4) (5/12, 1/4) (3/4, 1/4) ; summing the three strict gains is impossible
+3/5-by-1/2, optimally centered area 3/10 branches {'total': 9, 'open': 3, 'positive': 0, 'zero': 1, 'negative': 2} infimum -1/10
+  proper interior witness: (7/60, 3/16) (71/120, 1/8) (1/15, 1/16) carry (-1, 0) gap -713/9600
+threefold pullback of the enlarged rectangle area 3/10 branches {'total': 162, 'open': 18, 'positive': 6, 'zero': 6, 'negative': 6} infimum -7/90
+  proper interior witness: (7/180, 3/16) (191/360, 1/8) (1/45, 1/16) carry (-1, 0) gap -5873/86400
+asymmetric boxes over a rotated five-point fibre area 3/1000 branches {'total': 675, 'open': 15, 'positive': 0, 'zero': 15, 'negative': 0} infimum 0
+same five boxes with one height shifted area 3/1000 branches {'total': 675, 'open': 15, 'positive': 2, 'zero': 9, 'negative': 4} infimum -1/100
+  proper interior witness: (9/400, 179/1200) (249/400, 419/1200) (89/400, 659/1200) carry (-1, 0) gap -1/100
+Edge-interior minimum: 3/16 at ('1/2', '0')

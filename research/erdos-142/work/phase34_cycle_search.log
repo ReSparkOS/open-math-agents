@@ -1,0 +1,5 @@
+radix 2 irreducible 25 cap 8 maximum (0+sqrt(8))/2 ties 4 periodic maximum sqrt(2) matrix 0 2 1 0 transitions 1 1 0 -1
+radix 3 irreducible 361 cap 144 maximum (1+sqrt(9))/2 ties 81 periodic maximum sqrt(4) matrix 1 1 2 0 transitions 1 0 -1 0 0 -1
+radix 4 irreducible 4225 cap 460 maximum (1+sqrt(9))/2 ties 284 periodic maximum sqrt(4) matrix 1 2 1 0 transitions 1 -1 1 0 0 -1 -1 -1
+radix 5 irreducible 44521 cap 1615 maximum (1+sqrt(17))/2 ties 4 periodic maximum sqrt(4) matrix 1 4 1 0 transitions 1 1 0 1 1 0 -1 -1 -1 -1
+radix 6 irreducible 442225 cap 5763 maximum (0+sqrt(32))/2 ties 48 periodic maximum sqrt(8) matrix 0 4 2 0 transitions 1 1 -1 1 1 -1 0 -1 0 -1 -1 -1

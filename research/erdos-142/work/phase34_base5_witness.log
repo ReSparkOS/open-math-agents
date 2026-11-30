@@ -1,0 +1,9 @@
+Reachable states modulo endpoint exchange: 13
+(0, 0, 0) ((0, False),)
+(0, 0, 1) ((0, True), (1, True))
+(0, 1, 0) ((-1, True), (0, True))
+(0, 1, 1) ((-1, True), (0, True), (1, True))
+(1, 0, 1) ((0, True), (1, True))
+(1, 1, 1) ((-1, True), (0, False), (1, True))
+Integer caps at lengths 0 through 8: [1, 1, 5, 9, 29, 65, 181, 441, 1165]
+Largest stationary-alternating two-alphabet product 4

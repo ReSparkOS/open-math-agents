@@ -1,0 +1,44 @@
+12 size 6 maxima 25 with zero certified windows 5 min best fraction 0
+13 size 7 maxima 6 with zero certified windows 0 min best fraction 1/8
+14 size 8 maxima 1 with zero certified windows 0 min best fraction 2/7
+15 size 8 maxima 4 with zero certified windows 1 min best fraction 0
+16 size 8 maxima 14 with zero certified windows 1 min best fraction 0
+17 size 8 maxima 43 with zero certified windows 15 min best fraction 0
+18 size 8 maxima 97 with zero certified windows 36 min best fraction 0
+19 size 8 maxima 220 with zero certified windows 169 min best fraction 0
+20 size 9 maxima 2 with zero certified windows 0 min best fraction 1/6
+21 size 9 maxima 18 with zero certified windows 16 min best fraction 0
+22 size 9 maxima 62 with zero certified windows 50 min best fraction 0
+23 size 9 maxima 232 with zero certified windows 212 min best fraction 0
+24 size 10 maxima 2 with zero certified windows 2 min best fraction 0
+25 size 10 maxima 33 with zero certified windows 18 min best fraction 0
+26 size 11 maxima 2 with zero certified windows 0 min best fraction 1/16
+27 size 11 maxima 12 with zero certified windows 8 min best fraction 0
+28 size 11 maxima 36 with zero certified windows 8 min best fraction 0
+Checked 809 exact maximizers, 8070 directed separator inequalities and 44118 window cuts.
+Counterexample 19 [2, 3, 5, 6, 11, 12, 14, 15] max actual fraction 7/11
+ h 5 width 2 threshold 20/19 largest certified site count 0 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 0 3 12
+ h 6 width 3 threshold 30/19 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 7 11
+ h 7 width 3 threshold 30/19 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 2 5 5 9
+ h 8 width 4 threshold 40/19 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 1 8
+ h 9 width 4 threshold 40/19 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 0 6
+Best unrestricted whole-fibre positive fraction 2/9
+Counterexample 24 [0, 1, 4, 6, 10, 15, 17, 18, 22, 23] max actual fraction 2/7
+ h 6 width 3 threshold 25/16 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 1 - 4 16
+ h 7 width 3 threshold 25/16 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 1 4 14
+ h 8 width 4 threshold 25/12 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 1 13
+ h 9 width 4 threshold 25/12 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 1 11
+ h 10 width 5 threshold 125/48 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 1 10
+ h 11 width 5 threshold 125/48 largest certified site count 0 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 0 0 8
+ h 12 width 6 threshold 25/8 largest certified site count 2 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 0 7
+Best unrestricted whole-fibre positive fraction 1/16
+Counterexample 28 [0, 2, 3, 7, 8, 10, 15, 19, 21, 24, 26] max actual fraction 2/5
+ h 7 width 3 threshold 165/112 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 0 4 18
+ h 8 width 4 threshold 55/28 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 1 - 6 17
+ h 9 width 4 threshold 55/28 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 1 - 6 15
+ h 10 width 5 threshold 275/112 largest certified site count 2 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 2 14
+ h 11 width 5 threshold 275/112 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 0 2 12
+ h 12 width 6 threshold 165/56 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 2 11
+ h 13 width 6 threshold 165/56 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 0 1 9
+ h 14 width 7 threshold 55/16 largest certified site count 1 binary / whole-fibre / affine-prime-fibre / genuine gain windows / tested 0 0 - 0 8
+Best unrestricted whole-fibre positive fraction 1/15
