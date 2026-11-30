@@ -1,0 +1,7 @@
+11^19 * 7^60 < 15^60: True ; bracket^(1/120) = 0.9985977096322289
+E X_h bound (q^2 - 5q/6) = -2/75 (claimed -2/75)
+McDiarmid exponent 2*(2/75)^2/(7/6)^2 = 32/30625 (claimed 32/30625)
+Hoeffding 2*(1/20)^2 = 1/200 (claimed 1/200)
+64000/30625 > 2: True ; 320000/30625 > 10: True ; log 324 < 10: True ; log 3 < 2: True
+eight-point example [0, 11, 19, 83, 99, 163, 171, 182]: cap True, eps_h = 1/8, eps_k = 1/8, sum = 1/4
+affine maps mod 59: 3422 maps, every image a cap: True; mean |A| = 5.0339 (= N q = 5.0339); max |E|e_xi|^2 - formula| = 6.51e-17 (sigma^2 = 0.005715)
