@@ -1,0 +1,3 @@
+'JointCornerSupportPrice.zero_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerSupportPrice.notch_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerSupportPrice.reflection_row' depends on axioms: [propext, Classical.choice, Quot.sound]
