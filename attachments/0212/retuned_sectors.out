@@ -1,0 +1,9 @@
+L=371/639 y=18/391: T=103/1278 h=103/426 V=55/426 H=79/213 A=371/639 B=1381/1278 c=773/639 a0=T-y=17269/499698
+c0: x in (0.250000, 0.290297], exact area -9.3437698719879e-15, Lean lower 0.0, area >= lower: False; sampled 0 pts: zero-sheet nan, old nan
+c1: x in (0.290297, 0.336333], exact area 0.000293077223198049, Lean lower 0.00029307722319804, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+c2: x in (0.336333, 0.395149], exact area 0.00219965736978323, Lean lower 0.00219965736978322, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+c3: x in (0.395149, 0.418167], exact area 0.00147404923740852, Lean lower 0.00147404923740851, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+c4: x in (0.418167, 0.465441], exact area 0.0020886570594536, Lean lower 0.0020886570594536, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+c5: x in (0.465441, 0.482721], exact area 0.000247079638362138, Lean lower 0.00024707963836213, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+c6: x in (0.482721, 0.500000], exact area 3.17160729206877e-5, Lean lower 3.171607292068e-05, area >= lower: True; sampled 200000 pts: zero-sheet 1.000000, old 0.000000; follows previous: True
+sum of exact sector areas 0.00633423660111688 ; my model zero sheet Z/4 = 0.006334236601

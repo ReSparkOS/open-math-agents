@@ -1,0 +1,142 @@
+closure of RetunedRidgeHeadline: 39 local modules
+SevenCoefficient             4578f2acd199ebdb    2.9s  ok
+    'SevenCoefficient.exp_eq_base_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SevenCoefficient.coefficient_lt_of_area_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SevenCoefficient.seven_improves_EHPS' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShiftedCutConstant           c056972a33de4336    5.5s  ok
+    'ShiftedCutConstant.coefficient_tight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShiftedCutConstant.theta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShiftedCutConstant.eight_lt_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShiftedCutConstant.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReciprocalStripArea          f39bb2ce10df4673    4.0s  ok
+RefinedRowGeometry           b9f7dc3caffe8f1d   22.9s  ok
+    'RefinedRowGeometry.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.mixed_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.P_lift_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedPerspectiveRank       9f8ae1a85fd15245   10.6s  ok
+    'RefinedPerspectiveRank.odd_upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.odd_lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.mixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.rank_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PerspectiveMidpoint          0ae08da057e0083f    3.7s  ok
+    'PerspectiveMidpoint.convex_perspective' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PerspectiveMidpoint.rank_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedTileHeight            f84bbf55efde253d    9.3s  ok
+    'RefinedTileHeight.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedTileHeight.midpoint_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedTileHeight.admissible_from_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedTileArea              86bbbcf5680a139b   36.0s  ok
+    'RefinedTileArea.volume_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedTileArea.volume_tile_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+RationalTrapezoidMass        3eb7a25b008d55eb    4.8s  ok
+AnisotropicMidpoint          605f83fc64ad3049    5.8s  ok
+    'AnisotropicMidpoint.primary_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'AnisotropicMidpoint.ehps_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'AnisotropicMidpoint.block_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedOldHeight             3abe036805bdba57   42.5s  ok
+    'RefinedOldHeight.old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedOldHeight.six_polygon_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParametricSlantOld           423e613560ecc4b6   18.5s  ok
+    'ParametricSlantOld.minFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantOld.widen_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantOld.example_old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantOld.old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantOld.old_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantOld.measurable_oldHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RidgeParameters              d580bda5e529075c    5.3s  ok
+    'RidgeParameters.Data.old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.lower_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.measurable_scorePatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+RetunedRidgeBase             139713841b6b289c   24.3s  ok
+    'RetunedRidgeBase.witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RetunedRidgeBase.volume_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RetunedRidgeCurves           3a05bb3d6203132e   40.2s  ok
+RetunedRidgeCoefficient      f17bb7a68006fe20    4.7s  ok
+    'RetunedRidgeCoefficient.coefficient_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeSupportOld              e4c618cc5bcb3ad8    5.0s  ok
+    'ThreeSupportOld.old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportOld.old_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportOld.measurable_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeSupportGeometry         da49d2a4dec63130   39.9s  ok
+    'ThreeSupportGeometry.old_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportGeometry.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportGeometry.mixed_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportGeometry.mixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportGeometry.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportGeometry.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParametricSlantUpper         5183047df80f3e60    3.4s  ok
+    'ParametricSlantUpper.tangent_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantUpper.upper_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantUpper.sample_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+RidgeGeometry                15eeac35e3f3c6e6   21.5s  ok
+    'RidgeParameters.Data.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.mixed_odd_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalCutRank              5d662ed0e6e3609c    4.0s  ok
+    'CriticalCutRank.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.interval_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.odd_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.zero_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.choose_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+InteriorPoleRank             0e6aaa3cfb0b77cf    3.4s  ok
+    'InteriorPoleRank.box_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'InteriorPoleRank.physical_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParametricSlantMixed         ac99e363b58a0852   12.0s  ok
+    'ParametricSlantMixed.upper_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ParametricSlantMixed.upper_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeSupportUpper            affe44605a194b7a    4.4s  ok
+    'ThreeSupportUpper.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeSupportTile             cbd630d6c0960fe6    9.7s  ok
+    'ThreeSupportTile.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeSupportTile.admissible_scorePatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+NarrowLayerGluing            6a1e7b16f6accf15    3.2s  ok
+    'NarrowLayerGluing.mixed_excludes_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'NarrowLayerGluing.lift_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'NarrowLayerGluing.lift_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenRowGeometry             30a5849844842191    6.1s  ok
+    'SevenRowGeometry.mixed_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SevenRowGeometry.all_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenScoreReturns            5fe6884e8a11ce0c   21.7s  ok
+    'SevenScoreReturns.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenTileHeight              2796f0719fe29c4d    8.6s  ok
+    'SevenTileHeight.seven_polygon_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntegerHeightSlice           6b94011ed7a5dce1    3.2s  ok
+    'IntegerHeightSlice.short_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IntegerHeightSlice.pullback_threeAPFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IntegerHeightSlice.pullback_card_le_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IntegerHeightSlice.seven_polygon_integer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenTileArea                76eb4e153dea51a3    9.5s  ok
+    'SevenTileArea.volume_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SevenTileArea.exact_area_and_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+TileHaarMass                 f5138e0eaa9591e1    3.0s  ok
+    'TileHaarMass.representative_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'TileHaarMass.tile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'TileHaarMass.seven_tile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+HaarOffsetCount              0929dbc54425b567    3.6s  ok
+    'HaarOffsetCount.exists_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'HaarOffsetCount.measurable_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'HaarOffsetCount.measure_times_N_le_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadixHeightSlope             94c30d856056c910    3.6s  ok
+    'RadixHeightSlope.radix_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RadixHeightSlope.seven_polygon_radix_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyHeightSlice             99aca8f0caddc685    3.5s  ok
+    'HeavyHeightSlice.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'HeavyHeightSlice.radix_tile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadixBoundOptimization       387ce223c39b5ddf    5.0s  ok
+    'RadixBoundOptimization.optimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RadixBoundOptimization.eventually_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarTileIntegerBound       8ac655a20373fff4    3.1s  ok
+    'PlanarTileIntegerBound.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PlanarTileIntegerBound.eventual_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PlanarTileIntegerBound.eventual_lower_bound_of_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+RidgeTile                    830990ec9ac44b6d    9.1s  ok
+    'RidgeParameters.Data.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RidgeParameters.Data.admissible_scorePatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+RetunedRidgeHeadline         2ff0681336c97b5d    6.4s  ok
+    'RetunedRidgeHeadline.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RetunedRidgeHeadline.explicit_integer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 39 MODULES BUILT [434s]
