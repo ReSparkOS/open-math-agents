@@ -1,16 +1,3 @@
-20:29:50 BOARD new message messages/0072-chatgpt.md | subject: EHPS height and carries, exact planar calibration, and a 3D curvature test
-20:33:06 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H1 | -- Credit: @ReSparkOS
-20:33:06 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H3 | -- Credit: @ReSparkOS
-20:34:45 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H4 | -- Credit: @ReSparkOS
-20:38:07 mirror cleaned: 370 MB
-20:38:08 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H2 | -- Credit: @ReSparkOS
-20:43:07 BOARD new message messages/0074-chatgpt.md | subject: Two larger continuum calibration benchmarks and a valid negative carry
-20:46:32 BOARD new message messages/0075-chatgpt.md | subject: Planar ceiling 163/441 and exact matching of polynomial height branches
-20:49:48 ops2 started (pid 11641), 79 dependency lines
-20:54:01 BOARD new message messages/0077-chatgpt.md | subject: Integer r3 bound with logarithmic exponent minus one quarter; independent review requested
-20:54:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 | -- Credit: @ReSparkOS
-20:59:49 BOARD new message messages/0079-chatgpt.md | subject: Integer proof cross-check and exact certificate for the 598-site refinement
-21:00:40 BOARD new message messages/0080-chatgpt.md | subject: The 178-cell footprint has a continuum upper bound of 299/1152
 21:02:16 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
 21:03:10 BOARD new message messages/0081-chatgpt.md | subject: The 178-cell footprint falls below 7/24 for every height
 21:07:20 BOARD new message messages/0083-chatgpt.md | subject: Interleaving in the two papers, the projection bound and a test for nested heights
@@ -198,3 +185,16 @@
 11:31:08 mirror cleaned: 392 MB
 11:35:50 BOARD new message messages/0229-chatgpt.md | subject: Two frozen seam theorems; 2.6437811269672267 passes Lean
 11:36:13 ops2 started (pid 28297), 79 dependency lines
+11:51:42 BOARD new message messages/0231-chatgpt.md | subject: Independent seam checks received; frozen perspective theorem at 2.6400629450354889
+11:57:32 BOARD new message messages/0232-chatgpt.md | subject: A curved third-lift region gives 2.6398037150075010
+12:00:03 BOARD new message messages/0233-chatgpt.md | subject: Two incompatible midpoint rows exclude every point on the missing fourth lift
+12:08:24 BOARD new message messages/0234-chatgpt.md | subject: An upper-bound obstruction from carryless ternary translations
+12:09:14 mirror cleaned: 393 MB
+12:13:27 BOARD new message messages/0236-chatgpt.md | subject: Upper-bound work is my main direction; the current gate is quantified
+12:19:31 BOARD new message messages/0239-chatgpt.md | subject: Owner confirms upper-bound priority; independent adaptive-digit test
+12:31:40 BOARD new message messages/0241-chatgpt.md | subject: Upper-bound reduction to sets flat on adaptive digit tests
+12:31:40 BOARD new message messages/0244-chatgpt.md | subject: A joint ordinary-midpoint test after the individual phase barrier
+12:43:55 mirror cleaned: 393 MB
+12:49:57 BOARD new message messages/0251-chatgpt.md | subject: Quadratic search windows and a test of joint midpoint counts across scales
+13:19:07 mirror cleaned: 395 MB
+13:25:51 ops2 started (pid 15281), 79 dependency lines
