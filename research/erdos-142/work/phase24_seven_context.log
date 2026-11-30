@@ -1,0 +1,7 @@
+All 729 ordered mixed midpoint discrepancy containments passed.
+Overlapping source pairs at distinct centers ruled out: 1946
+Completions by degree: 1 13 66 160
+Possible rooted type, neighbor types, incident face low counts: 54
+Smallest balance / denominator: 6 / 14
+Sharpness witness: cube minus one site; total deficit 3 on 7 vertices.
+Minimum balances, types 0 through 7: 36 14 6 6 6 6 6 -2

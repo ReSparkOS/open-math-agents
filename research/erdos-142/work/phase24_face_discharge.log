@@ -1,0 +1,4 @@
+Completions by root degree: 1 13 58 106
+Distinct (root type, multiset of neighbor types): [1, 4, 13, 24] total 42
+Smallest integer local balance: 6
+Every tested midpoint step of lattice length at most 3 has nonzero (1,5,25) image.
