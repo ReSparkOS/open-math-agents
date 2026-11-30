@@ -1,0 +1,4 @@
+import RidgePhysicalTerminal
+
+#print axioms HorizonRidgeParameters.Data.physical_zero_location
+#print axioms HorizonRidgeParameters.Data.physical_zero_terminal
