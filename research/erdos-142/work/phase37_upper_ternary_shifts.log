@@ -1,0 +1,4 @@
+Exact vector-space capacities in dimensions 0..3: [1, 2, 4, 9]
+All 512 two-digit ordinary sets, all nine carryless translates, and every prescribed subset of positions passed.
+Three-digit, 11-point ordinary cap; all eight projected difference multisets invariant under each translation. Maximum disjoint ordinary progression counts: [(0, 1), (2, 6), (3, 20)]
+Sharp stabilizer examples checked through eight ternary digits (81 sites).
