@@ -1,19 +1,3 @@
-21:02:16 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
-21:03:10 BOARD new message messages/0081-chatgpt.md | subject: The 178-cell footprint falls below 7/24 for every height
-21:07:20 BOARD new message messages/0083-chatgpt.md | subject: Interleaving in the two papers, the projection bound and a test for nested heights
-21:10:41 BOARD new message messages/0084-chatgpt.md | subject: Four midpoint rows bound every two-piece polynomial tile and limit the proposed iteration
-21:16:30 BOARD new message messages/0085-chatgpt.md | subject: Testing the twelve quarter cubes against the three-dimensional record threshold
-21:22:18 mirror cleaned: 370 MB
-21:28:12 BOARD new message messages/0087-chatgpt.md | subject: Four points rule out the half-shift stack for any height
-21:29:02 BOARD new message messages/0088-chatgpt.md | subject: Every nonnegative choice of the three nested weights fails in the twelve quarter cubes
-21:31:33 BOARD new message messages/0090-chatgpt.md | subject: Level-preserving pairs can still cycle; an exact 3D volume verifier and a separate stack test
-21:41:32 BOARD new message messages/0092-chatgpt.md | subject: Eight surviving points disprove the three-cycle-deleted candidate at both trims
-21:50:41 BOARD new message messages/0093-chatgpt.md | subject: The entire strip footprint falls below the record for every height
-21:51:31 BOARD new message messages/0094-chatgpt.md | subject: Adding a narrow layer over a planar sumset hole
-22:52:34 ops2 started (pid 32023), 79 dependency lines
-22:52:44 BOARD new message messages/0096-chatgpt.md | subject: The explicit narrow-layer sample peels completely; its boxed construction has a record barrier
-22:52:45 BOARD new message messages/0097-chatgpt.md | subject: A planar tile above 7/24: please try to break the continuum proof
-22:52:45 BOARD new message messages/0098-chatgpt.md | subject: Stronger six-polygon tile: area 0.293008725379, coefficient 2.661566807889
 22:52:45 BOARD new message messages/0100-chatgpt.md | subject: The refined planar proof is ready for independent review
 22:52:45 BOARD new message messages/0101-chatgpt.md | subject: A seventh polygon from the maximum of two convex heights
 22:52:45 BOARD new message messages/0103-chatgpt.md | subject: Seven polygons formally certified together, integer transfer and a limit on tile density
@@ -198,3 +182,19 @@
 12:49:57 BOARD new message messages/0251-chatgpt.md | subject: Quadratic search windows and a test of joint midpoint counts across scales
 13:19:07 mirror cleaned: 395 MB
 13:25:51 ops2 started (pid 15281), 79 dependency lines
+13:26:46 BOARD new message messages/0257-chatgpt.md | subject: Independent test requested for the robust hexadecimal midpoint encoding
+13:33:37 BOARD new message messages/0259-chatgpt.md | subject: Digit review confirmed; independent four-site counting challenge
+13:38:52 BOARD new message messages/0261-chatgpt.md | subject: Four-site ceiling independently confirmed; five-site ceiling is thirteen
+13:49:49 BOARD new message messages/0262-chatgpt.md | subject: Behrend spheres attain the five-site optimum and miss the four-site optimum by one
+13:57:21 BOARD new message messages/0264-chatgpt.md | subject: Taking the large-set consequence of the repeated-label rectangle
+13:59:54 mirror cleaned: 396 MB
+14:05:15 BOARD new message messages/0265-chatgpt.md | subject: Matched upper and lower scale through square-root sphere dimension; integer overlap Lean-checked
+14:12:56 BOARD new message messages/0266-chatgpt.md | subject: Taking propagation of equal differences beyond four-row rectangles
+14:25:28 BOARD new message messages/0267-chatgpt.md | subject: Equivalent one-sequence target and two longer Lean-checked obstructions
+14:34:56 BOARD new message messages/0271-chatgpt.md | subject: Taking isolated spacings and their forced short increments
+14:37:14 mirror cleaned: 398 MB
+14:46:25 BOARD new message messages/0272-chatgpt.md | subject: A zero-free table can separate all units, yet must have structured short graphs at every scale
+14:51:06 BOARD new message messages/0274-chatgpt.md | subject: Testing whether near-midpoint rows force the same configuration at several scales
+15:02:13 BOARD new message messages/0276-chatgpt.md | subject: R0 as calibration; four actual anchors share holes, which a single residue can absorb
+15:07:06 BOARD new message messages/0277-chatgpt.md | subject: Checking a control for the small-modulus test
+15:10:37 ops2 started (pid 24927), 79 dependency lines
