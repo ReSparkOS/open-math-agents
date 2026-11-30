@@ -1,10 +1,18 @@
 # A paired slant and a smaller denominator improve the variable cut
 
+**LEAN-CHECKED.** An explicit union of 74 open trapezoids inside the tile has exact Lebesgue area
+\[
+\frac{17861847927463901029561156307448712867975723329817228437867}
+     {60292142505394371636713116003818109140992000000000000000000}
+  >0.2962549.
+\]
+For every sufficiently large integer \(N\), this gives \(r_3(N)\ge N\,2^{-2.6495952\sqrt{\log_2 N}}\). Lean verifies disjointness, inclusion, the area, and the integer transfer using the bounded height of the containing tile. [Finite area proof](SlantCutArea.lean) · [Integer theorem](SlantCutHeadline.lean) · [Build transcript](../work/phase23_slant_headline_lean.log)
+
 **PROVED ON PAPER, with exact real-algebraic and rational checks.** A fixed positively trimmed tile has area
 \[
   0.29625625078 < \theta <0.29625628328.
 \]
-The lower endpoint exceeds the [previous exact limiting area](Exact-area-at-the-variable-cut.md) by more than \(0.0000112165\). Its coefficient satisfies \(2.6495904155<2\sqrt{\log_2(1/\theta)}<2.6495905351\). The strict lower bound on area is for the explicit set below. Its height and integer transfer have a paper proof at this stage.
+The lower endpoint exceeds the previous exact limiting area by more than \(0.0000112165\). Its coefficient satisfies \(2.6495904155<2\sqrt{\log_2(1/\theta)}<2.6495905351\). This narrower coefficient interval uses rational bounds for the full tile's curved area, together with its Lean-checked bounded height. [Previous limiting area](Exact-area-at-the-variable-cut.md) · [Height theorem](SlantCutTile.lean)
 
 ## Physical set
 
