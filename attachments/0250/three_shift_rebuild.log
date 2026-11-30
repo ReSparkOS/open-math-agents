@@ -1,0 +1,45 @@
+closure of ThreeShiftPacking: 8 local modules
+SaturatedCubePacking         133cce973dd8f36d    5.3s  ok
+    'SaturatedCubePacking.global_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SaturatedCubePacking.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryBlockNeighbors         fa4655f0cd4a7183    2.8s  ok
+    'BinaryBlockNeighbors.cube_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'BinaryBlockNeighbors.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'BinaryBlockNeighbors.displaced_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlternatingCapPaths          56b4fe26992e5c2e    4.9s  ok
+    'AlternatingCapPaths.corners_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'AlternatingCapPaths.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'AlternatingCapPaths.cap_consecutive_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+SaturatedDigitSubstitution   18c188ed9b41f85a    4.6s  ok
+    'SaturatedDigitSubstitution.cube_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SaturatedDigitSubstitution.scale_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SaturatedDigitSubstitution.ternary_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SaturatedDigitSubstitution.substitute' depends on axioms: [propext, Quot.sound]
+    'SaturatedDigitSubstitution.cube_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallSaturatedReplacements   ab77e30e1e7d192d   21.4s  ok
+    'SmallSaturatedReplacements.five_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SmallSaturatedReplacements.four_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SmallSaturatedReplacements.five_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SmallSaturatedReplacements.four_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SmallSaturatedReplacements.alphabet_sizes' depends on axioms: [propext, Quot.sound]
+    'SmallSaturatedReplacements.five_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SmallSaturatedReplacements.four_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+RobustSaturatedOverlaps      b0a915938ce972dd    6.2s  ok
+    'RobustSaturatedOverlaps.count_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.two_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.three_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.replace_all_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.near_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.near_overlap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RobustSaturatedOverlaps.max_overlap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IncompleteCubeRecursion      efa27a87e3412c01    4.9s  ok
+    'IncompleteCubeRecursion.half_locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IncompleteCubeRecursion.incomplete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IncompleteCubeRecursion.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'IncompleteCubeRecursion.separated_of_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeShiftPacking            c680b4ac66141abb    4.5s  ok
+    'ThreeShiftPacking.three_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeShiftPacking.near_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeShiftPacking.near_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ThreeShiftPacking.maximizer_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 8 MODULES BUILT [55s]
