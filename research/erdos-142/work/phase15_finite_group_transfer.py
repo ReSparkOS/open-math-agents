@@ -30,6 +30,51 @@ def thresholds():
         print(*row)
 
 
+def clip(points,a,b,c):
+    result=[]
+    for first,second in zip(points,points[1:]+points[:1]):
+        x,y=first;u,v=second
+        low=a*x+b*y-c; high=a*u+b*v-c
+        if low>=0:result.append(first)
+        if low*high<0:
+            ratio=low/(low-high)
+            result.append((x+ratio*(u-x),y+ratio*(v-y)))
+    if len(set(result))<3:return []
+    signed=sum(x*v-y*u for (x,y),(u,v) in zip(result,result[1:]+result[:1]))
+    return result if signed>0 else []
+
+
+def published_grid():
+    p=19;half=F(1,2)
+    # Union of Definition 4.1 for epsilon>0. The lower bounds shifted by
+    # epsilon become strict at epsilon=0. The printed upper bounds stay closed.
+    def inside(x,y):
+        s=x+y
+        return ((x>=half and F(2,3)<s<=F(7,6))
+                or (F(7,6)<s<=F(17,12) and
+                    (x>=half>y or (x<half<=y and x+s>F(3,2)))))
+    coordinates=[(1,0,half),(0,1,half),(1,1,F(2,3)),(1,1,F(7,6)),
+                 (1,1,F(17,12)),(2,1,F(3,2))]
+    regions=[[(F(0),F(0)),(F(1),F(0)),(F(1),F(1)),(F(0),F(1))]]
+    for a,b,c in coordinates:
+        for t in range(a+b):
+            offset=p*c%1+t
+            if not 0<offset<a+b:continue
+            regions=[new for cell in regions for sign in (1,-1)
+                     if (new:=clip(cell,sign*a,sign*b,sign*offset))]
+    phases=set()
+    for points in regions:
+        phases.add((sum(x for x,y in points)/len(points),sum(y for x,y in points)/len(points)))
+        for (x,y),(u,v) in zip(points,points[1:]+points[:1]):
+            phases.add((x%1,y%1));phases.add(((x+u)/2%1,(y+v)/2%1))
+    counts={(u,v):sum(inside((i+u)/p,(j+v)/p) for i,j in product(range(p),repeat=2))
+            for u,v in phases}
+    assert len(regions)==23 and len(phases)==88 and max(counts.values())==113
+    assert counts[F(11,12),F(0)]==113
+    print('published 19-grid supremum over shifts and positive epsilon:',max(counts.values()),
+          'from',len(regions),'chambers and',len(phases),'test phases incl. boundaries')
+
+
 def physical_piece(x,y):
     """Disjoint open pieces, directly from RefinedRowGeometry, SevenRowGeometry, EightTileArea."""
     eps=F(1,10**6);half=F(1,2);s=x+y
@@ -120,4 +165,5 @@ def discrete_certificate():
 if __name__=='__main__':
     assert __debug__
     thresholds()
+    published_grid()
     discrete_certificate()

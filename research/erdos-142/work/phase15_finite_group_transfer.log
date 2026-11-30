@@ -18,6 +18,7 @@ rounded planar alphabet counts (p, Hunter, seven, eight)
 59 1016 1022 1023
 61 1086 1092 1093
 67 1310 1318 1319
+published 19-grid supremum over shifts and positive epsilon: 113 from 23 chambers and 88 test phases incl. boundaries
 19-grid counts by physical polygon: [79, 6, 4, 14, 10, 0, 0, 1]
 number of nonconstant unordered-endpoint midpoint rows: 1804
 integer height range: 0 559 variance: 109549433/12996
