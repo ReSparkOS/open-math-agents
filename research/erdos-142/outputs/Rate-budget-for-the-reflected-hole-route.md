@@ -6,7 +6,7 @@
  r_3(N)\le N\exp\!\left[-c'(\log N)^{1/(s+2)}\right].
 \]
 
-This conclusion requires the improved piece to support the **same theorem on the next round**. The existing reflected-hole and shared-frequency estimates give no such iteration. Raghavan's published preprint states the integer upper bound with exponent \(c(\log N)^{1/6}/\log\log N\). In the conditional formula, \(s<4\) would improve its power, while \(s=4\) would remove the displayed logarithmic divisor. [Raghavan, *Improved Bounds for 3-Progressions*, v3](https://arxiv.org/abs/2603.27045v3)
+This conclusion requires the improved piece to support the **same theorem on the next round**. The existing reflected-hole and shared-frequency estimates give no such iteration. Raghavan's Theorem 1.4 states the integer upper bound with exponent \(c(\log N/\log\log N)^{1/6}\). Its abstract gives a weaker logarithmic factor. In the conditional formula, \(s<4\) would improve the power, while \(s=4\) would remove the divisor \((\log\log N)^{1/6}\). [Raghavan, *Improved Bounds for 3-Progressions*, Theorem 1.4](https://arxiv.org/html/2603.27045v3#S1.Thmtheorem1.4)
 
 ## The two available estimates
 
