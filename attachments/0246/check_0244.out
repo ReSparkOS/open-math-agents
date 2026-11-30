@@ -1,0 +1,2 @@
+max ordered rows at one nonzero defect over the 12 maximum caps mod 59: [(31, 39), (31, 20), (30, 55), (30, 4), (29, 48), (29, 48), (29, 36), (29, 23), (29, 23), (29, 17), (29, 11), (29, 11)]
+cap (0, 2, 5, 7, 11, 16, 18, 19, 23, 24, 26): defect 39 -> dilate by 56: two-copy lift has 22 points, ordinary cap True, ordered unit-defect rows 62
