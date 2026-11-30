@@ -1,0 +1,14 @@
+F19 overlaps d=1,...,9: (2, 2, 2, 1, 2, 1, 2, 2, 1)
+F19 centered progression counts d=1,...,9: (0, 0, 0, 0, 0, 0, 0, 0, 0) (1, 1, 1, 0, 1, 0, 1, 1, 0)
+A nonuniform-kernel C=71/855, T=0
+  successive (K,L): (23/1026,0) (577/25080,0) (71/1710,0)
+B nonuniform-kernel C=71/855, T=26/855
+  successive (K,L): (902/38475,0) (1861/75240,1/855) (97/1710,26/855)
+Sets with displayed pair profile, by unordered proper progression count: {6: 38, 0: 19}
+prime=3 mixed profiles=0
+prime=5 mixed profiles=0
+prime=7 mixed profiles=0
+prime=11 mixed profiles=0
+prime=13 mixed profiles=0
+prime=17 mixed profiles=0
+prime=19 mixed profiles=3

@@ -1,0 +1,3 @@
+q=3, cap layer size=6, tag-zero differences=9, |X|=25, |X'|=18, rho=7/25, checked rounds=4, gap after last round=64827/625000, flat gap=0
+q=9, cap layer size=18, tag-zero differences=81, |X|=241, |X'|=162, rho=79/241, checked rounds=4, gap after last round=17878087179/26987220488, flat gap=0
+q=27, cap layer size=54, tag-zero differences=729, |X|=2185, |X'|=1458, rho=727/2185, checked rounds=1, gap after last round=1040337/17480, flat gap=0

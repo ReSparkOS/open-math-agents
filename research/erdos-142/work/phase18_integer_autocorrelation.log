@@ -1,0 +1,7 @@
+minimum_diameter=13 normalized_subsets_checked=8191 six_site_proper_rows=0,2
+j=1 size=9 equal_support=False
+j=2 size=35 equal_support=False
+j=3 size=63 equal_support=False
+j=4 size=87 equal_support=False
+j=5 size=110 equal_support=True
+two_digits high_block=4 size=324 proper_unordered_rows=0,176 disjoint_packed_triples=60

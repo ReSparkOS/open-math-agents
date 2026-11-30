@@ -1,0 +1,9 @@
+order 1: matrix ((9, 0), (15, 0)), all 128 high subsets passed
+order 2: matrix ((35, 0), (40, 1)), all 128 high subsets passed
+order 3: matrix ((27, 18), (23, 22)), all 128 high subsets passed
+order 4: matrix ((3, 42), (0, 45)), all 128 high subsets passed
+bases 23 through 44 all admit an actual two-digit progression
+mask (0, 0), size 324, proper ordered 0, sumset sizes (324, 11025, 27207, 36441, 45560)
+mask (0, 1), size 324, proper ordered 144, sumset sizes (324, 11025, 27207, 36441, 45560)
+mask (1, 0), size 324, proper ordered 144, sumset sizes (324, 11025, 27207, 36441, 45560)
+mask (1, 1), size 324, proper ordered 352, sumset sizes (324, 11025, 27207, 36441, 45560)

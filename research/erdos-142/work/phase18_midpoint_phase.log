@@ -1,0 +1,4 @@
+P: -745/10000 < seed imaginary part < -744/10000
+Q: 742/10000 < seed imaginary part < 743/10000
+lower-digit error < 1/250; signed margin > 1/16
+symmetry check: 18-point integer cap with identically real midpoint moment
