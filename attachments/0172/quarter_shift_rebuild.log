@@ -1,0 +1,43 @@
+closure of QuarterShiftFixedHeight: 9 local modules
+RefinedRowGeometry           b9f7dc3caffe8f1d   13.9s  ok
+    'RefinedRowGeometry.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.mixed_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedRowGeometry.P_lift_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+VariableCutOld               8f05830422f28eb0    2.0s  ok
+VariableCutGeometry          42221c5b8299584f   12.3s  ok
+    'VariableCutGeometry.old_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'VariableCutGeometry.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'VariableCutGeometry.mixed_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'VariableCutGeometry.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'VariableCutGeometry.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedPerspectiveRank       9f8ae1a85fd15245    5.2s  ok
+    'RefinedPerspectiveRank.odd_upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.odd_lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.mixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedPerspectiveRank.rank_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PerspectiveMidpoint          0ae08da057e0083f    2.4s  ok
+    'PerspectiveMidpoint.convex_perspective' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PerspectiveMidpoint.rank_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedTileHeight            f84bbf55efde253d    4.4s  ok
+    'RefinedTileHeight.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedTileHeight.midpoint_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RefinedTileHeight.admissible_from_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuarterShiftOddObstruction   47ae1fd8c7b91385    3.0s  ok
+    'QuarterShiftOddObstruction.four_lifts_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftOddObstruction.partner_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftOddObstruction.no_double_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftOddObstruction.rational_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalCutRank              5d662ed0e6e3609c    2.5s  ok
+    'CriticalCutRank.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.interval_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.odd_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.zero_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CriticalCutRank.choose_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuarterShiftFixedHeight      f17ced600e155e54    3.1s  ok
+    'QuarterShiftFixedHeight.necessary_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftFixedHeight.perspective_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftFixedHeight.energy_drop_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'QuarterShiftFixedHeight.no_single_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 9 MODULES BUILT [49s]

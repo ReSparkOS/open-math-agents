@@ -1,0 +1,11 @@
+mixed returns, middles uniform   endpoints uniform  : {'lower': (5871, 1.104628, 'n_m=0.0514 a_m=0.4983 n_e=0.2966 a_e=0.0325'), 'upper': (27684, 1.010287, 'n_m=0.1509 a_m=0.4453 n_e=0.3348 a_e=0.2500'), 'zero-endpoint': (4615, 1.025279, 'n_m=0.3086 a_m=0.0628 n_e=0.2651 a_e=0.1512')}
+mixed returns, middles K         endpoints uniform  : {'lower': (125, 1.059672, 'n_m=0.1006 a_m=0.4969 n_e=0.3991 a_e=0.1907'), 'upper': (27777, 1.003018, 'n_m=0.1112 a_m=0.3173 n_e=0.2225 a_e=0.0278'), 'zero-endpoint': (0, None)}
+mixed returns, middles edge      endpoints uniform  : {'lower': (17597, 1.037735, 'n_m=0.1062 a_m=0.4968 n_e=0.4043 a_e=0.1986'), 'upper': (28818, 1.002367, 'n_m=0.0664 a_m=0.4626 n_e=0.1328 a_e=0.3170'), 'zero-endpoint': (0, None)}
+mixed returns, middles shoulder  endpoints uniform  : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (1371, 1.012309, 'n_m=0.3999 a_m=0.2125 n_e=0.1377 a_e=0.4739')}
+mixed returns, middles uniform   endpoints zero-edge: {'lower': (193, 9.286265, 'n_m=0.0120 a_m=0.4937 n_e=0.2182 a_e=0.3843'), 'upper': (26856, 1.034152, 'n_m=0.0967 a_m=0.4944 n_e=0.1984 a_e=0.3820'), 'zero-endpoint': (2086, 1.003064, 'n_m=0.3963 a_m=0.2154 n_e=0.1460 a_e=0.4642')}
+mixed returns, middles zero-edge endpoints zero-edge: {'lower': (0, None), 'upper': (17105, 1.004318, 'n_m=0.1087 a_m=0.4987 n_e=0.2266 a_e=0.3805'), 'zero-endpoint': (0, None)}
+new middle between two old points: 0
+new-new-new: 0 violations, 269144 base-midpoint rows
+old rows at eps=0.01: 297467 rows, minimum slack 4.957e-05
+old rows at eps=0.001: 303006 rows, minimum slack 0.0005859
+[5s]

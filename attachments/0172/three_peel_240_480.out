@@ -1,0 +1,6 @@
+q=240 phase=(0.1429,0.1818): 17083 sites (density 0.29658); 1318 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3846,0.1765): 17064 sites (density 0.29625); 1452 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3343,0.6677): 17067 sites (density 0.29630); 1276 rounds, core 0 PEELS [2s]
+q=480 phase=(0.1429,0.1818): 68248 sites (density 0.29622); 3894 rounds, core 0 PEELS [21s]
+q=480 phase=(0.3846,0.1765): 68279 sites (density 0.29635); 4766 rounds, core 0 PEELS [27s]
+q=480 phase=(0.3343,0.6677): 68255 sites (density 0.29625); 4413 rounds, core 0 PEELS [25s]

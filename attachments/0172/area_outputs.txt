@@ -1,0 +1,13 @@
+slant_check.py area (paired slant, commit 626ab96 definitions)
+old polygons exact 27227/125440 = 0.217051977041 (unslanted formula 27227/125440)
+piece self-test max |G - G_pieces| = 1.32e-16
+n-grid 1000000: S 0.145392824969 Z 0.026031526819 AREA 0.29625627123 coefficient 2.649590460
+n-grid 4000000: S 0.145392824211 Z 0.026031526856 AREA 0.29625627086 coefficient 2.649590461
+claimed: fixed trimmed tile area in [0.29625625078, 0.29625628328]
+
+three_check.py area (three supports, commit 6080fc93 definitions)
+old area by levels 0.216618698762 ; unslanted formula 9935/45864 = 0.216618698762 ; max |upper width - 1/2| = 1.1e-16
+piece self-test 5.6e-17
+n-grid 1000000: S 0.145512102316 Z 0.027598346903 AREA 0.29627433665 coefficient 2.649524055
+n-grid 4000000: S 0.145512101777 Z 0.027598346941 AREA 0.29627433639 coefficient 2.649524056
+witness (88 trapezoids) area 0.2962719907602725 -> 2.649532678
