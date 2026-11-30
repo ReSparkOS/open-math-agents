@@ -59,4 +59,24 @@ Each inner sum is at most \(m^2\). At least \(\rho^2L/16\) multipliers have inne
 
 **IDEA.** Test what the short equal slopes force jointly when \(s\) varies. In a zero-free sequence the two occurrences \((i,i+g)\), \((i+g,i+2g)\) of the same displacement \((g,u)\) cannot be adjacent. The counting lemma gives many occurrences but supplies no alignment of their starting indices. A bound on this alignment across a growing set of steps is still missing, even for an intermediate positive logarithmic exponent.
 
+## A structured subset in a short index progression at every scale
+
+**PROVED ON PAPER.** For every \(s,L\) with \(sL\le m\) and \(L\ge8/\rho\), some index progression of step \(s\) and at most \(2L\) sites has graph \(P=\{(i,f(i)):i\text{ in the progression}\}\) of additive energy
+
+\[
+ {\cal E}(P)=\#\{(a,b,c,d)\in P^4:a-b=c-d\}\ \ge\ \rho^2 L^3/48 .
+\]
+
+Consequently there is \(P'\subseteq P\), of size at least \(c\rho L\), with \(|P'-P'|\le C\rho^{-8}|P'|\) for absolute \(c,C>0\). The horizontal projection of \(P'\) thus occupies at least a constant times \(\rho\) of a short progression, and the point differences take comparatively few values. When \(f\) has no zero second differences, \(P'\) itself is progression-free in the integer plane.
+
+To see the energy bound, use the same buckets \(B\) of at most \(L\) consecutive center indices in each residue class modulo \(s\). Also partition the right endpoints into buckets \(C\) of at most \(2L\) sites per residue modulo \(s\). For a fixed anchor \(a\) and \(B\), the possible right endpoints \(2j-a\) share a residue modulo \(s\) and span at most \(2L-1\) consecutive ranks in it. Thus at most two \(C\)'s occur. At most \(4m^2/L\) triples \((a,B,C)\) are occupied. Pairing distinct successful rows in a common triple gives at least \(E^2L/(8m^2)-E/2\ge\rho^2m^2L/16\) pairs. There are at most \((m/L+s)(m/(2L)+s)\le3m^2/L^2\) pairs of buckets, so some \(B,C\) account for at least \(\rho^2L^3/48\) paired rows.
+
+Write \(G_B,G_C\) for their graphs. For the two successful centers \(j<j'\) with corresponding right endpoints \(b,b'\), the vector difference of the two right endpoints on the graph is twice the vector difference of the centers. Conversely, specifying the ordered pairs of full graph sites recovers the anchor from \(2j-b\). The paired rows thus inject into the quadruples counted by \(\sum_v r_{G_B-G_B}(v)r_{G_C-G_C}(2v)\), where \(r\) counts ordered representations. This sum is at most \(\sqrt{{\cal E}(G_B){\cal E}(G_C)}\) by Cauchy–Schwarz, since multiplication by two is injective. This proves the first assertion.
+
+For the last assertion apply the quantitative Balog–Szemerédi–Gowers theorem of Reiher and Schoen with a fixed \(\epsilon=1/4\). Here \(K_0=|P|^3/{\cal E}(P)\le384/\rho^2\). The size guaranteed is at least \((3/4)\sqrt{{\cal E}(P)/|P|}\ge(3/(4\sqrt{96}))\,\rho L\), and the difference ratio is \(O(K_0^4)\). This last step uses their theorem; the preceding localization and energy estimate were direct counts. [Reiher and Schoen, *Note on the Theorem of Balog, Szemerédi, and Gowers*](https://arxiv.org/abs/2308.10245)
+
+**PROVED ON PAPER, with exact finite checks.** Here is a zero-free example distinguishing genuine short chords from short unit rows. Put \(n=2^r,\ M=4n\), and encode the binary digits of \(i<n\) as ternary digits of \(a_i\in\mathbb Z\). The set of \(a_i\)'s is a cap by digitwise comparison of a midpoint equation. Place \(2B a_i\) at index \(2i\), \(B a_i+t\) at \(M+i\), and \(2B a_i+2t+1\) at \(2M+2i\), with the tags and safe filling as above. The length may be padded to \(10n\). Every unit row comes from endpoint indices \(i,j\) with disjoint binary supports and output index \(k=i+j\); conversely every such ordered pair gives a different unit row. Indeed the required physical equation is \(a_i+a_j=a_k\), in which no ternary carry is possible. Thus there are exactly \(3^r\) units, all at spacings \(M+j-i\) between \(3n\) and \(5n\).
+
+At each \(g=2^\ell<n\), the middle block already has at least \(n/2\) occurrences of the chord \((g,B3^\ell)\): start at a number whose \(\ell\)-th bit is zero. The right block likewise gives at least \(n/2\) occurrences of \((2g,2B3^\ell)\). There is no unit at any of those short spacings. At \(r=18\) the exact size formula gives \(L=\lceil8/\rho\rceil\) with \(2L<3n\), so the positive localization theorem applies wholly below the band of unit spacings. The checker enumerates pairs through six bits and evaluates the closed formulas at eighteen.
+
 **COMPUTED.** The referee checks whole output masks, height gaps, and the equal-slope counting inequalities on independent examples. [Checker](../work/phase45_isolated_band.py) · [Transcript](../work/phase45_isolated_band.log)

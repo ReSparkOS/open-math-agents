@@ -1,6 +1,7 @@
 q=1, M=8, gap=1, length=24, exact unit mask size=12
 q=2, M=41, gap=99, length=97, exact unit mask size=12
 q=3, M=100, gap=1000, length=222, exact unit mask size=12
-chords: m=384, base step=1, multipliers<128, unit rows=10971, paired rows=128748, rich multipliers=127
-chords: m=512, base step=2, multipliers<160, unit rows=18155, paired rows=184905, rich multipliers=125
-chords: m=768, base step=3, multipliers<180, unit rows=41891, paired rows=468586, rich multipliers=126
+chords: m=384, base step=1, multipliers<128, unit rows=10971, paired rows=128748, rich multipliers=127, best two-bucket count=30935, localized energy=5643736
+chords: m=512, base step=2, multipliers<160, unit rows=18155, paired rows=184905, rich multipliers=125, best two-bucket count=41896, localized energy=5616408
+chords: m=768, base step=3, multipliers<180, unit rows=41891, paired rows=468586, rich multipliers=126, best two-bucket count=49783, localized energy=5621264
+18-bit exact formulas: 2621440 sites, 387420489 units, min spacing 786433, localization window 141902, twice the window 283804

@@ -1,5 +1,5 @@
 """Exact referee for isolated unit masks and propagation to short chords."""
-from collections import Counter, defaultdict
+from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from math import lcm
@@ -48,9 +48,12 @@ def isolate(source, q, M, gap):
 def short_chords(f, s, L):
     m = len(f)
     buckets = Counter()
+    refined = Counter()
     for j, d, v in defects(f):
         if v==1:
             buckets[j-d, j%s, (j//s)//L] += 1
+            b = j+d
+            refined[j-d,(j%s, (j//s)//L),(b%s, (b//s)//(2*L))] += 1
     E = sum(buckets.values())
     rho = Fraction(E,m*m)
     assert s*L<=m and L*rho>=4
@@ -68,7 +71,35 @@ def short_chords(f, s, L):
             assert any(min(n,right[2*u]) >= rho*rho*m/32 for u,n in left.items())
             rich += 1
     assert observed_pairs<=total and rich>=rho*rho*L/16
-    return E, observed_pairs, rich
+    if L*rho>=8:
+        grouped = Counter()
+        for (_,B,C), multiplicity in refined.items():
+            grouped[B,C] += multiplicity*(multiplicity-1)//2
+        (B,C), best = grouped.most_common(1)[0]
+        assert best >= rho*rho*L**3/48
+        def points(bucket, length):
+            return [i for i in range(m) if (i % s,(i//s)//length)==bucket]
+        def differences(sites):
+            return Counter((i-j,f[i]-f[j]) for i in sites for j in sites)
+        db, dc = differences(points(B,L)), differences(points(C,2*L))
+        overlap = sum(v*dc[2*x,2*y] for (x,y),v in db.items())
+        eb, ec = sum(v*v for v in db.values()), sum(v*v for v in dc.values())
+        assert best <= overlap and overlap**2 <= eb*ec
+        return E, observed_pairs, rich, best, max(eb,ec)
+    return E, observed_pairs, rich, None, None
+
+
+def digit_example(bits):
+    n = 2**bits
+    code = [sum(((i >> k) & 1)*3**k for k in range(bits)) for i in range(n)]
+    successful = [(i,j) for i in range(n) for j in range(n)
+                  if i+j<n and code[i]+code[j]==code[i+j]]
+    assert len(successful)==3**bits and all(not (i & j) for i,j in successful)
+    assert min(4*n+j-i for i,j in successful)>3*n
+    assert max(4*n+j-i for i,j in successful)<5*n
+    for k in range(bits):
+        g = 2**k
+        assert sum(code[i+g]-code[i]==3**k for i in range(n-g))>=n//2
 
 
 if __name__ == "__main__":
@@ -84,6 +115,15 @@ if __name__ == "__main__":
     # examples exercise its nonvacuous positive-density parameter range.
     for m, period, s, L in ((384,11,1,128),(512,19,2,160),(768,13,3,180)):
         f = [int(i%period < period//2) for i in range(m)]
-        count, pairs, rich = short_chords(f,s,L)
+        count, pairs, rich, local_pairs, energy = short_chords(f,s,L)
         print(f"chords: m={m}, base step={s}, multipliers<{L}, "
-              f"unit rows={count}, paired rows={pairs}, rich multipliers={rich}")
+              f"unit rows={count}, paired rows={pairs}, rich multipliers={rich}, "
+              f"best two-bucket count={local_pairs}, localized energy={energy}")
+    for bits in range(1,7):
+        digit_example(bits)
+    n = 2**18
+    e = 3**18
+    L = (8*(10*n)**2+e-1)//e
+    assert 2*L<3*n
+    print(f"18-bit exact formulas: {10*n} sites, {e} units, min spacing {3*n+1}, "
+          f"localization window {L}, twice the window {2*L}")
