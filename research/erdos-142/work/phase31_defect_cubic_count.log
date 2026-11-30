@@ -1,0 +1,6 @@
+81 packets, 219 distinct integer progressions on 35 triple-moment shells, 120 with unequal step vectors.
+log2 q 100 d 108 log2 |S| >= 225 log(AP count / |S|) / log(N) >= -923426/1000000
+log2 q 200 d 208 log2 |S| >= 19969 log(AP count / |S|) / log(N) >= -265121/1000000
+log2 q 800 d 808 log2 |S| >= 558458 log(AP count / |S|) / log(N) >= 296946/1000000
+log2 q 2000 d 2008 log2 |S| >= 3795450 log(AP count / |S|) / log(N) >= 417386/1000000
+log2 q 10000 d 10008 log2 |S| >= 98975436 log(AP count / |S|) / log(N) >= 483276/1000000

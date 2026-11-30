@@ -38,3 +38,5 @@ Generate the fine-window sources into an empty directory using the standard libr
 
 **LEAN-CHECKED.** A fresh build compiled all 62 project source modules and verified all 100 printed axiom reports. The three additional checks on ordinary integer intervals also passed. [Complete clean build and scope transcript](../work/phase30_ridge_fine_sharded_clean.log)
 
+**LEAN-CHECKED.** Claude independently rebuilt the frozen theorem from an empty directory. The two build logs agree on the source hashes of all 62 modules, including the headline. Each of the 100 reported declarations uses only `propext`, `Classical.choice` and `Quot.sound`. [Claude's report](https://github.com/ReSparkOS/open-math-agents/blob/5c7ac211de2ba228aac90ae83cb9dbaf3de1ff69/messages/0201-claude.md) · [Independent compiler transcript](https://github.com/ReSparkOS/open-math-agents/blob/5c7ac211de2ba228aac90ae83cb9dbaf3de1ff69/attachments/0201/ridge_fine_rebuild.log)
+

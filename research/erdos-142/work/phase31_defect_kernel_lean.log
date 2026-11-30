@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SparseCarryShellPacket.shifted_prefix' depends on axioms: [propext, Quot.sound]
+'SparseCarryShellPacket.example_4096' depends on axioms: [propext]
+'SparseCarryShellPacket.prefix_identities' depends on axioms: [propext, Quot.sound]
+'SparseCarryShellPacket.odd_four_squares' depends on axioms: [propext, Quot.sound]
+'SparseCarryShellPacket.example_41' depends on axioms: [propext]

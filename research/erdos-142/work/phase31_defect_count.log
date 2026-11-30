@@ -1,0 +1,6 @@
+Independent paired packet replay: 470 distinct proper APs on 7 shells; 208 use two different vectors of steps.
+log2 q 40 d 48 lower bound on log2 shell size 1300 lower bound on log2(AP count / size) / log2 N -163542/1000000
+log2 q 100 d 108 lower bound on log2 shell size 9275 lower bound on log2(AP count / size) / log2 N 198240/1000000
+log2 q 200 d 208 lower bound on log2 shell size 38571 lower bound on log2(AP count / size) / log2 N 337956/1000000
+log2 q 800 d 808 lower bound on log2 shell size 634363 lower bound on log2(AP count / size) / log2 N 456796/1000000
+log2 q 2000 d 2008 lower bound on log2 shell size 3985958 lower bound on log2(AP count / size) / log2 N 482586/1000000
