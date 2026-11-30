@@ -1,0 +1,17 @@
+54250770876242/100000000000000 < sqrt(theta) < 54250770876243/100000000000000
+p=3: critical=3, shifted=3
+p=5: critical=8, shifted=8
+p=7: critical=15, shifted=15
+p=11: critical=36, shifted=36
+p=13: critical=50, shifted=50
+p=17: critical=85, shifted=86
+p=19: critical=107, shifted=107
+p=23: critical=156, shifted=156
+p=29: critical=248, shifted=248
+p=31: critical=283, shifted=283
+p=37: critical=403, shifted=403
+p=41: critical=495, shifted=495
+p=43: critical=544, shifted=545
+p=47: critical=650, shifted=651
+p=53: critical=826, shifted=827
+Strict improvement over critical rounding: 17, 43, 47 and every prime >= 53.
