@@ -1,0 +1,25 @@
+L=153/265 y=35/702: T=41/530 h=123/530 V=71/530 H=97/265 A=153/265 B=571/530 c=321/265 a0=T-y=2558/93015
+old (limit) 15671875079/69214321800 = 0.226425321688 ; I 0.128693982204 ; Z 0.025420030998 ; LIMIT AREA 0.297127320540 coefficient 2.646391376
+L=153/265 y=35/702: T=41/530 h=123/530 V=71/530 H=97/265 A=153/265 B=571/530 c=321/265 a0=T-y=2558/93015
+with cut: overlapping cases 0, total overlap area 0.000e+00
+NO cut: overlapping cases 2, total overlap area 6.679e-03
+L=153/265 y=35/702: T=41/530 h=123/530 V=71/530 H=97/265 A=153/265 B=571/530 c=321/265 a0=T-y=2558/93015
+mixed returns, middles uniform   endpoints uniform  : {'lower': (1009, 2.129179, 'n_m=0.0418 a_m=0.4813 n_e=0.3651 a_e=0.1830'), 'upper': (33118, 1.008271, 'n_m=0.1143 a_m=0.3743 n_e=0.2293 a_e=0.1735'), 'zero-endpoint': (4642, 1.057053, 'n_m=0.3623 a_m=0.1631 n_e=0.2090 a_e=0.3513')}
+mixed returns, middles low       endpoints uniform  : {'lower': (3682, 1.723606, 'n_m=0.0399 a_m=0.4986 n_e=0.3636 a_e=0.1604'), 'upper': (90987, 1.002216, 'n_m=0.0789 a_m=0.3822 n_e=0.1581 a_e=0.1870'), 'zero-endpoint': (3340, 3.174378, 'n_m=0.0787 a_m=0.0011 n_e=0.2237 a_e=0.0613')}
+mixed returns, middles edge      endpoints uniform  : {'lower': (2316, 1.58634, 'n_m=0.0470 a_m=0.4941 n_e=0.3654 a_e=0.1693'), 'upper': (32926, 1.001109, 'n_m=0.1510 a_m=0.4245 n_e=0.3321 a_e=0.2416'), 'zero-endpoint': (0, None)}
+mixed returns, middles shoulder  endpoints uniform  : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (5913, 1.022643, 'n_m=0.3635 a_m=0.1679 n_e=0.2157 a_e=0.3397')}
+mixed returns, middles uniform   endpoints shoulder : {'lower': (4083, 1.797075, 'n_m=0.0374 a_m=0.4991 n_e=0.3471 a_e=0.1734'), 'upper': (48112, 1.003061, 'n_m=0.1124 a_m=0.3918 n_e=0.2254 a_e=0.2064'), 'zero-endpoint': (10403, 1.062053, 'n_m=0.3092 a_m=0.1055 n_e=0.2499 a_e=0.2182')}
+mixed returns, middles shoulder  endpoints shoulder : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (9653, 1.020942, 'n_m=0.2317 a_m=0.0245 n_e=0.2246 a_e=0.0525')}
+mixed returns, middles low       endpoints shoulder : {'lower': (14016, 1.571745, 'n_m=0.0419 a_m=0.4999 n_e=0.3518 a_e=0.1634'), 'upper': (92995, 1.08416, 'n_m=0.0692 a_m=0.4984 n_e=0.3541 a_e=0.2046'), 'zero-endpoint': (7856, 3.022484, 'n_m=0.0772 a_m=0.0098 n_e=0.2270 a_e=0.0255')}
+new middle between two old points: 0
+new-new-new: 0 violations, 265800 base-midpoint rows
+old rows at eps=0.01: 297906 rows, minimum slack 6.517e-05
+old rows at eps=0.001: 305308 rows, minimum slack 0.0003668
+[5s]
+L=153/265 y=35/702: T=41/530 h=123/530 V=71/530 H=97/265 A=153/265 B=571/530 c=321/265 a0=T-y=2558/93015
+q=240 phase=(0.1429,0.1818): 17084 sites (density 0.29660); 1166 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3846,0.1765): 17109 sites (density 0.29703); 1193 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3343,0.6677): 17094 sites (density 0.29677); 1631 rounds, core 0 PEELS [2s]
+q=480 phase=(0.1429,0.1818): 68463 sites (density 0.29715); 4009 rounds, core 0 PEELS [25s]
+q=480 phase=(0.3846,0.1765): 68385 sites (density 0.29681); 3874 rounds, core 0 PEELS [24s]
+q=480 phase=(0.3343,0.6677): 68520 sites (density 0.29740); 5967 rounds, core 0 PEELS [36s]
