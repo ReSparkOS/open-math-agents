@@ -1,0 +1,8 @@
+p=5, nonsquare=2, outsiders=100, exact cost=9, equal-or-larger trade needs >=9 old deletions
+  intersections by size {0: 1050, 1: 900, 2: 3000} verified equal-size trade 20
+p=7, nonsquare=3, outsiders=294, exact cost=12, equal-or-larger trade needs >=12 old deletions
+  intersections by size {0: 12495, 1: 5880, 2: 24696} verified equal-size trade 42
+p=11, nonsquare=2, outsiders=1210, exact cost=18, equal-or-larger trade needs >=18 old deletions
+  intersections by size {0: 266805, 1: 65340, 2: 399300} verified equal-size trade 110
+p=13, nonsquare=2, outsiders=2028, exact cost=21, equal-or-larger trade needs >=22 old deletions
+  intersections by size {0: 791934, 1: 156156, 2: 1107288} verified equal-size trade 156

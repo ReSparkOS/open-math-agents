@@ -1,0 +1,32 @@
+degree 2 generous plane-degree bound M 4 M^4 256
+quadratic prime 257 point (1, 2, 4) rank 3
+  u (0, 1, 132) w (147, 0, 0) polar=1; s,t 1 0 plane points tested 1
+  original graph row (1, 1, 129, 206) (1, 2, 4, 108) (1, 3, 136, 10)
+degree 5 generous plane-degree bound M 10 M^4 10000
+degree-five mixed prime 10007 point (2, 1, 3) rank 3
+  u (1, 0, 9023) w (8391, 0, 0) polar=1; s,t 1 1432 plane points tested 1433
+  original graph row (2496, 1, 987, 6297) (2, 1, 3, 498) (7515, 1, 9026, 4706)
+degree 8 generous plane-degree bound M 16 M^4 65536
+degree-eight mixed prime 65537 point (1, 1, 2) rank 3
+  u (1, 0, 57110) w (59631, 0, 0) polar=1; s,t 1 55490 plane points tested 55491
+  original graph row (38940, 1, 8429, 60778) (1, 1, 2, 113) (26599, 1, 57112, 4985)
+degree 4 generous plane-degree bound M 8 M^4 4096
+variable kernel x=1 prime 4099 point (1, 1, 3) rank 2
+  kernel basis [(0, 2048, 1)] affine line direction (0, 2048, 1) constant gradient on the full line
+  original graph row (1, 2052, 2, 2055) (1, 1, 3, 5) (1, 2049, 4, 2054)
+degree 4 generous plane-degree bound M 8 M^4 4096
+variable kernel x=2 prime 4099 point (2, 1, 3) rank 2
+  kernel basis [(0, 4096, 1)] affine line direction (0, 4096, 1) constant gradient on the full line
+  original graph row (2, 4, 2, 36) (2, 1, 3, 32) (2, 4097, 4, 28)
+degree 4 generous plane-degree bound M 8 M^4 4096
+rank drops at x=0 prime 4099 point (0, 1, 3) rank 1
+  kernel basis [(0, 1, 0), (0, 0, 1)] affine line direction (0, 1, 0) constant gradient on the full line
+  original graph row (0, 0, 3, 0) (0, 1, 3, 0) (0, 2, 3, 0)
+degree 6 generous plane-degree bound M 12 M^4 20736
+rank one prime 20743 point (1, 2, 3) rank 1
+  kernel basis [(0, 1, 0), (0, 0, 1)] affine line direction (0, 1, 0) constant gradient on the full line
+  original graph row (1, 1, 3, 21) (1, 2, 3, 24) (1, 3, 3, 27)
+degree 1 generous plane-degree bound M 2 M^4 16
+affine prime 17 point (2, 3, 4) rank 0
+  kernel basis [(1, 0, 0), (0, 1, 0), (0, 0, 1)] affine line direction (1, 0, 0) constant gradient on the full line
+  original graph row (1, 3, 4, 14) (2, 3, 4, 16) (3, 3, 4, 1)

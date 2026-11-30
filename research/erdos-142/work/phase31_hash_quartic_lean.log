@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+'QuarticGraphHessian.singular_of_no_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticGraphHessian.expand_diff' depends on axioms: [propext, Quot.sound]
+'QuarticGraphHessian.coefficients_of_row_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarticGraphHessian.normalized_graph_has_row' depends on axioms: [propext, Classical.choice, Quot.sound]

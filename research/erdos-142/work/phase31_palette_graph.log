@@ -1,0 +1,7 @@
+Lucas-Lehmer passed for 2^521 - 1
+field input dimension 4 graph ambient dimension 5
+radix 65536 digits 33 max squared norm 35431317537 square counter bits 36
+bits per colour 70 ternary positions 280 3^280 bit length 444 prime bits 521
+large-domain sample tag checks 2401
+small cyclic digit-colourings 27 nonzero-step rows verified 73842
+full graph over F_73: colour count 8 maximum palette label 13 nonzero-step rows verified 5256
