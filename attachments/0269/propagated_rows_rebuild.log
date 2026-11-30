@@ -1,0 +1,5 @@
+closure of PropagatedAdditionRows: 1 local modules
+PropagatedAdditionRows       be26457e37f2f496    2.4s  ok
+    'PropagatedAdditionRows.six_rows' depends on axioms: [propext, Quot.sound]
+    'PropagatedAdditionRows.eight_rows' depends on axioms: [propext, Quot.sound]
+ALL 1 MODULES BUILT [2s]

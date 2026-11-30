@@ -1,0 +1,4 @@
+closure of ColumnOverlap: 1 local modules
+ColumnOverlap                5a13a4147ffdeadf    2.9s  ok
+    'ColumnOverlap.card_overlap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 1 MODULES BUILT [3s]
