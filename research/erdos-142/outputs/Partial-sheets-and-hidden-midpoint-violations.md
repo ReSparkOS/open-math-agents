@@ -1,0 +1,27 @@
+# How much can partial sheets hide from a midpoint test?
+
+**PROVED ON PAPER.** Consider an isogeny (a surjective group map with finite kernel) between equal-dimensional tori, with cyclic kernel of odd prime order $p$. Over each occupied base site $x$, keep a nonempty set of sheet labels $A_x\subseteq\mathbb F_p$. Choose any measurable origin in each fibre. Suppose the height on the selected sites comes from a single function of the base point. For a quotient progression $x+z=2y$, the possible lifted defects in the kernel are, up to a fixed carry, exactly
+$$
+A_x+A_z-2A_y.
+$$
+Multiplication by $-2$ permutes the labels. Two applications of Cauchy–Davenport make this sum all of $\mathbb F_p$ whenever $|A_x|+|A_y|+|A_z|\ge p+2$. Such a row has an occupied lift irrespective of the carry. This uses choices of labels for the three occurrences separately, as the definition of a modular progression permits. Every occupied lift has the same height gap as its projection.
+
+**PROVED ON PAPER.** In particular, if every nonempty fibre has at least $\lceil(p+2)/3\rceil$ labels, a weakly admissible lift for a descended height implies weak admissibility on its full base support. It is then safe to include *all* labels above that support. This completion can increase area up to the measure of the base support. The small-gap distribution of the completed set is precisely the one on the base because the cover preserves Haar measure. To apply the small-gap transfer one must still control that distribution, for example by a chartwise curvature bound. Pointwise statements hold as written. With an almost-everywhere midpoint condition, a positive-measure family of forced base rows has positive lifted measure as each such row has at least one of $p^2$ choices of lifted middle and step.
+
+**PROVED ON PAPER.** When $p=3$, among rows with all sites occupied, a negative base gap can be hidden only if at least two of the three occurrences have *singleton* fibres and none has a *full* fibre. There is a quantitative test. Take independent uniform middle $y$ and step $t$ in the base torus. Write $s$ for the Haar measure of the singleton region $S$ and $\Lambda(S)$ for the probability all three sites belong to $S$. Each pair among $y-t,y,y+t$ has independent uniform coordinates, including the two endpoints because their joint map is a surjective torus homomorphism. The probability of at least two singleton occurrences is therefore $3s^2-2\Lambda(S)$. If $\beta_{\rm occ}$ is the unconditional probability of a negative-gap base row whose three sites are occupied, then
+$$
+\beta_{\rm occ}\le 3s^2-2\Lambda(S)\le 3s^2 .
+$$
+Thus masking such a family of mass $\beta_{\rm occ}$ requires at least $\sqrt{\beta_{\rm occ}/3}$ of the full base measure in singleton fibres. This statement concerns a descended height on the occupied points. Independent heights on distinct sheets need a different test.
+
+**PROVED ON PAPER.** If the base is fully occupied and the height $H$ is bounded with essential range of length $R>0$, the same test gives $s\ge \operatorname{sd}(H)/(2R)$. Indeed for the random gap $g$ the three sites are pairwise independent, so $\mathbb E g=0$ and $\mathbb E g^2=6\operatorname{Var}(H)$. As $|g|\le2R$, this gives $\mathbb E g^2\le2R\mathbb E|g|=4R\mathbb E g_-\le8R^2\Pr(g<0)$. Combine with $\Pr(g<0)\le3s^2$. Thus a fully occupied base with at least two labels everywhere permits only a constant descended height almost everywhere.
+
+**PROVED ON PAPER.** A further test uses the three possible choices of middle on an order-three quotient orbit. Assume the lifted weak inequality is pointwise on the occupied chart interiors. Let the quotient step $v$ have a lift $\tilde v$ of order nine, and choose the three fibre origins as $\tilde x+j\tilde v$ for $j=0,1,2$. Write $A_0,A_1,A_2$ for their nonempty label sets. Every midpoint orientation uses the same label sum $A_0+A_1+A_2$, since $-2=1$ in the kernel. For middle $j$ the origin defect is $(1-j)3\tilde v$. These are three distinct kernel elements. If $b$ of the three base heights exceed their arithmetic mean, these $b$ orientations have negative gap and each demands a different missing label sum. Hence
+$$
+ b\le 3-|A_0+A_1+A_2|\le \max(0,5-|A_0|-|A_1|-|A_2|).
+$$
+With four occupied lifts and two heights above the mean the orbit is impossible, even though each bad orientation considered alone can pass the occupancy-sum test. With at least five occupied lifts all three heights must agree. The exact check below enumerates these orbits in the cover from the cyclic group of order nine to the cyclic group of order three.
+
+**COMPUTED.** The finite checker goes through every ordered triple of nonempty label subsets at $p=3,5,7$ and every carry. It verifies the forced-lift threshold and finds a missed carry at total occupancy $p+1$ in each group. A separate count on a finite odd grid checks the probability identity for every subset. [Exhaustive verifier](../work/phase34_cover_labels.py) · [Transcript](../work/phase34_cover_labels.log)
+
+**IDEA.** A search that starts by doubling every occupied site of a three-sheet base tile cannot repair a positive-measure family of bad rows for a descended height. Concentrate the singleton budget on points that meet those rows twice, or allow heights to differ between sheets. No larger integer lower bound follows from this test alone. [Weak-height transfer](Height-window-transfer-from-the-small-gap-distribution.md)

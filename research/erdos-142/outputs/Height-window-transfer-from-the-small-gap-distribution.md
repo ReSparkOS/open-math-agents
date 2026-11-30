@@ -40,33 +40,33 @@ Whenever \(e^{2\lambda w}M_h(\lambda)^k\le\theta^k/N\), the same bin count and c
 
 ## Local strong convexity and weak modular Jensen are sufficient
 
-**PROVED ON PAPER.** Suppose a fixed finite family of convex physical charts covers the tile up to a null set. In the interior of each chart assume a uniform ordinary strong midpoint inequality
-[
- (h(p)+h(q))/2-h((p+q)/2)ge kappa|p-q|^2/8,qquad kappa>0.
-]
-On modular rows require only the weak inequality (gge0) almost everywhere. These two conditions imply (1) with (eta=d/2). Long rows may have exactly zero gain, including physical progressions of odd torsion order. There need not exist any alternative height with strict gain on every long row of this support.
+**PROVED ON PAPER.** Suppose finitely many bounded open convex coordinate charts cover the tile up to a null set. On each chart suppose the site height satisfies
+$$
+\frac{h(p)+h(q)}2-h\!\left(\frac{p+q}2\right)\ge \frac{\kappa}{8}\lVert p-q\rVert^2,\qquad \kappa>0.
+$$
+On modular rows assume only $g\ge0$ almost everywhere. These conditions imply (1) with $\beta=d/2$, even if some long rows have exactly zero gain.
 
-Indeed, discard physical chart boundaries. Fix an interior middle (y) and partition steps in a fundamental cube by the two endpoint charts and two wrap vectors, allowing overlaps and counting them in an upper bound. Each resulting open step domain is convex. On it (G_y(z)=h(y-z)+h(y+z)-2h(y)), with wraps fixed, is continuous and strongly convex as a function of (z). Continuity inside charts follows from local bounded midpoint convexity. By Fubini and continuity in the step, (G_yge0) throughout each such full-dimensional branch for almost every (yin T). If (z,z') both have gap at most (u), apply both endpoint strong midpoint inequalities to get
-[
- 0le G_y((z+z')/2)le u-(kappa/4)|z-z'|^2.
-]
-Thus the low-gap steps on a branch have diameter at most (2sqrt{u/kappa}). There is a fixed finite bound on the number of branches, so their conditional Haar measure is (O(u^{d/2})), uniformly for almost every eligible middle. Integration proves the claim.
+Discard chart boundaries. Fix an interior middle $y$ and split the step cube by the charts of both endpoints and their wrap vectors, counting overlaps in an upper bound. Each open step domain is convex. On it $G_y(z)=h(y-z)+h(y+z)-2h(y)$ is continuous and strongly convex in $z$. Continuity follows from bounded midpoint convexity inside each chart. Fubini and continuity give $G_y\ge0$ throughout each full-dimensional step domain for almost every $y$. For two steps $z,z'$ with gap at most $u$, both endpoint midpoint inequalities give
+$$
+0\le G_y((z+z')/2)\le u-\frac{\kappa}{4}\lVert z-z'\rVert^2.
+$$
+The low-gap steps on each branch have diameter at most $2\sqrt{u/\kappa}$. The number of branches is bounded uniformly, so the conditional Haar measure is $O(u^{d/2})$. Integrating over the middle proves (1).
 
-**COMPUTED.** For rational open rectangles and heights of the form (|p-a_j|^2+c_j), the companion verifier minimizes the weak gap exactly over every nonempty chart and carry combination. Long zero-gap rows are allowed in this test. [Exact checker](../work/phase34_weak_box_referee.py) · [Transcript](../work/phase34_weak_box_referee.log)
+**COMPUTED.** For rational open rectangles and heights $\lVert p-a_j\rVert^2+c_j$, the verifier minimizes the gap exactly on every nonempty combination of endpoint charts, middle chart and wraps. [Exact checker](../work/phase34_weak_box_referee.py) · [Transcript](../work/phase34_weak_box_referee.log)
 
-**PROVED ON PAPER.** The threefold torus pullback of a nonempty open certified tile includes a complete three-point torsion orbit above each of its points. Every member of that orbit is a midpoint of the other two. Summing the three proposed strict inequalities gives a contradiction, so the pullback admits no strict modular height at all. Its pulled-back height is nevertheless locally strongly convex on each lifted strongly convex chart, and its small-gap law is unchanged. In particular, finite cyclic orbits that invalidate strict admissibility cannot by themselves eliminate candidates for this weaker transfer.
+**PROVED ON PAPER.** Under an index-three torus cover, the full preimage of a nonempty open certified tile includes a three-point orbit over each occupied point. Each member is a midpoint of the other two. The three gains sum to zero, so this support admits no height with strict gain on all proper modular rows. The pulled-back height nevertheless inherits local strong convexity under affine coordinate charts, and its small-gap law is unchanged under the Haar-preserving map. Thus strict tests based on odd torsion can discard candidates that meet the weaker transfer.
 
 ### Which strict obstructions still apply?
 
-**PROVED ON PAPER.** Remove chart boundaries, and, if charts overlap, use their interiors with their original heights. Continuity on the open row domains upgrades the almost-everywhere weak inequality to every remaining modular row. For a fixed middle, there is at most one zero-gap step in each step branch: the diameter estimate above with (u=0) proves this. Let (J_0) bound the number of branches. For an odd prime (p), let (E_p) be the sum, over nonzero (p)-torsion steps (z), of the Haar measures of middles supporting a zero-gap row at that step. The nonzero (p)-torsion step sets for distinct primes are disjoint. Integrating the bound per middle gives (sum_p E_ple J_0	heta), hence (E_p	o0).
+**PROVED ON PAPER.** Remove the chart boundaries. On an open row domain, continuity in both middle and step upgrades almost-everywhere nonnegativity to pointwise nonnegativity. For each middle, each step branch contains at most one zero step by the diameter estimate at $u=0$. Let $J_0$ bound the number of branches. For each odd prime $p$, let $E_p$ be the sum, over nonzero $p$-torsion steps, of the measures of middles supporting a zero-gap row at that step. These step sets are disjoint for distinct primes. Integrating the pointwise bound gives $\sum_p E_p\le J_0\theta$ and hence $E_p\to0$.
 
-Take a uniformly translated full (p)-torsion grid. It has (	heta p^d) expected occupied sites and (p^dE_p) expected oriented zero-gap rows of nonzero step. Delete their middles. A remaining finite grid subset inherits strict Jensen on all nonconstant rows; on that finite sample the strict gaps can be rescaled to unit size. Consequently the maximum strict occupied fraction on ((mathbb Z/p)^d) is at least (	heta-E_p). Thus a uniform strict upper bound along any unbounded sequence of primes also bounds the area of these weak tiles. A single-prime obstruction can instead sit in an exact zero-gap orbit of the tile. This observation concerns density; it does not give a uniform height cap on the finite samples. [Finite height criterion with explicit caps](Coprime-height-blocks-with-sparse-equality-rows.md)
+A uniformly translated full $p$-torsion grid has $\theta p^d$ expected occupied sites and $p^dE_p$ expected oriented zero-gap rows of nonzero step. Delete the middles of these rows. On the remaining finite set every nonconstant row has strictly positive gain, so all such gains can be rescaled to at least one. Consequently the maximum strict occupied fraction on $(\mathbb Z/p)^d$ is at least $\theta-E_p$. A uniform strict upper bound along an unbounded sequence of primes also bounds the measure of the weak tile. This argument gives no uniform cap for the rescaled finite heights. [Finite criterion with explicit caps](Coprime-height-blocks-with-sparse-equality-rows.md)
 
-**PROVED ON PAPER.** There is also a continuous necessary condition. For any positive-measure measurable subset (Asubseteq T), choose middles (y_j) in (A) with height tending to its essential supremum, discarding all exceptional parameters in the small-gap and Fubini statements. Both endpoints of a reflected pair in (A) have height at most that supremum for almost every step. The low-gap estimate therefore makes (|Acap(2y_j-A)|	o0). Compactness of the torus and continuity of the convolution (1_A*1_A) give a translate with zero intersection measure. In particular for every measurable footprint (F),
-[
- |Tcap F|le |F|-	frac12min_v|Fcap(v-F)|.
-]
-Indeed deleting (Fsetminus T) can destroy at most twice its measure in the intersection of a set and its reflection. This transfers a strict-height reflection obstruction to weak charts. [Reflection and slice obstructions](Slice-density-relaxation.md)
+**PROVED ON PAPER.** Let $A\subseteq T$ have positive measure and let $M$ be the essential supremum of its height. Choose typical middles $y_j\in A$ with $h(y_j)>M-1/j$. Whenever both reflected endpoints belong to $A$, their gain is at most $2/j$ for almost every step. The uniform conditional low-gap estimate makes $|A\cap(2y_j-A)|\to0$. Compactness and continuity of the convolution of the indicator of $A$ with itself give a reflection with zero overlap. Applied to $A=T\cap F$, this yields, for any measurable footprint $F$,
+$$
+ |T\cap F|\le |F|-\frac12\min_v|F\cap(v-F)|.
+$$
+Removing $F\setminus T$ can destroy at most twice its measure in the intersection of $F$ with any one of its reflections. The same bound holds trivially if $|T\cap F|=0$. [Reflection and slice obstructions](Slice-density-relaxation.md)
 
 ## An elementary ceiling for the exponent inside an open tile
 

@@ -1,0 +1,5 @@
+p=3: 343 subset triples; 235 at threshold or above; 108 triples miss a carry; sharp witness ([0], [0], [0, 1])
+p=5: 29791 subset triples; 22291 at threshold or above; 5250 triples miss a carry; sharp witness ([0], [0], [0, 1, 2, 3])
+p=7: 2048383 subset triples; 1684803 at threshold or above; 145432 triples miss a carry; sharp witness ([0], [0], [0, 1, 2, 3, 4, 5])
+Odd base of size 9: singleton identity on all 512 subsets.
+Order-nine cover: 9261 labelled height triples and every proper base-orbit orientation.
