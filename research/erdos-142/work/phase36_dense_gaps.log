@@ -1,0 +1,16 @@
+radius window 16 exact maximum weight in dimensions 1,2,3: 3/2 5/4 9/8
+radius window 32 exact maximum weight in dimensions 1,2,3: 3/2 5/4 9/8
+radius window 64 exact maximum weight in dimensions 1,2,3: 3/2 5/4 9/8
+radius window 128 exact maximum weight in dimensions 1,2,3: 3/2 5/4 9/8
+finite deletion 31 full holes/middles/rows: 0 29 62
+finite deletion 31 periodic holes/middles/rows: 1 28 55
+finite deletion 31 irregular holes/middles/rows: 1 28 56
+finite deletion 64 full holes/middles/rows: 0 62 136
+finite deletion 64 periodic holes/middles/rows: 2 60 123
+finite deletion 64 irregular holes/middles/rows: 1 61 130
+finite deletion 97 full holes/middles/rows: 0 95 210
+finite deletion 97 periodic holes/middles/rows: 2 93 197
+finite deletion 97 irregular holes/middles/rows: 2 93 197
+finite deletion 128 full holes/middles/rows: 0 126 279
+finite deletion 128 periodic holes/middles/rows: 3 123 259
+finite deletion 128 irregular holes/middles/rows: 3 123 263

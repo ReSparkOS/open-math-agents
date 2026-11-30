@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'DenseIntervalPotential.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseIntervalPotential.local_unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseIntervalSpan.dense_interval_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseIntervalSmallGaps.many_holes_or_low_middles' depends on axioms: [propext, Classical.choice, Quot.sound]

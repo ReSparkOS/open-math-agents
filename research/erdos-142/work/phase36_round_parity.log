@@ -1,0 +1,14 @@
+[0,12): 705 caps, by cardinality (size, all, no neighbours)
+[(0, 0, 0), (1, 0, 0), (2, 1, 0), (3, 2, 1), (4, 3, 2), (5, 4, 3), (6, 5, None)]
+[0,18): 9526 caps, by cardinality (size, all, no neighbours)
+[(0, 0, 0), (1, 0, 0), (2, 1, 0), (3, 2, 1), (4, 3, 2), (5, 4, 4), (6, 6, 5), (7, 8, 6), (8, 9, None)]
+[0,22): 45589 caps, by cardinality (size, all, no neighbours)
+[(0, 0, 0), (1, 0, 0), (2, 1, 0), (3, 2, 1), (4, 3, 2), (5, 4, 4), (6, 6, 5), (7, 8, 6), (8, 9, 7), (9, 9, None)]
+Isolated witness X = [0, 2, 3, 7, 8, 10, 15, 19, 21, 24, 26] Y = [-20, -18, -17, -13, -12, -10, -5, -1, 1, 4, 6]
+Integer cap size 22 unordered rounded pairs 25 minimum gap 1023
+Ordered defect counts -2..2 = [6, 42, 22, 50, 2] defects 3..1021 = 0; rescaled child counts all zero at depths 1..9.
+Three independent caps, coefficients and target (1, -2, 1, 0) tagged rows 1
+Three independent caps, coefficients and target (1, 1, -1, 0) tagged rows 3
+Three independent caps, coefficients and target (3, 5, -7, 1) tagged rows 0
+Three independent caps, coefficients and target (-4, 3, 8, 3) tagged rows 0
+Restricted inverse step: |X|, |Y|, F, d, |V| = 32 992 992 9 30
