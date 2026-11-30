@@ -1,0 +1,2 @@
+H7 m=19: SAT, 19-point peelable set found and independently peel-checked (0.1 s)
+H7 m=20: UNSAT (278.8 s; symmetry breaking: a first-round point at 0, (1,0) and (0,1) in the set via GL(2,7))

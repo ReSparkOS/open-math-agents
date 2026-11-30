@@ -1,0 +1,5 @@
+mode tri: 5 old pieces, 15 Minkowski sums; overlapping (sum, k, region) cases: 0; total overlap area 0 = 0.000e+00
+mode tri_shift_only: 5 old pieces, 15 Minkowski sums; overlapping (sum, k, region) cases: 3; total overlap area 81417392405047601468652094071974311/9119261789345466681221858747555727360 = 8.928e-03
+   (4, (0, 0), 'shoulder1', 0.002992127627160073)
+   (4, (0, 0), 'shoulder2', 0.0029806207004681056)
+   (4, (0, 0), 'shoulder0', 0.0029553200057288046)
