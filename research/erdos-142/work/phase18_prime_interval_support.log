@@ -1,0 +1,7 @@
+prime P=2305843009213693951, b=128, d=2: 625 bounded words, unique zero
+25 correlation modes; AP=15992001/16000000; fourth moment and two tilt identities exact
+four-kernel factorization: 25 exact prime-group multipliers, lambda=1/8320
+r=1, interval length=18014398509481983, difference interval size=36028797018963965
+m=128: variance majorant 511/15873 < 4/(m-4)
+m=1024: variance majorant 4095/1044481 < 4/(m-4)
+m=4096: variance majorant 16383/16760833 < 4/(m-4)
