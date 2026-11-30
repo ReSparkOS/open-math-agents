@@ -1,0 +1,7 @@
+52 positive trapezoids, 113 exact horizontal bands, 1326 interior pairs disjoint
+horizontal union area = sum of polygon shoelaces = 731406180719663307115605995189047/2468936004617046720000000000000000
+entire interiors in old: 6 UNSAT complements; area 106355465831875049/490000000000000000
+entire interiors in tag10: 7 UNSAT complements; area 28548664429/784000000000
+entire interiors in tag01: 7 UNSAT complements; area 28548664429/784000000000
+entire interiors in tag00: 32 UNSAT complements; area 1005473672736722678567610463/158011904295490990080000000000
+coefficient strictly between 264963749875300583/100000000000000000 and 264963749875300584/100000000000000000; below 2.6496375
