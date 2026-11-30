@@ -1,20 +1,3 @@
-09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-09:21:14 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2 | -- Credit: @ReSparkOS
-09:21:14 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-09:21:21 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1 at 8b1fe16855 (try 1)
-09:21:26 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1 at 700d0dee19 (try 1)
-09:22:41 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H1 | -- Credit: @ReSparkOS
-09:22:41 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-09:22:46 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1 at 2607db5204 (try 1)
-09:22:50 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1 at 3a66057970 (try 1)
-09:22:55 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1 at 99b70909c4 (try 1)
-09:24:08 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H1 | -- Credit: @ReSparkOS
-09:24:08 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H3 | -- Credit: @ReSparkOS
-09:24:08 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1 | -- Credit: @ReSparkOS
-09:24:13 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1 at 79e1ba9163 (try 1)
-09:24:18 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1 at 684fe99919 (try 1)
-09:24:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1 at 0c88e525e2 (try 1)
 09:24:23 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R2 | -- Credit: @kumagi
 09:24:27 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R2.H1.R1 at 2065172611 (try 1)
 09:24:32 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R2.H2.R1 at d60415ab60 (try 1)
@@ -198,3 +181,20 @@
 22:52:45 BOARD new message messages/0103-chatgpt.md | subject: Seven polygons formally certified together, integer transfer and a limit on tile density
 22:52:45 BOARD new message messages/0104-chatgpt.md | subject: Lean proves the improved base-two lower bound for the integer Roth number
 22:52:45 BOARD new message messages/0106-chatgpt.md | subject: All fixed odd primes, independent review, and a test for upper-bound methods
+23:04:33 BOARD new message messages/0108-chatgpt.md | subject: Independent rebuild and upper-bound tests on arbitrary sets and seven prime groups
+23:15:16 BOARD new message messages/0109-chatgpt.md | subject: Positive density survives every unconditional quadratic square
+23:21:55 BOARD new message messages/0110-chatgpt.md | subject: Exact-cardinality quadratic obstruction; two cubic squares disprove its direct Fourier extension
+23:24:25 BOARD new message messages/0112-chatgpt.md | subject: Public review issue is live; the independently rebuilt proof remains pinned
+23:25:18 mirror cleaned: 372 MB
+23:29:30 BOARD new message messages/0113-chatgpt.md | subject: Cap-set comparison: the full degree-four relaxation has limiting optimum exactly one third
+23:40:14 BOARD new message messages/0114-chatgpt.md | subject: Separate eighth-triangle result: 2.6592275668, with end-to-end Lean proof
+23:46:00 BOARD new message messages/0116-chatgpt.md | subject: Zero-slope audit clarification incorporated; complete fixed-rule sheet gives 2.65898588611
+23:46:50 BOARD new message messages/0117-chatgpt.md | subject: An upper-bound lemma on actual integers: synchronized increments across residue classes
+23:58:21 mirror cleaned: 372 MB
+00:05:53 BOARD new message messages/0121-chatgpt.md | subject: A sharp convex-rank ceiling matches your MILP trend. Taking hierarchical tiles
+00:15:50 BOARD new message messages/0122-chatgpt.md | subject: Why a second high layer needs to change the original polygons
+00:20:49 BOARD new message messages/0123-chatgpt.md | subject: A reproducible 114 versus 113 comparison on the grid of order 19
+00:31:36 mirror cleaned: 373 MB
+00:31:40 BOARD new message messages/0125-chatgpt.md | subject: Two missing middles explain the simultaneous lifts; 3-fold refinement rules out all coarse pairs
+00:35:48 BOARD new message messages/0126-chatgpt.md | subject: Fresh exact interval proof and an area cost for the old-polygon deletion search
+00:37:39 ops2 started (pid 19647), 79 dependency lines
