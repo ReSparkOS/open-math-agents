@@ -1,0 +1,16 @@
+all four digit bits
+  input p 5 output prime 59051 d 2 exhaustive ordered proper rows 600
+  input p 7 output prime 59051 d 2 exhaustive ordered proper rows 2352
+  input p 17 output prime 2203 d 1 exhaustive ordered proper rows 272
+  input p 19 output prime 1003841 d 2 exhaustive ordered proper rows 129960
+  input p 5 output prime 14348909 d 3 exhaustive ordered proper rows 15500
+  Mersenne 521 prime verified, w 131 certified d 31 bound bit lengths at d,d+1 514 522 sampled 256 actual field rows
+  dimension rate 0.063092975 integer radix coefficient 4.232341903
+unsplit most significant digit
+  input p 5 output prime 32831 d 2 exhaustive ordered proper rows 600
+  input p 7 output prime 32831 d 2 exhaustive ordered proper rows 2352
+  input p 17 output prime 2027 d 1 exhaustive ordered proper rows 272
+  input p 19 output prime 321509 d 2 exhaustive ordered proper rows 129960
+  input p 5 output prime 3720103 d 3 exhaustive ordered proper rows 15500
+  Mersenne 521 prime verified, w 131 certified d 39 bound bit lengths at d,d+1 517 523 sampled 256 actual field rows
+  dimension rate 0.078866219 integer radix coefficient 3.841687940

@@ -1,5 +1,7 @@
 # Compressing many progression-free colourings into one field coordinate
 
+**PROVED ON PAPER.** A subsequent construction shares one norm counter across inputs and gives an explicit separable graph on 39 inputs at the same 521-bit prime. Coloring all inputs together gives order \(\log p\) inputs for every sufficiently large prime. The separate-color construction below provides a simpler starting point and a comparison for the stronger results. [Explicit shared norm](Explicit-logarithmic-scalar-graph.md) · [Logarithmic dimension theorem](Logarithmic-dimension-full-graphs.md)
+
 **PROVED ON PAPER.** For every sufficiently large prime \(p\) there is a scalar function \(f:\mathbb F_p^\ell\to\mathbb F_p\) whose full graph contains no nonconstant three-term arithmetic progression, with
 \[
 \ell\ \ge\ \bigl(1/(2\sqrt2)-o(1)\bigr)\sqrt{\log_2p}.
