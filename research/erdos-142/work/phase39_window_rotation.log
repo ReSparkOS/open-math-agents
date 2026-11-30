@@ -1,0 +1,7 @@
+p=7: 1764 exact cyclic interval discrepancy tests
+p=13: 24336 exact cyclic interval discrepancy tests
+p=19: 116964 exact cyclic interval discrepancy tests
+p=31: 864900 exact cyclic interval discrepancy tests
+N=59 p=127 M=7 Q=8 selected slope=35
+independent translations=512 tested ordinary windows=1087
+best tested max relative deviation=23/36 card=6 mask=0x60010003000800

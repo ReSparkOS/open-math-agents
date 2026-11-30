@@ -1,0 +1,9 @@
+d=9 r=2 k=1 Q=3: 19683 sites in 9 cells; 1 free blocks, 3 pairs, 3087 disjoint proper grids
+d=9 r=1 k=2 Q=9: 19683 sites in 3 cells; 0 free blocks, 2 pairs, 15987 disjoint proper grids
+d=6 r=0 k=2 Q=9: 729 sites in 1 cells; 3 free blocks, 0 pairs, 1 disjoint proper grids
+Every grid reconstructed in integer arithmetic; exact binomial laws verified in every cell.
+k=2: 5 digit columns, all 4 nonzero profiles up to sign, no eligible pair at any starting positions; recurrence (1, 1)
+k=3: 15 digit columns, all 13 nonzero profiles up to sign, no eligible pair at any starting positions; recurrence (2, 0, 1)
+k=4: 43 digit columns, all 40 nonzero profiles up to sign, no eligible pair at any starting positions; recurrence (1, 0, 0, 1)
+k=5: 125 digit columns, all 121 nonzero profiles up to sign, no eligible pair at any starting positions; recurrence (2, 0, 0, 0, 1)
+k=6: 369 digit columns, all 364 nonzero profiles up to sign, no eligible pair at any starting positions; recurrence (1, 0, 0, 0, 0, 1)

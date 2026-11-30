@@ -1,0 +1,6 @@
+Nonempty proper masks checked: 510 minimum boundary/size: 1/4
+Sharp ordinary cap, one missing neighbor in each direction: [0, 11, 19, 83, 99, 163, 171, 182]
+Punctured cap size/ambient: 1931 / 4782969
+Five defect counts: [227, 223, 221, 233, 228] sum of doubled error fractions: 2264/1931
+Ordinary progression (start, step, length, occupied): (0, 59049, 81, 9)
+Density gain: 531441/1931 weighted product bound verified by exact rational powers
