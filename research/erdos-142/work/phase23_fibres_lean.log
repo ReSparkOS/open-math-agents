@@ -1,0 +1,2 @@
+'FibreShearGrid.central_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreShearGrid.oscillation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
