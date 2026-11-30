@@ -1,0 +1,32 @@
+n=1024: witness area on the grid 0.298982 (certified floor 0.2989257506)
+r=0 cells (0.0000): S_r area 0.29898 ; sums cover 0.999977 of the torus ; uncovered 0.000023
+r=2 cells (0.0020): S_r area 0.29205 ; sums cover 0.997634 of the torus ; uncovered 0.002366
+r=4 cells (0.0039): S_r area 0.28492 ; sums cover 0.995012 of the torus ; uncovered 0.004988
+r=8 cells (0.0078): S_r area 0.27059 ; sums cover 0.988872 of the torus ; uncovered 0.011128
+r=12 cells (0.0117): S_r area 0.25714 ; sums cover 0.981349 of the torus ; uncovered 0.018651
+r=16 cells (0.0156): S_r area 0.24389 ; sums cover 0.972526 of the torus ; uncovered 0.027474
+r=24 cells (0.0234): S_r area 0.21965 ; sums cover 0.950968 of the torus ; uncovered 0.049032
+r=32 cells (0.0312): S_r area 0.19743 ; sums cover 0.915797 of the torus ; uncovered 0.084203
+r=48 cells (0.0469): S_r area 0.15883 ; sums cover 0.791036 of the torus ; uncovered 0.208964
+   area 0.000007  w1 in [0.7617, 0.7666]  w2 in [0.1250, 0.1270]
+   area 0.000001  w1 in [0.7773, 0.7773]  w2 in [0.1035, 0.1035]
+   area 0.000001  w1 in [0.7764, 0.7764]  w2 in [0.1055, 0.1055]
+   area 0.000001  w1 in [0.7754, 0.7754]  w2 in [0.1074, 0.1074]
+   area 0.000001  w1 in [0.7734, 0.7734]  w2 in [0.1113, 0.1113]
+   area 0.000001  w1 in [0.7744, 0.7744]  w2 in [0.1094, 0.1094]
+   area 0.000001  w1 in [0.7715, 0.7715]  w2 in [0.1152, 0.1152]
+   area 0.000001  w1 in [0.7705, 0.7705]  w2 in [0.1172, 0.1172]
+D<12 cells: area 0.018651 in 2 components; largest:
+   area 0.018490  w1 in [0.4766, 0.8154]  w2 in [0.0010, 0.1533]
+   area 0.000161  w1 in [0.8037, 0.8154]  w2 in [0.9766, 1.0000]
+D<24 cells: area 0.049032 in 3 components; largest:
+   area 0.042522  w1 in [0.4531, 0.8555]  w2 in [0.0010, 0.1816]
+   area 0.006256  w1 in [0.7773, 0.8555]  w2 in [0.8438, 1.0000]
+   area 0.000254  w1 in [0.9531, 0.9775]  w2 in [0.5127, 0.5381]
+D<32 cells: area 0.084203 in 5 components; largest:
+   area 0.059359  w1 in [0.4375, 0.8926]  w2 in [0.0010, 0.2021]
+   area 0.017899  w1 in [0.7598, 0.8926]  w2 in [0.7344, 1.0000]
+   area 0.003667  w1 in [0.9375, 1.0000]  w2 in [0.4961, 0.6016]
+   area 0.002670  w1 in [0.0010, 0.0615]  w2 in [0.4961, 0.5459]
+   area 0.000608  w1 in [0.4375, 0.5625]  w2 in [0.9961, 1.0000]
+wrote horizon/seam_map_deep_1024.png

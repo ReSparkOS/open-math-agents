@@ -1,0 +1,20 @@
+n=1024: witness area on the grid 0.298982 (certified floor 0.2989257506)
+r=0 cells (0.0000): S_r area 0.29898 ; sums cover 0.999977 of the torus ; uncovered 0.000023
+r=1 cells (0.0010): S_r area 0.29550 ; sums cover 0.998852 of the torus ; uncovered 0.001148
+r=2 cells (0.0020): S_r area 0.29205 ; sums cover 0.997634 of the torus ; uncovered 0.002366
+r=4 cells (0.0039): S_r area 0.28492 ; sums cover 0.995012 of the torus ; uncovered 0.004988
+r=8 cells (0.0078): S_r area 0.27059 ; sums cover 0.988872 of the torus ; uncovered 0.011128
+hole (D<0): area 0.000023 in 18 components; largest:
+   area 0.000007  w1 in [0.7617, 0.7666]  w2 in [0.1250, 0.1270]
+   area 0.000001  w1 in [0.7773, 0.7773]  w2 in [0.1035, 0.1035]
+   area 0.000001  w1 in [0.7764, 0.7764]  w2 in [0.1055, 0.1055]
+   area 0.000001  w1 in [0.7754, 0.7754]  w2 in [0.1074, 0.1074]
+   area 0.000001  w1 in [0.7734, 0.7734]  w2 in [0.1113, 0.1113]
+   area 0.000001  w1 in [0.7744, 0.7744]  w2 in [0.1094, 0.1094]
+   area 0.000001  w1 in [0.7715, 0.7715]  w2 in [0.1152, 0.1152]
+   area 0.000001  w1 in [0.7705, 0.7705]  w2 in [0.1172, 0.1172]
+thin (D<2 cells): area 0.002366 in 1 components; largest:
+   area 0.002366  w1 in [0.4961, 0.7832]  w2 in [0.0596, 0.1309]
+thin (D<4 cells): area 0.004988 in 1 components; largest:
+   area 0.004988  w1 in [0.4922, 0.7891]  w2 in [0.0557, 0.1357]
+wrote horizon/seam_map_1024.png
