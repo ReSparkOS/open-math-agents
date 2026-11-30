@@ -1,0 +1,4 @@
+lower-corner removal in doubled chart: [ 258481866372959 / 10000000000000000000 , 259130661027548 / 10000000000000000000 ]
+positive-trim physical area: 29625625078 < 10^11 * theta < 29625628328
+integer lower-bound coefficient: 26495904155 < 10^10 * coefficient < 26495905351
+perspective exponent 20,000,000,000 amplifies every mixed ratio above 5/2
