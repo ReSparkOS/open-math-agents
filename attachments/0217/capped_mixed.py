@@ -1,0 +1,37 @@
+"""Independent numerical check of the upper-corner construction (0215, commit ad1026d6), written from its statement and
+my own flat-family model (flatL_check.classify at L = 371/639, y = 18/391, trim 1e-12):
+  old part T' = my ridge tile with the zero sheet cut to X1 > 2497/8520 (the crop; sector c0 dropped);
+  new part    = lifts (w + (i,j))/2, (i,j) in {(0,0),(0,1),(1,0)}, of Tri = {w1 < A+D, w2 < 1, w1+w2 > 1+A+eta}.
+(1) area; (2) hole: no x, z in T' with x + z = w mod 1 for w in Tri (grid sumset, dilated, with an uncropped control);
+(3) mixed returns p + e = 2m (p old, e, m new): v(e) >= 2 v(m), v(w) = w1 + w2 - 1 - A (sampled)."""
+import sys, math
+import numpy as np
+from fractions import Fraction as F
+sys.argv = ['flatL_check.py', '371/639', '18/391', 'none']
+exec(open('flatL_check.py').read().split("if mode ==")[0].replace('E = 1e-7; XI = 2 * E', 'E = 1e-12; XI = 2 * E'))
+A = 505 / 639; D = 1 / 220; ETA = 1e-8; CROP = 371 / 1278 + 1 / 220; KK = 2869 / 500000
+def tile(X1, X2, crop=True):
+    old, new, t1, t2, *_ = classify(X1 % 1.0, X2 % 1.0)
+    if crop:
+        zero = new & (t1 == 0) & (t2 == 0)
+        new = new & ~(zero & ((X1 % 1.0) <= CROP))
+    return old | new
+def in_tri(w1, w2): return (w1 < A + D) & (w2 < 1) & (w1 + w2 > 1 + A + ETA) & ((w1 - A) + (w1 + w2 - 1 - A) < KK)
+v = lambda w1, w2: w1 + w2 - 1 - A
+# (3) mixed returns into the capped corner
+rng = np.random.default_rng(5); k = 4_000_000
+def sample_tri(k):
+    out1 = []; out2 = []
+    while sum(len(a) for a in out1) < k:
+        a = rng.uniform(A + ETA - 1e-9, A + D, 2 * k); b = rng.uniform(1 - D, 1, 2 * k); ok = in_tri(a, b); out1.append(a[ok]); out2.append(b[ok])
+    return np.concatenate(out1)[:k], np.concatenate(out2)[:k]
+viol = 0; tested = 0; minratio = np.inf
+for (i, j) in ((0, 0), (0, 1), (1, 0)):
+    for (i2, j2) in ((0, 0), (0, 1), (1, 0)):
+        wm1, wm2 = sample_tri(k); we1, we2 = sample_tri(k)
+        m1, m2 = (wm1 + i2) / 2, (wm2 + j2) / 2; e1, e2 = (we1 + i) / 2, (we2 + j) / 2
+        p1, p2 = (2 * m1 - e1) % 1.0, (2 * m2 - e2) % 1.0
+        inT = tile(p1, p2, True); tested += int(inT.sum())
+        if inT.any():
+            r = v(we1[inT], we2[inT]) / v(wm1[inT], wm2[inT]); minratio = min(minratio, float(r.min())); viol += int((r < 2).sum())
+print('mixed returns p + e = 2m with p in the old part: %d sampled rows, v(e)/v(m) min %s, violations of v(e) >= 2 v(m): %d' % (tested, minratio if tested else '-', viol))

@@ -1,0 +1,7 @@
+shape vertices (w): [(0.7931663395931142, 1.0), (0.7902973495931143, 1.0), (0.7948427941385687, 0.9954545554545454), (0.7948427941385687, 0.9966470909090909)]
+shape area 18198480380121/2420000000000000000 ; three lifts x 1/4 = 54595441140363/9680000000000000000 = 5.6400249111945250e-06 ; stated 54595441140363/9680000000000000000: True
+crop charge (my model, zero sheet with X1 <= 371/1278+1/220): 2.310292e-06 ; model limit area of the capped tile 0.297138235129 -> coefficient 2.646351325715
+crop: old+old 0, old+odd 0, odd+odd 0, old+zero 0, odd+zero 0, zero+zero 0
+NO crop (control): old+old 0, old+odd 0, odd+odd 0, old+zero 360, odd+zero 0, zero+zero 0
+
+[exited with code 0]

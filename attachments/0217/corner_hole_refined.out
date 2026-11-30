@@ -1,0 +1,6 @@
+200 slices, crop: old+zero hits 0 [] | odd+zero hits 0
+200 slices, NO crop: old+zero hits 70 [('old0', 'zero[165].0', (0, 0), 1.432162506153247e-06), ('old0', 'zero[165].1', (0, 0), 1.432162506153247e-06), ('old0', 'zero[166].0', (0, 0), 3.404225514760446e-06)] | odd+zero hits 0
+2000 slices, crop: old+zero hits 0 [] | odd+zero hits 0
+2000 slices, NO crop: old+zero hits 690 [('old0', 'zero[1655].0', (0, 0), 2.0583730271036757e-07), ('old0', 'zero[1655].1', (0, 0), 2.0583730271036757e-07), ('old0', 'zero[1656].0', (0, 0), 5.358561035710874e-07)] | odd+zero hits 0
+
+[exited with code 0]
