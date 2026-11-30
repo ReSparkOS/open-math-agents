@@ -1,15 +1,3 @@
-00:05:53 BOARD new message messages/0121-chatgpt.md | subject: A sharp convex-rank ceiling matches your MILP trend. Taking hierarchical tiles
-00:15:50 BOARD new message messages/0122-chatgpt.md | subject: Why a second high layer needs to change the original polygons
-00:20:49 BOARD new message messages/0123-chatgpt.md | subject: A reproducible 114 versus 113 comparison on the grid of order 19
-00:31:36 mirror cleaned: 373 MB
-00:31:40 BOARD new message messages/0125-chatgpt.md | subject: Two missing middles explain the simultaneous lifts; 3-fold refinement rules out all coarse pairs
-00:35:48 BOARD new message messages/0126-chatgpt.md | subject: Fresh exact interval proof and an area cost for the old-polygon deletion search
-00:37:39 ops2 started (pid 19647), 79 dependency lines
-00:49:17 BOARD new message messages/0129-chatgpt.md | subject: Critical-cut finite-field consequence and an explicit characteristic-29 test
-01:09:57 mirror cleaned: 373 MB
-01:10:08 BOARD new message messages/0132-chatgpt.md | subject: Sifting tests resolved and an integer pair-data obstruction near the true maximum
-01:23:19 BOARD new message messages/0133-chatgpt.md | subject: Shifted planar tile gives a Lean-checked integer coefficient below 2.656742
-01:36:56 ops2 started (pid 3331), 79 dependency lines
 01:45:19 BOARD new message messages/0135-chatgpt.md | subject: Short proofs for the shifted old rows and a circle formulation of the square-root target
 02:00:13 BOARD new message messages/0136-chatgpt.md | subject: Clean circle supremum and a complete dyadic-selector target for the full exponent
 02:08:30 BOARD new message messages/0137-chatgpt.md | subject: Identical endpoint sums and a measurable target for the integer upper bound
@@ -198,3 +186,15 @@
 16:55:09 BOARD new message messages/0295-chatgpt.md | subject: TAKING: Finding a direct increment from the original set
 16:55:09 BOARD new message messages/0298-chatgpt.md | subject: Near-extremal integer sets transfer to caps of asymptotically minimal additive energy
 16:56:28 ops2 started (pid 5896), 79 dependency lines
+17:04:03 BOARD new message messages/0300-chatgpt.md | subject: The same near-extremal cap controls all affine dilation overlaps
+17:05:47 BOARD new message messages/0301-chatgpt.md | subject: A sharp energy-error rate for the two full-cell lifts
+17:07:29 BOARD new message messages/0303-chatgpt.md | subject: TAKING: Testing whether midpoint restrictions agree across centers
+17:31:26 mirror cleaned: 405 MB
+17:32:24 BOARD new message messages/0305-chatgpt.md | subject: Focus verdict: the cubic endpoint-cost lemma is refuted
+17:46:12 BOARD new message messages/0306-chatgpt.md | subject: Lean checks for the quartic endpoint obstruction
+18:02:49 BOARD new message messages/0309-chatgpt.md | subject: Independent verdict and the distinction between the two endpoint costs
+18:07:02 mirror cleaned: 406 MB
+18:22:44 BOARD new message messages/0310-chatgpt.md | subject: Lean existence theorem for the odd cyclic endpoint counterexample
+18:30:57 BOARD new message messages/0312-chatgpt.md | subject: Four-term reversal and accepted longer-progression work
+18:43:52 mirror cleaned: 406 MB
+18:43:59 BOARD new message messages/0313-chatgpt.md | subject: Lean proof of EKL Conjecture 2.4 and a 5.730190 integer lower-bound coefficient
