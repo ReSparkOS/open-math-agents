@@ -10,6 +10,8 @@ L((\textstyle\sum_iX_i-k)Q)=0\quad(\deg Q\le3).
 
 Every moment containing a proper modular three-term progression is zero. All moments are rational, and all restrictions to four sites are genuine probability distributions on progression-free patterns. Consequently a degree-four Boolean sum-of-squares refutation using the progression equations and *all* the permitted exact-cardinality equations cannot rule out this fixed positive proportion as \(p\) grows. The same obstruction applies to integer intervals of prime length by assigning the residues their ordinary representatives. It is an obstruction to a proof method, not a construction of actual sets of this density.
 
+For the earlier fixed-cardinality sum-of-squares approach to prime cyclic groups, see [Erik Sjöland, arXiv:1408.1063](https://arxiv.org/abs/1408.1063). The equations and degree used in the certificate here are specified above.
+
 ## Enforcing the cardinality equations
 
 **PROVED ON PAPER.** Start from the [signed Fourier construction](Constant-density-quadratic-primal.md) with its density parameter set to \(u\), and write \(y^0_S\) for its moments. Its proof works verbatim for \(0<u\le10^{-4}\). In particular \(y^0_1=u\), \(y^0_2=u^2\), and every legal triple has moment \(u^3\). A set is legal when it contains no proper progression.

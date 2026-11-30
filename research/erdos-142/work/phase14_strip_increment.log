@@ -1,0 +1,6 @@
+1 strips in prime group of order 13001: 6 host points, 4 AP-free points, 2 equal blocks of size 2
+2 strips in prime group of order 169003: 36 host points, 16 AP-free points, 4 equal blocks of size 4
+3 strips in prime group of order 2197021: 216 host points, 64 AP-free points, 8 equal blocks of size 8
+soft example: density 652/1491, collision 13609/53138, spectral lower 15201253/724724406
+best excess mass 329260/2223081 slope,offset,mass,gain (0, 5, 15, Fraction(986, 1491), Fraction(164630, 735063))
+all 18 projective contributions sum exactly to the weighted cubic deficit

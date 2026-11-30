@@ -11,6 +11,8 @@ Consequently the degree-four Boolean sum-of-squares relaxation using these progr
 
 **PROVED ON PAPER.** For each interval {1,…,N}, choose a prime p>max(N,13) and restrict the same functional to the embedded interval. Every nonconstant integer progression remains a nonconstant progression in the prime group. The integer relaxation therefore has feasible objective N/10000 for each N.
 
+Erik Sjöland studied sum-of-squares bounds for the minimum number of three-term progressions at fixed cardinality in cyclic groups of prime order. His work includes a degree-three theorem and higher-degree computations. The certificate here concerns feasibility of the degree-four Boolean moment system stated above. [Sjöland, Enumeration of three term arithmetic progressions in fixed density sets](https://arxiv.org/abs/1408.1063)
+
 ## The explicit moments
 
 **PROVED ON PAPER.** Write ρ=1/10000. Let α,β be independent uniform elements of 𝔽ₚ. Put
