@@ -6,7 +6,7 @@ from decimal import Decimal, ROUND_FLOOR, localcontext
 from fractions import Fraction
 from pathlib import Path
 
-def generate(floor_text, destination):
+def generate(floor_text, destination, places):
     mass=Fraction(floor_text)
     if not Fraction(1,4)<mass<Fraction(1,2):
         raise ValueError("The log(4 * area) series here is tuned for densities in (1/4,1/2)")
@@ -16,7 +16,8 @@ def generate(floor_text, destination):
         x=(4*a-1)/(4*a+1)
         phase=x.quantize(Decimal("1e-16"),rounding=ROUND_FLOOR)-Decimal("1e-16")
         c=2*((1/a).ln()/Decimal(2).ln()).sqrt()
-        bound=c.quantize(Decimal("1e-9"),rounding=ROUND_FLOOR)+Decimal("1e-9")
+        unit=Decimal(1).scaleb(-places)
+        bound=c.quantize(unit,rounding=ROUND_FLOOR)+unit
     src="""import ShiftedCutConstant
 
 /-! Conversion of a certified lower area to an explicit integer coefficient. -/
@@ -56,13 +57,14 @@ theorem coefficient_lt : SevenCoefficient.coefficient areaFloor < bound := by
 end
 end RidgeCoefficient
 """
-    destination.write_text(src.replace("@AREA@",str(mass)).replace("@COEFFICIENT@",format(bound,"f")).replace("@PHASE@",format(phase,"f")),encoding="utf8")
+    destination.write_text(src.replace("RidgeCoefficient",destination.stem).replace("@AREA@",str(mass)).replace("@COEFFICIENT@",format(bound,"f")).replace("@PHASE@",format(phase,"f")),encoding="utf8")
     print("area floor",mass,"coefficient upper",bound)
 
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     p.add_argument("area")
     p.add_argument("--output",type=Path,default=Path("outputs/RidgeCoefficient.lean"))
+    p.add_argument("--places",type=int,choices=range(1,11),default=9)
     args=p.parse_args()
-    generate(args.area,args.output)
+    generate(args.area,args.output,args.places)
 

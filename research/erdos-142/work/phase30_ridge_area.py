@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 import phase27_flat_witness as flat
 from phase27_flat_inner_source import inclusion
+from phase30_ridge_area_blocks import generate_blocks
 
 
 OUT=Path(__file__).resolve().parents[1]/'outputs'
@@ -43,7 +44,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mesh',type=int,default=64)
     parser.add_argument('--fine',action='store_true',help='write separately named fine-window modules')
+    parser.add_argument('--output-dir',type=Path,default=OUT,help='directory for generated Lean source files')
     args=parser.parse_args()
+    if args.mesh<2 or args.mesh%2:
+        parser.error('--mesh must be a positive even number of at least two')
+    destination=args.output_dir
+    destination.mkdir(parents=True,exist_ok=True)
     model()
     polys=flat.polygons(args.mesh)
     parts=[(role,row) for role,p in polys for row in flat.axis_strips(p)]
@@ -68,16 +74,17 @@ def main():
         roof_proofs=roof_proofs.replace('RidgeParameters.Data.shoulder,max_le_iff,'+fdefs,only)
         model_name='RidgeAreaFineModel'
         header=header.replace('namespace '+footprint_name,'namespace '+model_name).replace('import '+window_name+'\n','').replace('open RationalTrapezoidMass RefinedRowGeometry','open RefinedRowGeometry')
-        (OUT/(model_name+'.lean')).write_text(header+roof_proofs+'\nend\nend '+model_name+'\n',encoding='utf8')
+        (destination/(model_name+'.lean')).write_text(header+roof_proofs+'\nend\nend '+model_name+'\n',encoding='utf8')
         imports=[]
         for k in range(0,len(scores),48):
             mod=f'RidgeAreaFineScores{k//48}'
             imports.append('import '+mod)
-            (OUT/(mod+'.lean')).write_text('import '+model_name+'\nnamespace '+model_name+'\nnoncomputable section\n'+
+            (destination/(mod+'.lean')).write_text('import '+model_name+'\nnamespace '+model_name+'\nnoncomputable section\n'+
                 '\n'.join(scores[k:k+48])+'end\nend '+model_name+'\n',encoding='utf8')
         body='import '+window_name+'\n'+'\n'.join(imports)+'\nnamespace '+footprint_name+'\nopen RationalTrapezoidMass RefinedRowGeometry '+model_name+'\nnoncomputable section\nset_option maxRecDepth 10000\nset_option maxHeartbeats'+mapper
-    (OUT/(window_name+'.lean')).write_text(window,encoding='utf8')
-    (OUT/(footprint_name+'.lean')).write_text(body,encoding='utf8')
+        body=generate_blocks(window,body,destination)
+    (destination/(window_name+'.lean')).write_text(window,encoding='utf8')
+    (destination/(footprint_name+'.lean')).write_text(body,encoding='utf8')
     u=10**12
     l,r=Q(int(u*mass),u),Q(-int(-u*mass//1),u)
     cl=isqrt((u*u*4*flat.log_enclosure(1/r)[0]/flat.log_enclosure(Q(2))[1]).__floor__())

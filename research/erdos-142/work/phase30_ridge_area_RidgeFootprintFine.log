@@ -1,0 +1,18 @@
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Kernel checked RidgeAreaFineBlock0
+Kernel checked RidgeAreaFineBlock1
+Kernel checked RidgeAreaFineBlock2
+Kernel checked RidgeAreaFineBlock3
+Kernel checked RidgeAreaFineBlock4
+Kernel checked RidgeAreaFineBlock5
+Kernel checked RidgeAreaFineBlock6
+Kernel checked RidgeAreaFineBlock7
+Kernel checked RidgeAreaFineBlock8
+Kernel checked RidgeAreaFineBlock9
+Kernel checked RidgeAreaFineBlock10
+Kernel checked RidgeAreaFineBlock11
+Kernel checked RidgeAreaFineBlock12
+Kernel checked RidgeAreaFineBlock13
+Kernel checked RidgeAreaFineBlock14
+'RidgeFootprintFine.witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeFineHeadline.explicit_integer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
