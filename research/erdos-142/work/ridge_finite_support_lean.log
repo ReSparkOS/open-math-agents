@@ -1,0 +1,5 @@
+'RidgeFiniteSupport.bisect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeFiniteSupport.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeFiniteSupport.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeFiniteSupport.dual_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeFiniteSupport.translation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
