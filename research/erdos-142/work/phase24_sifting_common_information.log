@@ -1,0 +1,4 @@
+Prime 65537; 6 two-coordinate supports; all 36 overlap identities exact.
+Score mean 1/8 variance 2071/128 mean overlap second moment 6297601/6291456
+All 16 endpoint subsets; recovered probabilities 4/43 9/43 12/43 18/43
+Exact hypergeometric generating-function bounds 460

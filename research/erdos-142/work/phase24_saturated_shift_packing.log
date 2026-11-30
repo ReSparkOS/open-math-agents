@@ -1,0 +1,3 @@
+Interval size 11; 442 nonempty caps; 13290 nontrivial shift collections; 2074 contained full cubes.
+Exact interval packing attained for the full ternary-digit cubes in dimensions 1 through 6.
+Six exact saturation directions; simultaneous centered L2 ratio <2/1365 for every shift 1..364 in a finite jitter instance.

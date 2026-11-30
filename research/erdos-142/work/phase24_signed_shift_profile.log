@@ -1,0 +1,5 @@
+Exhaustive interval [0,13), minimum 0: 31613 families; maximum mean-error/fibre-deficit ratio: 1
+Ternary cube dimension 3 one corner removed; fibre deficit 1/8 max signed error 1/14 smoothed energy 85/224
+Ternary cube dimension 5 one corner removed; fibre deficit 1/32 max signed error 1/62 smoothed energy 3661/15872
+Ternary cube dimension 8 one corner removed; fibre deficit 1/256 max signed error 1/510 smoothed energy 166675/1671168
+Exact moment dual identities for all parity tests through dimension 6.
