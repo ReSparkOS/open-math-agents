@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SparseFrequencySelection.good_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFrequencySelection.total_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFrequencySelection.choose_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFrequencySelection.choose_sparse_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFrequencySelection.hypergeometric_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFrequencySelection.choose_sparse_generators_power' depends on axioms: [propext, Classical.choice, Quot.sound]
