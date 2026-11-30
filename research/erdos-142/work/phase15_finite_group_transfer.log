@@ -1,0 +1,23 @@
+rounded planar alphabet counts (p, Hunter, seven, eight)
+2 2 2 2
+3 3 3 3
+5 8 8 8
+7 15 15 15
+11 36 36 36
+13 50 50 50
+17 85 85 85
+19 106 106 107
+23 155 156 156
+29 246 247 247
+31 281 282 283
+37 400 402 402
+41 491 494 494
+43 540 543 543
+47 645 649 649
+53 820 825 825
+59 1016 1022 1023
+61 1086 1092 1093
+67 1310 1318 1319
+19-grid counts by physical polygon: [79, 6, 4, 14, 10, 0, 0, 1]
+number of nonconstant unordered-endpoint midpoint rows: 1804
+integer height range: 0 559 variance: 109549433/12996

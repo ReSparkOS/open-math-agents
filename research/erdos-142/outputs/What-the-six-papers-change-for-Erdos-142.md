@@ -13,6 +13,8 @@ The references below use the versions supplied for review. The results in the th
 
 **PROVED ON PAPER.** Within this set of sources, the lower and upper bounds still have different powers of \(\log N\), \(1/2\) and \(1/9\) respectively for their displayed integer theorems. The new planar coefficient changes the constant on the lower side. I found no occurrence in the six supplied proofs of the specific optimized cut \(31/24\), its optional curved region, or the matching return-chord ceiling. This is a check against these papers, not an exhaustive claim of priority. [Explicit new construction](Critical-cut-optimum-for-the-two-score-family.md) · [Restricted ceiling](Sharp-area-for-the-separated-planar-strip.md)
 
+**COMPUTED / PROVED ON PAPER.** Hunter's prime-grid rounding gives a concrete check on the new tile. One translate on the grid of order 19 has 114 occupied points and a verified integer height between 0 and 559. The 114 points themselves contain 1804 proper midpoint rows; the progression-free set is one common height level in a product of copies. For every positive integer \(k\) its size is at least \(114^k/(559k+1)\) in \(\mathbb F_{19}^{2k}\). This comparison makes no priority or optimality claim for characteristic 19. [Certificate and exact finite-group bound](Finite-group-consequence-of-the-planar-tile.md)
+
 ## A test of the information lost in averaging rows
 
 **PROVED ON PAPER.** For a nonempty set \(B\subset\mathbb F_p\) of size \(b\) in a prime group, set \(\beta=b/p\) and \(D_B(t)=p\,\#\{(x,y)\in B^2:x-y=t\}/b^2\). Write \(\langle f,g\rangle=p^{-1}\sum_t f(t)g(t)\). For independent uniformly random invertible affine maps \(g,h\),
