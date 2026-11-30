@@ -1,0 +1,1 @@
+'HorizonSeamSupport.low_or' depends on axioms: [propext, Classical.choice, Quot.sound]

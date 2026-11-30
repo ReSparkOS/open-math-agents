@@ -1,0 +1,2 @@
+'HorizonSeamFrame.mixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamFrame.old_new' depends on axioms: [propext, Classical.choice, Quot.sound]

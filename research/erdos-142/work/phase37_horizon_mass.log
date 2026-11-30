@@ -1,0 +1,16 @@
+Building HorizonCornerBase
+'HorizonCornerBase.witness_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerBase.volume_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building HorizonCornerCurves
+Building HorizonCornerMass
+'HorizonCornerMass.witness_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerMass.old_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerMass.old_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerMass.new_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerMass.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonCornerMass.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building HorizonSeamMass
+'HorizonSeamMass.old_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamMass.new_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamMass.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamMass.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

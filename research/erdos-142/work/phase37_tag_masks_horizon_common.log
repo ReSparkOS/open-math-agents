@@ -1,0 +1,3 @@
+'HorizonSeamFrame.all_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamFrame.measurable_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSeamFrame.level_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
