@@ -1,0 +1,8 @@
+cut 7/6 maximal-strip cap 13/48 0.2708333333333333 trimmed-strip cap 13/50
+cut 6/5 maximal-strip cap 1013/3600 0.2813888888888889 trimmed-strip cap 41/150
+cut 5/4 maximal-strip cap 85/288 0.2951388888888889 trimmed-strip cap 2083/7200
+cut 31/24 maximal-strip cap 85/288 0.2951388888888889 trimmed-strip cap 5593/19200
+cut 4/3 maximal-strip cap 85/288 0.2951388888888889 trimmed-strip cap 4211/14400
+cut 11/8 maximal-strip cap 113/384 0.2942708333333333 trimmed-strip cap 5617/19200
+cut 7/5 maximal-strip cap 703/2400 0.29291666666666666 trimmed-strip cap 35057/120000
+old-gap cancellation and explicit old-old midpoint coordinates checked
