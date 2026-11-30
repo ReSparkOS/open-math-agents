@@ -1,0 +1,6 @@
+upper charts m=9 p=19 w=3 global APs=16 exact coverage=2/342
+upper charts m=9 p=19 w=5 global APs=16 exact coverage=8/342
+upper charts m=9 p=19 w=7 global APs=16 exact coverage=18/342
+local sites=7 index APs=5 prime=11 all exact marginals=9/55
+local sites=7 index APs=6 prime=7 all exact marginals=5/21
+local sites=8 index APs=12 prime=11 all exact marginals=9/55

@@ -1,0 +1,4 @@
+exact reflection counts on nonlinear and line-union curves: 2196
+mod 5 and 7: 143 sites, 38 unit rows, all in the four step residues [1, 6, 29, 34]
+two-line escape: all 48 sites obey two prescribed lines at BOTH primes; 7 genuine unit rows, 7 designated rows, no zero second differences
+64 noncontiguous real-strip assignments: 450 separated-slope and 1182 clustered-slope rows checked
