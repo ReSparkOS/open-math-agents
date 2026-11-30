@@ -1,7 +1,11 @@
 """Generate the physical inclusion certificate for the three-support inner tile."""
 from phase23_piecewise_witness import *
 
-def source():
+def source(model=None):
+    import phase23_piecewise_witness as standard
+    geometry = standard if model is None else model
+    corner = model is not None
+    profile, shapes, guarded_support = geometry.profile, geometry.shapes, geometry.guarded_support
     parts=[(role,row) for role,p in shapes() for row in axis_strips(p)]
     roof=profile.roof_intervals()
     lean=f"""import ThreeSupportWindow
@@ -40,7 +44,10 @@ private theorem guard{k} {{w : Pt}} (hn : 0<n w) {extra}
     have p := mul_pos (sub_pos.mpr line{i}) z
     nlinarith only [p,sq_nonneg (n w-({center}))]
 """
-            lean+='  simp only [left,min_def]; split_ifs <;> assumption\n'
+            if corner:
+                lean+='  simp only [left,BaseGeometry.left,CornerTradeGeometry.u,min_def]; split_ifs <;> linarith only [g0,g1,g2]\n'
+            else:
+                lean+='  simp only [left,min_def]; split_ifs <;> assumption\n'
     for k,(l,r,m,b) in enumerate(roof):
         lean+=f"""
 private theorem roof{k} {{a : ℝ}} (lo : {2*l}≤a) (hi : a≤{2*r}) :
@@ -90,6 +97,7 @@ theorem witness_subset : ThreeSupportWindow.witness ⊆ {p : Pt | finiteTile p} 
         if role[0]=='old':
             branch=role[1]
             old=['Or.inl ?_','Or.inr (Or.inl ?_)','Or.inr (Or.inr ?_)'][branch]
+            start=len(lean)
             lean+=f'  · left; refine ⟨?_,?_,{old}⟩\n'
             lean+='    · dsimp [unitOpen,RefinedRowGeometry.unitOpen]; repeat\' first | apply And.intro | linarith\n'
             lean+='    · linarith\n'
@@ -101,6 +109,15 @@ theorem witness_subset : ThreeSupportWindow.witness ⊆ {p : Pt | finiteTile p} 
                 lean+='    · dsimp [trim]; refine ⟨?_,?_,?_,?_⟩ <;> first | linarith | (simp only [ThreeSupportOld.tau,min_def]; split_ifs <;> linarith)\n'
             else:
                 lean+='    · repeat\' first | apply And.intro | linarith\n'
+            if corner:
+                block=lean[start:].splitlines()
+                nested=block[0].replace('  · left; refine','    · refine')+'\n'
+                nested+=''.join('  '+line+'\n' for line in block[1:])
+                lean=lean[:start]+'  · left; constructor\n'+nested
+                if branch==0 and role[2]==0:
+                    lean+='    · left; dsimp [CornerTradeGeometry.u]; linarith\n'
+                else:
+                    lean+='    · right; linarith\n'
             continue
         zero=role[0]=='zero'
         i,j=(0,0) if zero else (role[1],1-role[1])
@@ -115,7 +132,10 @@ theorem witness_subset : ThreeSupportWindow.witness ⊆ {p : Pt | finiteTile p} 
             idx=role[6] if zero else role[2]
             # Match the three branches with an explicit sequence of constructors.
             branch=['left','right; left','right; right'][idx]
-            lean+=f'      · right; simp only [left,min_lt_iff]; {branch}; {init}; linarith\n'
+            if corner:
+                lean+=f'      · right; unfold left; apply sub_lt_iff_lt_add.mpr; simp only [BaseGeometry.left,min_lt_iff]; {branch}; dsimp [CornerTradeGeometry.u]; {init}; linarith\n'
+            else:
+                lean+=f'      · right; simp only [left,min_lt_iff]; {branch}; {init}; linarith\n'
         else: lean+=f'      · left; {nt}; linarith\n'
         if role[0]=='odd_low':
             lean+=f'      · apply guard{role[2]} <;> {init} <;> linarith\n'
@@ -123,11 +143,17 @@ theorem witness_subset : ThreeSupportWindow.witness ⊆ {p : Pt | finiteTile p} 
         if zero:
             lean+=f'    · apply score{numbers[role]} <;> {init} <;> linarith\n'
         lean+='    · ext <;> simp [lift,RefinedRowGeometry.lift]\n'
-    return lean+"""
+    lean+="""
 #print axioms witness_subset
 end
 end ThreeSupportInner
 """
+    if corner:
+        for component in ("Inner","Window","Tile","Geometry"):
+            lean=lean.replace("ThreeSupport"+component,"CornerTrade"+component)
+        lean=lean.replace("BaseGeometry","ThreeSupportGeometry")
+        lean=lean.replace("positive-trim three-support tile","positive-trim lower-corner tile")
+    return lean
 
 if __name__=='__main__':
     (OUT/'ThreeSupportInner.lean').write_text(source(),encoding='utf8')

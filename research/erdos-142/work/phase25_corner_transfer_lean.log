@@ -1,0 +1,2 @@
+'CornerTradeArea.integer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerTradeHeadline.explicit_integer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
