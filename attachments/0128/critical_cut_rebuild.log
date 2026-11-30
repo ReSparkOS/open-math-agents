@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+headline theorem CriticalCutHeadline.critical_cut_integer_bound: Classical.choice, Quot.sound, propext
+headline theorem CriticalCutHeadline.explicit_integer_lower_bound: Classical.choice, Quot.sound, propext
+Clean transitive closure: 31 source modules; 81 printed axiom checks.
+scope theorem CriticalCutAudit.exact_claim: Classical.choice, Quot.sound, propext
+scope theorem CriticalCutAudit.explicit_claim: Classical.choice, Quot.sound, propext
+scope theorem CriticalCutAudit.explicit_sets: Classical.choice, Quot.sound, propext
+scope theorem CriticalCutAudit.explicit_sets_one_to_N: Classical.choice, Quot.sound, propext
+Scope verified: every positive asymptotic error; unconditional rounded constant; actual subsets of both {0,...,N-1} and {1,...,N} satisfying the ordinary midpoint equation.
+real	2m31.105s
