@@ -1,0 +1,2 @@
+'RisingSeamCoefficient.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RisingSeamCoefficient.coefficient_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
