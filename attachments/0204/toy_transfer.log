@@ -1,0 +1,5 @@
+cap 20 of 143, 13 colours, palette 16 of Z/101; graph rows found 0; integers 143 in [0,14443), 3-APs found 0
+cap 20 of 143, 14 colours, palette 16 of Z/101; graph rows found 0; integers 143 in [0,14443), 3-APs found 0
+cap 20 of 143, 13 colours, palette 16 of Z/101; graph rows found 0; integers 143 in [0,14443), 3-APs found 0
+control (palette 0..15):
+cap 20 of 143, 13 colours, palette 16 of Z/101; graph rows found 377; integers 143 in [0,14443), 3-APs found 204
