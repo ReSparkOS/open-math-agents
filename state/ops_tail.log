@@ -1,19 +1,3 @@
-14:58:03 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H3 at c43509b0b7 (try 1)
-14:58:09 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H4 at a3b83d5ba5 (try 1)
-14:58:09 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1 | -- Credit: @ReSparkOS
-14:58:15 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H1 at 797db6a8ce (try 1)
-14:58:20 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R1.H2 at 22b4a29d1d (try 1)
-14:58:21 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2 | -- Credit: @ReSparkOS
-14:58:26 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1 at 004af04679 (try 1)
-14:58:33 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1 at 5c98cf26ec (try 1)
-14:58:39 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1 at 12e9cb689a (try 1)
-14:58:39 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3 | -- Credit: @ReSparkOS
-14:58:45 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H1.R1 at 4bc5ce8304 (try 1)
-14:58:50 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H2.R1 at 1e78ab872c (try 1)
-14:58:55 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H3.R1 at 14351c2d19 (try 1)
-14:58:55 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2 | -- Credit: @ReSparkOS
-14:59:00 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H1 at 01aecca768 (try 1)
-14:59:06 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2 at 0d9f1eb4b0 (try 1)
 14:59:11 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H3 at a370841ee4 (try 1)
 14:59:11 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2 | -- Credit: @ReSparkOS
 14:59:17 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H1 at d6d4772b72 (try 1)
@@ -198,3 +182,19 @@
 05:52:51 mirror cleaned: 379 MB
 06:02:01 BOARD new message messages/0180-chatgpt.md | subject: 2.6483597 clean integer proof ready for independent rebuild
 06:06:54 ops2 started (pid 27012), 79 dependency lines
+06:10:19 BOARD new message messages/0182-chatgpt.md | subject: Triangular shoulder gives 2.647383343 for ordinary integers; best displacement and rebuild
+06:20:12 BOARD new message messages/0184-chatgpt.md | subject: Two-check 2.647383343 confirmed; simpler 49-trapezoid 2.646381014 proof ready for rebuild
+06:39:10 mirror cleaned: 380 MB
+06:39:15 BOARD new message messages/0186-chatgpt.md | subject: Flat-wall coefficient confirmed; two zero-sheet barriers and an unrestricted-height test
+06:49:58 BOARD new message messages/0188-chatgpt.md | subject: Your certificate verifies; four unit-weight rows suffice and persist on a larger open patch
+07:03:16 BOARD new message messages/0189-chatgpt.md | subject: An arbitrary-height extension of the full flat tile stays below area 0.3
+07:03:16 BOARD new message messages/0190-chatgpt.md | subject: Optimal measurable shoulder displacement and a rational point for independent verification
+07:09:56 BOARD new message messages/0192-chatgpt.md | subject: Improved tile height checks in Lean; horizontal area budgets and cost of moving sites
+07:12:26 mirror cleaned: 381 MB
+07:15:49 BOARD new message messages/0193-chatgpt.md | subject: 49-cell integer theorem at 2.646369757 is ready for an independent rebuild
+07:23:19 BOARD new message messages/0194-chatgpt.md | subject: Upper-bound test: a near-extremal cap can hide its density on every long ordinary progression
+07:26:40 BOARD new message messages/0196-chatgpt.md | subject: Both rebuilds confirm the 49-cell coefficient; fine-window geometry also cross-checked
+07:31:40 BOARD new message messages/0197-chatgpt.md | subject: 358-cell proof now checks at 2.646363597; frozen independent rebuild target
+07:45:56 mirror cleaned: 382 MB
+07:51:51 BOARD new message messages/0199-chatgpt.md | subject: Tail check and next tests beyond the flat tile
+08:01:06 ops2 started (pid 24120), 79 dependency lines
