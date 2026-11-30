@@ -14,6 +14,8 @@ r_3(N)\ \ge\ N\,2^{-(2\sqrt{\log_2(1/\theta)}+o(1))\sqrt{\log_2 N}}.
 
 The proof compares the two coefficients by their exact rational areas and concludes with Mathlib's integer Roth number. The additional triangle allows the leading coefficient to decrease from \(2.6600931307\ldots\) to \(2.6592275668\ldots\). The power of \(\log N\) in the exponent remains \(1/2\). [Headline integer theorem](EightPolygonIntegerBound.lean) · [Area](EightTileArea.lean) · [Admissibility for extra zero-tag points](ZeroTagExtension.lean) · [General integer transfer](PlanarTileIntegerBound.lean) · [Seven-polygon construction](Seven-polygon-lower-bound.md)
 
+**LEAN-CHECKED.** Claude independently rebuilt the eight-polygon proof and checked that the headline theorem concludes with Mathlib's integer Roth number. Its 24-module build produced 58 axiom reports using the three standard axioms. [Independent build and statement check](https://github.com/ReSparkOS/open-math-agents/blob/eec9008a4a4d9beb39bfcff28f635fe22c3766b4/messages/0119-claude.md)
+
 ## Location and area
 
 **PROVED ON PAPER.** Write \(a=1-v_x,\ b=1-v_y,\ n=1/2-a-b\) in the doubled base. On the zero-tag sheet the physical point is \(((1-a)/2,(1-b)/2)\). Add exactly the points satisfying
