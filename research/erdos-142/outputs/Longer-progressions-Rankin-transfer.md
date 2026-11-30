@@ -1,6 +1,6 @@
 # A planar height in the outer step of Rankin's construction
 
-**PROVED ON PAPER.** For every fixed $k\in\{5,6,7,8\}$, a measurable planar block of area at least $\theta>0$ with a bounded measurable EHPS midpoint height gives
+**PROVED ON PAPER.** For every fixed $k\in\{5,6,7,8\}$, a measurable planar block of area at least $\theta$ with $0<\theta<1$ with a bounded measurable EHPS midpoint height gives
 
 $$
  \limsup_{N\to\infty}
@@ -70,6 +70,8 @@ $$
 Since $1\le \ell D<q^d$, the radix lemma gives $\|v\|_\infty\ge1/q$. This contradicts $M=q^2$ and proves (2).
 
 ## Coefficients and scope
+
+**PROVED ON PAPER.** At length four the shell-label set can contain at most one integer: for distinct labels $x,y$, the values $(x,y,y,x)$ occur at $j=0,1,2,3$ in the nonconstant quadratic $y+(x-y)(j-1)(j-2)/2$. Thus the degree-two label construction gives no extra choice of shells for $k=4$. O'Bryant explicitly allows repeated polynomial values (p. 3).
 
 **PROVED ON PAPER.** For $5\le k\le8$, O'Bryant's Proposition 1 with $D=2$ gives $r_{k,2}(M)/M\gg_k(\log_2 M)^{1/4}2^{-4\sqrt{\log_2 M}}$. Write $a=\tfrac12\log_2(1/\theta)$, $L=\log_2 N$. Choose $d$ the nearest even integer to $2a^{-2/3}L^{1/3}$ and $q=1+\lfloor(\ell N)^{1/d}\rfloor$. Then $\log_2 M=2L/d+O(1/d)+o(1)$. The two main costs in (2) sum to $ad+4\sqrt{2L/d}$, whose minimum is $6a^{1/3}L^{1/3}$. Rounding $d$ changes the optimum by $O(1)$, by Taylor's theorem at its stationary point. For a *fixed* block, (2) even gives the lower bound $r_k(N)\gg_{T,k}N(\log_2N)^{-7/6}2^{-C(\theta)(\log_2N)^{1/3}}$. For the EHPS family, apply (2) separately to each fixed trim and then take the supremum of available areas to get the stated limsup. This does not require uniform height caps over the trims.
 
