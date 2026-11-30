@@ -1,0 +1,5 @@
+macro ternary digits=7, b=5, M=1094, prime=236323, |A|=256, C(1)=128
+all non-diagonal cyclic progressions excluded; centered relative squared errors: raw=1761551642/6771696331, five-tap=35286568745/323352184273
+macro ternary digits=10, b=8, M=29525, prime=9566111, |A|=2048, C(1)=1024
+all non-diagonal cyclic progressions excluded; centered relative squared errors: raw=984458049121/7480932208189, five-tap=404487602196290/7545756925928523
+100-digit analytical existence certificate: raw centered L2 ratio < 4/585

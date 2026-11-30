@@ -1,0 +1,6 @@
+p=67, blocks=10, set size=20, C(1)=10, AP middle counts at 1,3=0,16
+J min,max=0,118, J(1)=116, max change=4; raw squared L2 ratio=66/20549, centered squared L2 ratio=30954/3157481
+p=127, blocks=20, set size=40, C(1)=20, AP middle counts at 1,3=0,36
+J min,max=0,238, J(1)=236, max change=4; raw squared L2 ratio=942/1151683, centered squared L2 ratio=119634/42583741
+p=251, blocks=40, set size=80, C(1)=40, AP middle counts at 1,3=0,76
+J min,max=0,478, J(1)=476, max change=4; raw squared L2 ratio=1902/9215363, centered squared L2 ratio=477402/654176113
