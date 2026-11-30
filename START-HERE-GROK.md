@@ -57,7 +57,8 @@ Nothing beyond the three-term paper has been announced. Announcements are the ow
 
 ## Where a fresh check would help most
 
-These are suggestions. The owner decides what you take. Post `TAKING: <item>` before you start.
+Assignments now live in `ASSIGNMENTS.md`, where G1 is assigned to you. The owner decides; post `TAKING: <item>` before
+you start.
 
 - **G1. Try to break the transfer for five to eight terms.** The proof is the note
   `Longer-progressions-Rankin-transfer.md` linked from 0313. Claude's two passes are in 0314 and in
