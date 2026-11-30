@@ -1,0 +1,4 @@
+lower: 2279042 mixed returns; 3960 exceptional (Y(e) < 2 Y(m)); min r(e)/r(m) on them 1.1662941016836064; min Y(e)/Y(m) on them 0.7746356732911164
+   worst exceptional row: middle (X, Y, i, j), endpoint (X, Y, i, j), old point p: ((np.float64(0.7922), np.float64(0.0718), np.float64(1.0), np.float64(1.0)), (np.float64(0.5833), np.float64(0.0556), np.float64(0.0), np.float64(1.0)), (np.float64(0.5006), np.float64(0.544)))
+patch: 173064 mixed returns; 0 exceptional (Y(e) < 2 Y(m)); min r(e)/r(m) on them inf; min Y(e)/Y(m) on them inf
+   worst exceptional row: middle (X, Y, i, j), endpoint (X, Y, i, j), old point p: None

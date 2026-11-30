@@ -1,0 +1,11 @@
+[curved] mixed returns, p in lower tiers: 1513099 rows, violations 0, min r(e)/r(m) 1.033339064, worst (middle X,Y,i,j | endpoint X,Y,i,j) ([0.5038, 0.0069, 0.0, 0.0], [0.8196, 0.0139, 1.0, 1.0])
+[curved] mixed returns, p in first patch: 113588 rows, violations 0, min ratio 1.981994
+[noguard] mixed returns, p in lower tiers: 391956 rows, violations 8408, min r(e)/r(m) 0.000247002, worst (middle X,Y,i,j | endpoint X,Y,i,j) ([0.7426, 0.0918, 0.0, 1.0], [0.5004, 0.0, 0.0, 1.0])
+[noguard] mixed returns, p in first patch: 25856 rows, violations 0, min ratio 1.976988
+[guard2only] mixed returns, p in lower tiers: 378205 rows, violations 1, min r(e)/r(m) 0.850764478, worst (middle X,Y,i,j | endpoint X,Y,i,j) ([0.764, 0.1256, 1.0, 1.0], [0.5513, 0.0686, 0.0, 1.0])
+[guard2only] mixed returns, p in first patch: 28829 rows, violations 0, min ratio 1.983336
+[guard1only] mixed returns, p in lower tiers: 382344 rows, violations 49, min r(e)/r(m) 0.097426955, worst (middle X,Y,i,j | endpoint X,Y,i,j) ([0.8151, 0.0254, 0.0, 0.0], [0.63, 0.0018, 0.0, 1.0])
+[guard1only] mixed returns, p in first patch: 28093 rows, violations 0, min ratio 1.984281
+[curved, targeted at the guard] 1892187 mixed returns with p old, violations 0, min r(e)/r(m) 1.001037018355, worst (middle | endpoint | p) ([0.79825, 0.06129, 0.0, 0.0], [0.59649, 0.04165, 0.0, 1.0], [0.5, 0.54047])
+[curved] all-new rows: 2934271 sampled, unequal tags or non-ordinary base midpoint: 0
+counterexample: W(middle) True W(endpoint) True ; endpoint in curved 01 region False ; p = [0.53125, 0.5234375] old (lower) True ; r(e)/r(m) = 0.818471

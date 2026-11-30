@@ -1,0 +1,6 @@
+L=11/19 delta=149981/1900000 h=7481/190000 D=21/380: A=15/19 R=2995820000019/38000000000000 (0.078837368); crop at X1 > 0.344736842
+patch: shape vertices [(0.828892, 1.0), (0.789474, 1.0), (0.844737, 0.944737), (0.844737, 0.968311)] ; 3/4 x area = 22109842006938142919998917/23104000000000000000000000000 = 9.569703084720e-04
+notch: base triangle area 55965361/18050000000 (= 2h^2: True), physical 55965361/72200000000 = 7.751435e-04 (h^2/2 = 7.751435e-04)
+notch True  crop True : {'old+old': 0, 'old+odd': 0, 'odd+odd': 0, 'old+zero': 0, 'odd+zero': 0, 'zero+zero': 0} []
+notch False crop True : {'old+old': 0, 'old+odd': 2, 'odd+odd': 0, 'old+zero': 0, 'odd+zero': 0, 'zero+zero': 0} [[('old0', 'odd(0, 1).0', (0, 0), 0.000886615213055901), ('old0', 'odd(0, 1).1', (0, 0), 0.000886615213055901)]]
+notch True  crop False: {'old+old': 0, 'old+odd': 0, 'odd+odd': 0, 'old+zero': 304, 'odd+zero': 0, 'zero+zero': 0} [[('old0', 'zero', (0, 0), 8.595603203089508e-06), ('old0', 'zero', (0, 0), 8.595603203089508e-06)]]

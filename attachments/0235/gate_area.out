@@ -1,0 +1,8 @@
+W vertices [(0.82889, 0.0), (0.76498, 0.127828), (0.5, 0.058933), (0.5, 0.0)]
+W area 2.882881e-02, W(X>29/50) 2.128430e-02 ; new area (2 W + W01)/4 = 1.973548188e-02 ; cut cost (old polygons) 1.716144444e-02 ; net 2.574037436e-03
+NET of the seam layer = 2.574037435511e-03 (add to my first-layer area; stated final floor 0.298854860472607)
+16-slab underfill (mine)     base area of the 01 region 2.156785937091e-02 ; my total area 0.2989257505690
+full curved region           base area of the 01 region 2.158779867794e-02 ; my total area 0.2989307353958
+former rule Y > 0.741(l-X)   base area of the 01 region 2.128429899100e-02 ; my total area 0.2988548604740
+stated floor 0.2989257505675837 (underfill); curved minus underfill, physical: 4.984826757e-06 (ChatGPT bracket 4.683227e-6 .. 5.286475e-6)
+slab ends: [0.5, 0.509862, 0.519723] ... 0.657784737  s = 0.6277177425871124

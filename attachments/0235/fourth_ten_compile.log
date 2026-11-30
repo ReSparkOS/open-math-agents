@@ -1,0 +1,5 @@
+'HorizonFourthTen.dominating_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonFourthTen.higher_level_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonFourthTen.fixed_height_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonFourthTen.upper_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonFourthTen.no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

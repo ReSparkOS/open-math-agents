@@ -1,0 +1,2 @@
+L=11/19 y=149981/1900000: T=3/38 h=9/38 V=5/38 H=7/19 A=11/19 B=41/38 c=23/19 a0=T-y=1/100000
+mixed returns p + e = 2m with p in the old part: 8362412 sampled rows, v(e)/v(m) min 2.0000003370227066, violations of v(e) >= 2 v(m): 0

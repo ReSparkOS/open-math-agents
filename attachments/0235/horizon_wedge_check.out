@@ -1,0 +1,5 @@
+W vertices [(0.82889, 0.0), (0.76498, 0.127828), (0.5, 0.058933), (0.5, 0.0)]
+W area 2.882881e-02, W(X>29/50) 2.128430e-02 ; new area (2 W + W01)/4 = 1.973548188e-02 ; cut cost (old polygons) 1.716144444e-02 ; net 2.574037436e-03
+NET of the seam layer = 2.574037435511e-03 (add to my first-layer area; stated final floor 0.298854860472607)
+with sloped cut: {'polys+polys': 0, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} []
+NO sloped cut (control): {'polys+polys': 3, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} [[('old0', 'old0', (1, 0), 0.028828814264411085), ('old0', 'old1', (1, 0), 0.005191712551531796)]]
