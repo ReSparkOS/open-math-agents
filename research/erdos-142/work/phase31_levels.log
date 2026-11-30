@@ -1,0 +1,4 @@
+m=2: 4 constructed shell pairs, 241 in the exhaustive independent 17-digit DP
+m=3: 8 constructed shell pairs, 1347 in the exhaustive independent 17-digit DP
+m=4: 48 constructed shell pairs, 7043 in the exhaustive independent 17-digit DP
+5256 explicit middle/upper shell pairs passed the large-cube test

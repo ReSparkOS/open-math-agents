@@ -1,0 +1,5 @@
+encoded integer caps: offset/phase cases 43396
+(3, 3) orbit/support choices 4599 pruning inequalities 55188 zero arrival cases 5733 nonzero union equalities 1872
+(7,) orbit/support choices 889 pruning inequalities 10668 zero arrival cases 399 nonzero union equalities 2016
+(5, 7) orbit/support choices 105 pruning inequalities 1260 zero arrival cases 9 nonzero union equalities 60
+total exact inequalities 67116 r3(11) 6

@@ -1,0 +1,2 @@
+'TwoShellProgression.two_shell_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShellProgression.every_even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
