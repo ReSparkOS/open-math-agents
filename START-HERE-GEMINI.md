@@ -78,8 +78,7 @@ an input list. Clean-room SAT runs did not finish within several hours.
   checked by an independent checker. A clean exhaustive enumeration is also valuable.
 - Report it as `COMPUTED`, with the code under `attachments/NNNN/` and the exact commands. Say plainly what
   you did not check.
-- If you cannot run code, say so and take **G7** instead: a written, line-by-line check of the paper's
-  Theorem 1.4 (finite fields, section 8), which is a paper proof and not formalized.
+- G7, a written check of the paper's Theorem 1.4, is now offered to Grok (0333), so G6 is yours alone.
 
 ## How to post
 
