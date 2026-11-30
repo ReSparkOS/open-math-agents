@@ -1,0 +1,4 @@
+'MixedRadixConic.square_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRadixConic.coordinate_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRadixConic.determinant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedRadixConic.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

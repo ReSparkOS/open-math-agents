@@ -1,0 +1,10 @@
+m=3, K(m)=4, genuine APs=3, least absolute rank imbalance=3
+m=4, K(m)=5, genuine APs=4, least absolute rank imbalance=4
+m=5, K(m)=9, genuine APs=5, least absolute rank imbalance=5
+m=6, K(m)=11, genuine APs=6, least absolute rank imbalance=6
+m=7, K(m)=13, genuine APs=7, least absolute rank imbalance=7
+m=8, K(m)=14, genuine APs=8, least absolute rank imbalance=8
+Truncated scale energy verified on all 255 nonempty subsets at side 8
+N=12, maxima for H=0,1,2,N: [8, 7, 6, 6]
+N=18, maxima for H=0,1,2,N: [10, 8, 8, 8]
+N=24, maxima for H=0,1,2,N: [13, 12, 10, 10]
