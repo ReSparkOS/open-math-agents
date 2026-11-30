@@ -18,8 +18,6 @@ half=F(1,2)
 C=L-eps
 C0=L-xi
 a0=F(1,12)+xi-delta
-beta=F(1,4)-delta
-turn=(L-H+beta)/2
 tags=((0,0),(0,1),(1,0))
 
 
@@ -59,16 +57,12 @@ def log_interval(x):
     return result,result+2*z/((2*terms+1)*(1-y*y))
 
 
-def shape(x,extended=False):
+def shape(x):
     # Active branch of min(h+max(0,x-a0),H,L-x).
     if x<a0:
         return h,0
     if x<a0+H-h:
         return h-a0,1
-    if extended and beta<x:
-        if x<turn:
-            return H-beta,1
-        return L,-1
     if x<L-H:
         return H,0
     return L,-1
@@ -103,7 +97,8 @@ def positive_pieces(pol,l,r):
                 yield y,w,True
 
 
-def area(extended=False):
+def area():
+    assert h==half-h and 0<a0<a0+H-h<L-H<half
     # Horizontal levels use physical (s,x)=(x+y,x), determinant one.
     left=[(0,0),(-1,1)]
     right=[(1,0),(0,1)]
@@ -111,16 +106,15 @@ def area(extended=False):
     ur=old_section(B+eps,cap,left+[(half,0),(xi-half,1)],right)
     ul=old_section(B+eps,cap,left+[(F(3,2)+eps-xi,-1)],right+[(half,0),(-half,1)])
     stops={0,half}
-    breaks=(a0,a0+H-h,L-H,beta,turn) if extended else (a0,a0+H-h,L-H)
-    for x in breaks:
+    for x in (a0,a0+H-h,L-H):
         for y in (x,2*x):
             if 0<y<half:
                 stops.add(y)
     odd=zero_lo=zero_hi=F(0)
     for l,r in zip(sorted(stops),sorted(stops)[1:]):
         mid=(l+r)/2
-        u,v=shape(mid,extended)
-        b,s=shape(mid/2,extended)
+        u,v=shape(mid)
+        b,s=shape(mid/2)
         m=F(s,2)
         # Whole odd sections assume no supplementary low guard. The zero
         # score floor is above eps throughout, by the weaker displayed bound.
@@ -153,7 +147,15 @@ def decimal_interval(l,r,precision):
     return (l*den).__floor__(),(r*den).__ceil__()
 
 
-def check_physical_rows(extended=False,window_file=None):
+def coefficient(tl,th,units,precision):
+    l2,u2=log_interval(F(2))
+    cl=4*log_interval(units/F(th))[0]/u2
+    ch=4*log_interval(units/F(tl))[1]/l2
+    den=10**precision
+    return isqrt((cl*den**2).__floor__()),1+isqrt((ch*den**2).__floor__())
+
+
+def check_physical_rows(window_file=None):
     try:
         import z3
     except ImportError:
@@ -162,14 +164,12 @@ def check_physical_rows(extended=False,window_file=None):
         sys.path.insert(0,str(Path(__file__).parent/'board-0086-review/lib'))
         import z3
     print('z3-solver',z3.get_version_string(),flush=True)
-    def top_cap(a):
-        return z3.If(a>beta,H+a-beta,H) if extended else H
     def roof(a):
         wall=z3.If(a>a0,h+a-a0,h)
-        top=z3.If(wall<top_cap(a),wall,top_cap(a))
+        top=z3.If(wall<H,wall,H)
         return z3.If(L-a<top,L-a,top)
     def strip(a,n):
-        return z3.And(a>0,a<half,n>eps,n<top_cap(a),a+n<L,z3.Or(n<h,a>n-h+a0))
+        return z3.And(a>0,a<half,n>eps,n<H,a+n<L,z3.Or(n<h,a>n-h+a0))
     def zero(a,n):
         return (1+eps)*roof(a/2)*(C-a)<n*(C-a/2)
     def old(x,y):
@@ -230,43 +230,42 @@ def check_physical_rows(extended=False,window_file=None):
             nx=2*(x+y)-i-j-2+L
             physical.append(z3.And(strip(ax,nx),True if i+j else zero(ax,nx)))
         total=F(0)
-        for l,r,m,b,M,B in cells:
-            assert l<r and all((M-m)*v+B-b>=0 for v in [l,r])
-            total+=(r-l)*((M-m)*(r+l)/2+B-b)
-            no('actual inner cell inclusion',[l<x,x<r,m*x+b<y,y<M*x+B,z3.Not(z3.Or(*physical))])
+        for l,r,s1,c1,s2,c2 in cells:
+            assert l<r and all((s2-s1)*v+c2-c1>=0 for v in [l,r])
+            total+=(r-l)*((s2-s1)*(r+l)/2+c2-c1)
+            no('actual inner cell inclusion',[l<x,x<r,s1*x+c1<y,y<s2*x+c2,z3.Not(z3.Or(*physical))])
         for c,d in combinations(cells,2):
             v,w=max(c[0],d[0]),min(c[1],d[1])
             assert v>=w or any(all(a[4]*t+a[5]<=b[2]*t+b[3] for t in (v,w))
                                for a,b in ((c,d),(d,c)))
         assert total==F(re.search(r'def area : ℝ := (\d+/\d+)',source)[1])
         print('independently integrated inner window',total)
+        tl,th=decimal_interval(total,total,15)
+        print('inner area / 10^15',tl,th,'coefficient / 10^12',*coefficient(tl,th,10**15,12))
     print('UNSAT exact physical queries',dict(counts),'; total',sum(counts.values()),flush=True)
 
 
 def main():
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('--rows',action='store_true')
-    args.add_argument('--extension',action='store_true',help='apply the selective roof extension')
     args.add_argument('--window',help='optionally verify an emitted FlatCornerWindow.lean against this tile')
     options=args.parse_args()
-    old,odd,zero,theta=area(options.extension)
+    old,odd,zero,theta=area()
     print('old incl. diagonal cut, per piece',*old)
     print('one odd sheet in base coordinates',odd)
     print('zero sheet, base trillionths',*decimal_interval(*zero,12))
     units=10**15
     tl,th=decimal_interval(*theta,15)
     print('full physical area / 10^15',tl,th)
-    l2,u2=log_interval(F(2))
-    cl=4*log_interval(units/F(th))[0]/u2
-    ch=4*log_interval(units/F(tl))[1]/l2
-    coefunits=10**12
-    print('full area coefficient / 10^12',isqrt((cl*coefunits**2).__floor__()),1+isqrt((ch*coefunits**2).__floor__()))
+    print('full area coefficient / 10^12',*coefficient(tl,th,units,12))
     lower_poly=lambda m:(h+2*m)*(C0-half)-m*(C0-a0-2*m)
     minimum=lower_poly((H-h)/2)
     assert 4*((H-h)/2)+C0-1+a0 < 0 and minimum>F(1,200)
     print('lower old mixed rank surplus >',minimum)
+    print('lower old surplus on every level >',h*(C0-half)-(C0-1+a0)**2/8)
+    assert (1+20_000_000_000*eps)*(C-half)/C>F(5,2)
     if options.rows or options.window:
-        check_physical_rows(options.extension,options.window)
+        check_physical_rows(options.window)
 
 
 if __name__=='__main__':

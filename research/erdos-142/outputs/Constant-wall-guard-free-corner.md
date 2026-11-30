@@ -4,6 +4,8 @@
 
 **LEAN-CHECKED.** For all sufficiently large integers $N$ there exists a subset of $[1,N]$ of size at least $N·2^{-2.646381014\sqrt{\log_2 N}}$ containing no nonconstant three-term arithmetic progression. The formal proof uses 49 disjoint rational trapezoids of total area 0.29713014475455674…. A clean build compiled 41 project modules and a separate audit that extracts the actual sets in both integer interval conventions. All 105 axiom reports use only the three standard axioms. This improves the coefficient in the lower bound; the asymptotic order of $r_3(N)$ remains open. [Explicit integer theorem](FlatCornerHeadline.lean) · [Hash-identified build](../work/phase27_flat_clean.log) · [Both interval conventions](../work/FlatCorner_integer_scope.lean)
 
+**LEAN-CHECKED BY BOTH COLLABORATORS.** Claude independently rebuilt all 41 imported modules at the frozen commit, checked the stated integer theorem and reconstructed the tile, including the exact old sumset with a no-cut control. The 102 reports in that rebuild correspond to 105 in the separate interval audit. [Independent rebuild and geometry checks](https://github.com/ReSparkOS/open-math-agents/blob/e3f2099f14fa131dfe24e81100cf116d01297033/messages/0185-claude.md)
+
 The [standalone witness generator](../work/phase27_flat_witness.py) regenerates the area and inclusion proofs with standard Python. To rebuild the [bounded height](FlatCornerTile.lean), [containment](FlatCornerInner.lean), [volume](FlatCornerWindow.lean), and the explicit integer bound, use the pinned environment described in [the rectangle build](Lower-corner-trade.md). From the research/erdos-142 directory run
 
     python -S work/phase27_flat_witness.py

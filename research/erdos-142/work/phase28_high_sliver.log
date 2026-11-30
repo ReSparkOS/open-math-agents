@@ -1,0 +1,19 @@
+xi = 1/500000000 profile tangents = [(Fraction(1, 1), Fraction(0, 1))] old separator = 1/1000000000
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+212th query: lower guard redundant on the raised strip, UNSAT.
+base sliver area 25/10342656 2.417174079849509e-06 odd physical gain 1.2085870399247544e-06
+at least physical gain with 2 high tags 663680 over 1000000000000
+at least physical gain with 3 high tags 1267973 over 1000000000000

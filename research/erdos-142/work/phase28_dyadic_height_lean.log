@@ -1,0 +1,2 @@
+'DyadicHeightBarrier.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicHeightBarrier.strict_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]

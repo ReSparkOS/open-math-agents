@@ -1,0 +1,3 @@
+'OrderedHeightRows.tag_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedHeightRows.ordered_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedHeightRows.segment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

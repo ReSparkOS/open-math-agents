@@ -1,0 +1,4 @@
+'FlatZeroThreeCycle.cycle_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatZeroThreeCycle.geometric_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatZeroThreeCycle.explicit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatZeroThreeCycle.no_height_after_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]

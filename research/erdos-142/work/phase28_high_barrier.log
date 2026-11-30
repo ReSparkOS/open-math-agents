@@ -1,0 +1,6 @@
+First lift row: (Fraction(35, 64), Fraction(451, 12288)) and (Fraction(17, 64), Fraction(5795, 6144)) with doubled midpoint (Fraction(13, 16), Fraction(12041, 12288))
+All three tags have both original vertical witnesses. High/low rank ratio exceeds two for k>=20.
+Uniform height raises: lower bound on (required cost - gross gain) / T: 3906234107422679/1570312500000000000
+Gross three-tag increment under no baseline deletions < 91/50000000
+Flat point plus this payment-free increment remains below 74283689749/250000000000
+Every measurable high subset with arbitrary old/low deletions: net gain <= 14919/200000000 7.4595e-05

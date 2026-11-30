@@ -1,0 +1,11 @@
+All 8 exact universal checks passed
+  zero to near-top odd
+  top to first upper child
+  first to second upper child
+  zero to near-quarter odd
+  near-quarter odd to bottom at original abscissa
+  bracketing and descending genuine vertices
+  ordered roof root on full half-width
+  floor discrepancy below three trims
+Each of the five strict physical rows has horizontal endpoint separation > min(a/4,1/16).
+Post-exception possible additional physical area < 39/56000000000 < 7e-10

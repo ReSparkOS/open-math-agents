@@ -1,0 +1,5 @@
+FlatZeroForbiddenArea.lean:22:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FlatZeroForbiddenArea.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatZeroForbiddenArea.certified_area' depends on axioms: [propext, Classical.choice, Quot.sound]

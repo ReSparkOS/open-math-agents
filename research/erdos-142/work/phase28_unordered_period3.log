@@ -1,0 +1,7 @@
+patch lies below the current score and inside the strip UNSAT
+direction (1,0) exact footprint UNSAT
+direction (0,1) exact footprint UNSAT
+direction (1,1) exact footprint UNSAT
+direction (1,2) exact footprint UNSAT
+three physical chords squared 1/9 4/9 1/9 sum 2/3
+excluded physical area 240624969100000603/964800000000000000000 lower and upper trillionths 249403989 249403990
