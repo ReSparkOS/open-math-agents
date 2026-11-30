@@ -1,0 +1,2 @@
+modulus=22 physical_points=6 ordered_rows=16 good=[2, 3, 4] witness_tags={2: {0}, 3: {0}, 4: {1}} height_osc=2/121
+sharp_scalar_periods=2..100

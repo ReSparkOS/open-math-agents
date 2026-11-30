@@ -1,0 +1,4 @@
+p=59 r=2 subgroup=58 coarse_rows=116 coarse_APs=58 integer_set=464 min_edge_energy=649/128 max_frequency_power_bound=110/100949
+p=101 r=4 subgroup=100 coarse_rows=400 coarse_APs=300 integer_set=1600 min_edge_energy=505/64 max_frequency_power_bound=97/255025
+p=127 r=2 subgroup=7 coarse_rows=14 coarse_APs=7 integer_set=84 min_edge_energy=889/162 max_frequency_power_bound=726/112903
+common_half_interval all_5_anchor_rows density_gain=102/2525 power_bound=845/989497
