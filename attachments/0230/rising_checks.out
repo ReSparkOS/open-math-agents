@@ -1,0 +1,9 @@
+W vertices [(0.79564, 0.0), (0.76315, 0.064983), (0.5, 0.029422), (0.5, 0.0)]
+W area 1.347685e-02, W(X>29/50) 1.063668e-02 ; new area (2 W + W01)/4 = 9.397595497e-03 ; cut cost (old polygons) 8.701489101e-03 ; net 6.961063960e-04
+total ~ notched tile model 0.297143049601 + net = 0.2978391560 (stated >= 0.2978391559961351)
+with sloped cut: {'polys+polys': 0, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} []
+NO sloped cut (control): {'polys+polys': 1, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} [[('old0', 'old0', (1, 0), 0.013476850036339671)]]
+mixed returns with p in the lower tiers: 1277429 rows, min Y(e)/Y(m) = 2.0000003312430894, violations 0
+mixed returns with p in the existing top patch: 7142 rows, min ratio 2.000042943861573, violations 0
+all-new rows (two wedge endpoints, wedge middle): 2959965 sampled, rows with unequal endpoint tags or non-ordinary base midpoint: 0
+rows with an existing-patch middle and a wedge endpoint: other endpoint lower 182751, wedge 0, patch 1584 (of 2000000 sampled pairs)
