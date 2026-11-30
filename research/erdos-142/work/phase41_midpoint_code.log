@@ -1,0 +1,5 @@
+base16 digits=131, minimum site distance=115, internal nonconstant triples=744, smallest rejected digits internal=94, cross=96
+prime=2^521-1; base-four positions=261; deterministic draw=6
+original ordered rows=24; chart sizes=[5, 5, 8]; exact output rounded pairs=7
+minimum pairwise digit distance=180/261; false triples=193; smallest mismatch count=52/261
+true triples all have zero mismatches; nonzero-carry counts range from 117 to 142

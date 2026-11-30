@@ -1,0 +1,4 @@
+literal nested quotient paths checked=72208
+conditional four-extension tests with consecutive exact runs=2176
+encoded cap: rounded rows=20; all 64 carry words occur 1280 times each across shared shifts
+three-chart alternating-gap example: all rows forbid adjacent exact levels

@@ -1,0 +1,6 @@
+width 5: 2022 zero-free triples (endpoint swap removed); balanced maxima [(1, 1), (2, 3), (3, 3)]
+width 6: 9422 zero-free triples (endpoint swap removed); balanced maxima [(1, 1), (2, 3), (3, 3)]
+width 7: 37960 zero-free triples (endpoint swap removed); balanced maxima [(1, 1), (2, 3), (3, 4), (4, 4)]
+6336 translated quotients of all nonempty caps in [0,12): both aggregate inequalities
+full local incidence: sizes (3,3,9), all 9 rows in an actual cap
+full local incidence: sizes (5,5,25), all 25 rows in an actual cap

@@ -1,0 +1,8 @@
+q 3 local maximum matrix [[3, 3], [3, 3]]
+rectangles with fixed global caps tested, oriented line checks: 16072 5400
+nonuniform digit-product laws with specified caps checked: 612
+at precision 1/2, at most 57 oversized digits by the six-dimensional bound
+q 4 local maximum matrix [[5, 3], [3, 5]]
+at precision 1/2, at most 102 oversized digits by the six-dimensional bound
+q 5 local maximum matrix [[9, 5], [5, 9]]
+at precision 1/2, at most 159 oversized digits by the six-dimensional bound

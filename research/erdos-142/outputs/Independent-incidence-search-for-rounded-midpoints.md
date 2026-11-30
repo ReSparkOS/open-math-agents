@@ -2,11 +2,13 @@
 
 **COMPUTED.** Among all \(m\)-element ordinary progression-free sets of integers, with arbitrary diameter, the verified maximum numbers of unordered endpoint pairs of opposite parity with lower rounded midpoint in the set are
 
-| \(m\) | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Maximum | 1 | 2 | 3 | 4 | 6 | 8 | 10 |
+| \(m\) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Maximum | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 12 |
 
 For \(m=8\), the maximizing example \(\{0,4,6,7,9,13,15,27\}\) has ten pairs. Excluding eleven required 4,353,681 nodes in the C++ search. Its inputs are the size and a directly checked lower witness. It uses integer arithmetic and no optimization or satisfiability solver.
+
+For \(m=9\), adding 16 to that example gives twelve pairs. The search excluded thirteen in 321,837,487 nodes.
 
 ## Why the search covers unbounded integer sets
 
@@ -21,4 +23,4 @@ At every node, each \(a_i\) is represented by an integer affine numerator divide
 
 These branches cover every ordered integer model. Each inclusion reduces the free dimension by one. The parity tests allow every pattern with the first site even because it has been translated to zero. The checker aborts on an arithmetic range violation. Every lower witness is tested for ordinary progressions and rounded pairs before searching. The mathematical statement is a finite exact computation with unbounded variable domains.
 
-**COMPUTED.** Build the linked C++20 source with a compiler supporting 128-bit integer intermediates. Pass 8 as the program argument to check every listed size. [Source](../work/phase40_dual_incidence_fast.cpp) · [Transcript](../work/phase40_dual_incidence_fast.log)
+**COMPUTED.** Build the linked C++20 source with a compiler supporting 128-bit integer intermediates. Pass 9 as the program argument to check every listed size. A shorter Python checker uses arbitrary-precision integer arithmetic and omits parity-cut pruning. It verifies sizes 2 through 7 by default. [C++ source](../work/phase40_dual_incidence_fast.cpp) · [Transcript](../work/phase40_dual_incidence_fast.log) · [Python checker](../work/phase40_dual_incidence_search.py) · [Python transcript](../work/phase40_dual_incidence_search.log)

@@ -5,3 +5,4 @@ m=5  W=4  above excluded; nodes=221  witness: 0 1 3 4 9
 m=6  W=6  above excluded; nodes=3240  witness: 0 4 6 7 9 13
 m=7  W=8  above excluded; nodes=90383  witness: 0 4 6 7 9 13 15
 m=8  W=10  above excluded; nodes=4353681  witness: 0 4 6 7 9 13 15 27
+m=9  W=12  above excluded; nodes=321837487  witness: 0 4 6 7 9 13 15 16 27

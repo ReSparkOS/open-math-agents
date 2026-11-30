@@ -1,0 +1,2 @@
+'FourDigitCarryCounts.transition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourDigitCarryCounts.attained' depends on axioms: [propext, Classical.choice, Quot.sound]

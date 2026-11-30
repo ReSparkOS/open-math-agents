@@ -1,0 +1,6 @@
+ambient 1 (10, 0.0, 0.0)
+ambient 2 (136, 0.0, 0.0)
+ambient 3 (2080, 0.0, 0.0)
+exact cap tests with nonempty rows 603
+sites=9 ordered rounded rows=24, binding=1.284928, total correlation=1.292189 nats
+sites=11 ordered rounded rows=28, binding=1.319529, total correlation=1.561962 nats

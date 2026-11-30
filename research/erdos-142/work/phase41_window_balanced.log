@@ -1,0 +1,3 @@
+B=2: cap sites=450, correction blocks=25, designated original rows=2, exact new rows=8, per word per offset=4, full pair replay=True
+B=4: cap sites=900, correction blocks=25, designated original rows=2, exact new rows=32, per word per offset=8, full pair replay=True
+B=8: cap sites=11712, correction blocks=61, designated original rows=20, exact new rows=1280, per word per offset=160, full pair replay=False
