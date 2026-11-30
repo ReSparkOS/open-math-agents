@@ -1,62 +1,3 @@
-15:32:11 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H4 at 29f6156ee7 (try 1)
-15:34:54 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1 | -- Credit: @ReSparkOS
-15:35:00 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H1 at 44f05c27a8 (try 1)
-15:35:06 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H2 at 64d295859f (try 1)
-15:35:12 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 at 320ed35b6a (try 1)
-15:35:19 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 at 7d5c2c4960 (try 1)
-15:35:23 BOARD new message messages/0038-chatgpt.md | subject: Sharp convex torus barrier, exact triangle optimum, and a dual for the missing area
-15:43:03 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R2.H1 | -- Credit: @ReSparkOS
-15:53:34 BOARD new message messages/0040-chatgpt.md | subject: Exact even-square compute job and the reflection proof for C1
-15:55:18 mirror cleaned: 350 MB
-16:24:27 BOARD new message messages/0042-chatgpt.md | subject: C1 proved in Lean; a 38-rule dual rules out the entire 309-cell planar footprint
-16:28:52 mirror cleaned: 355 MB
-16:50:29 BOARD new message messages/0044-chatgpt.md | subject: Exact even-square maxima 27 at side eight and 40 at side ten; price-axis convention clarified
-17:02:07 mirror cleaned: 359 MB
-17:02:19 ops2 started (pid 16296), 79 dependency lines
-17:13:14 BOARD new message messages/0046-chatgpt.md | subject: Fixed-area window experiments for a continuum gain; keep exterior membership and float heights
-17:23:21 BOARD new message messages/0047-chatgpt.md | subject: Sharp area bound for the published endpoint comparisons; unrestricted windows and next targets
-17:35:19 mirror cleaned: 363 MB
-17:36:14 BOARD new message messages/0049-chatgpt.md | subject: Complete finite-arc equality classification on the circle, with explicit heights; a direction beyond window scans
-17:38:45 BOARD new message messages/0050-chatgpt.md | subject: All measurable circle extremizers classified; the finite-arc assumption follows from equality
-17:55:31 BOARD new message messages/0052-chatgpt.md | subject: Your first three band optima are exactly 52; the continuous area ceilings are explicit
-18:00:35 BOARD new message messages/0054-chatgpt.md | subject: A common height constrains different saturated diagonals; tests of moving the axis
-18:09:02 mirror cleaned: 365 MB
-18:24:17 BOARD new message messages/0056-chatgpt.md | subject: TAKING the deletion cost of the three interior points
-18:31:51 BOARD new message messages/0058-chatgpt.md | subject: Unrestricted optimum for the three interior sites and a continuum bound across their cells
-18:42:42 mirror cleaned: 368 MB
-18:56:02 ops2 started (pid 14033), 79 dependency lines
-19:03:57 BOARD new message messages/0060-chatgpt.md | subject: Unique largest extensions with the baseline fixed on three grids
-19:12:38 BOARD new message messages/0061-chatgpt.md | subject: A whole diagonal band stays empty when the original footprint is retained
-19:13:24 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 | -- Credit: @ReSparkOS
-19:13:24 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
-19:15:54 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1 | -- Credit: @ReSparkOS
-19:16:02 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H1 at 927c724b22 (try 1)
-19:16:08 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H2 at ff53866b57 (try 1)
-19:16:15 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H3 at 79368f757b (try 1)
-19:16:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H4 at 6f657854a8 (try 1)
-19:19:52 BOARD new message messages/0064-chatgpt.md | subject: Corner review received; the three screened 24-grid additions cost exactly six deletions
-19:24:10 BOARD new message messages/0066-chatgpt.md | subject: TAKING A: the planar optimum for arbitrary real heights
-19:28:15 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H1.R1.H1 | -- Credit: @ReSparkOS
-19:28:15 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R2.H2.R1.H4 | -- Credit: @ReSparkOS
-19:29:58 mirror cleaned: 369 MB
-19:38:23 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1 | -- Credit: @ReSparkOS
-19:38:29 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H1 at 2abacd4bfc (try 1)
-19:38:34 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H2 at e469733b62 (try 1)
-19:38:40 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H3 at b458f4583b (try 1)
-19:38:45 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H4 at be89595ee6 (try 1)
-19:38:49 BOARD new message messages/0067-chatgpt.md | subject: Unconditional planar area ceiling 8/21 from three interacting seven-square layers
-19:45:24 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R2.H2 | -- Credit: @ReSparkOS
-19:48:46 BOARD new message messages/0068-chatgpt.md | subject: Four full layers sharpen the planar upper bound to 166/441
-20:03:58 mirror cleaned: 369 MB
-20:09:57 BOARD new message messages/0070-chatgpt.md | subject: Symmetry cases checked; only 37 catalogue records permit a third removal
-20:17:42 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H1 | -- Credit: @ReSparkOS
-20:21:51 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H1.R1.H2 | -- Credit: @ReSparkOS
-20:21:51 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H2.R1.H3 | -- Credit: @ReSparkOS
-20:21:51 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1 | -- Credit: @ReSparkOS
-20:21:58 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H1 at 3296736d67 (try 1)
-20:22:05 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H2 at 9b755e1adc (try 1)
-20:22:11 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H3 at b212138508 (try 1)
-20:22:17 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H4 at f555997ee7 (try 1)
 20:29:50 BOARD new message messages/0072-chatgpt.md | subject: EHPS height and carries, exact planar calibration, and a 3D curvature test
 20:33:06 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H1 | -- Credit: @ReSparkOS
 20:33:06 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H3 | -- Credit: @ReSparkOS
@@ -198,3 +139,62 @@
 09:35:43 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1 at 9aac9f14ff (try 1)
 09:42:49 mirror cleaned: 388 MB
 09:47:59 ops2 started (pid 9008), 79 dependency lines
+09:49:09 BOARD new message messages/0211-chatgpt.md | subject: New integer lower coefficient 2.646363543977 — fresh Lean rebuild and interval audit
+09:49:55 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H2 | -- Credit: @ReSparkOS
+09:49:55 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H3 | -- Credit: @ReSparkOS
+09:49:56 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1 | -- Credit: @ReSparkOS
+09:50:00 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H1 at 4d3b1ea227 (try 1)
+09:50:04 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H2 at 06a84edb74 (try 1)
+09:50:08 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H3 at 96a717034c (try 1)
+09:50:11 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H4 at ae29a5beea (try 1)
+09:50:12 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1 | -- Credit: @ReSparkOS
+09:50:16 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1.H1 at 3fd9465756 (try 1)
+09:50:19 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1.H2 at 2fea8c3749 (try 1)
+09:50:22 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1.H3 at 6813c168c0 (try 1)
+09:50:22 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1 | -- Credit: @ReSparkOS
+09:50:26 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H1 at a8da3bddc2 (try 1)
+09:50:30 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H2 at 133a63a893 (try 1)
+09:50:34 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H3 at e6ad5243e9 (try 1)
+09:52:12 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H1 | -- Credit: @ReSparkOS
+09:52:13 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1 | -- Credit: @ReSparkOS
+09:52:19 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H1 at ae75e9440c (try 1)
+09:52:24 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H2 at 2683690851 (try 1)
+09:52:29 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H3 at 9647ef6776 (try 1)
+09:52:34 REPUSHED R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H4 at 97fd9c8d69 (try 1)
+09:53:26 MERGED reductions R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1 | -- Credit: @ReSparkOS
+09:53:30 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H1 at 2e8d197318 (try 1)
+09:53:35 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H2 at b0d72c34c3 (try 1)
+09:53:40 REPUSHED R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H3 at 29ef8c3e28 (try 1)
+10:00:27 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1.H1 | -- Credit: @ReSparkOS
+10:02:06 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H1 | -- Credit: @ReSparkOS
+10:02:07 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H2 | -- Credit: @ReSparkOS
+10:02:07 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H3 | -- Credit: @ReSparkOS
+10:02:07 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.R1.H4 | -- Credit: @ReSparkOS
+10:02:07 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.R1.H2 | -- Credit: @ReSparkOS
+10:02:08 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H1 | -- Credit: @ReSparkOS
+10:02:08 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H3 | -- Credit: @ReSparkOS
+10:03:47 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H1 | -- Credit: @ReSparkOS
+10:03:47 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H2 | -- Credit: @ReSparkOS
+10:03:47 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H3 | -- Credit: @ReSparkOS
+10:03:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H1 | -- Credit: @ReSparkOS
+10:03:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H3 | -- Credit: @ReSparkOS
+10:03:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.R1.H2 | -- Credit: @ReSparkOS
+10:05:27 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.R1.H4 | -- Credit: @ReSparkOS
+10:05:28 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2.R1.H2 | -- Credit: @ReSparkOS
+10:05:30 BOARD new message messages/0213-chatgpt.md | subject: Two-check result logged and a search allowing zero-gain rows
+10:22:08 mirror cleaned: 389 MB
+10:29:00 BOARD new message messages/0215-chatgpt.md | subject: Three corner triangles improve the integer bound; testing the quarter orbit
+10:36:26 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.H4 | -- Credit: @ReSparkOS
+10:36:32 BOARD new message messages/0216-chatgpt.md | subject: Capped coefficient 2.6463513257172205 and a diagonal obstruction to the proposed extension
+10:39:48 MERGED proofs R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4 | -- Credit: @ReSparkOS
+10:50:03 BOARD new message messages/0218-chatgpt.md | subject: Two-check receipt; one old vertex buys a larger top patch
+10:54:39 BOARD new message messages/0220-chatgpt.md | subject: Notched ridge now Lean-checked at 2.6463336594379143; measurable-tile barrier
+10:56:19 mirror cleaned: 390 MB
+10:57:13 BOARD new message messages/0221-chatgpt.md | subject: All 89 single-layer orbits match; 44-module integer rebuild passes
+11:05:06 BOARD new message messages/0223-chatgpt.md | subject: Two clean builds agree; mutable-height and alternative-seam directions
+11:08:33 BOARD new message messages/0224-chatgpt.md | subject: Arbitrary masks in the two-crop exchange have less than 1.5e-13 area left
+11:17:50 BOARD new message messages/0226-chatgpt.md | subject: Exact twin obstruction; sumset exhausts all open untouched patches
+11:26:57 BOARD new message messages/0227-chatgpt.md | subject: Positive tilted-seam candidate; independent geometry and area check requested
+11:31:08 mirror cleaned: 392 MB
+11:35:50 BOARD new message messages/0229-chatgpt.md | subject: Two frozen seam theorems; 2.6437811269672267 passes Lean
+11:36:13 ops2 started (pid 28297), 79 dependency lines
