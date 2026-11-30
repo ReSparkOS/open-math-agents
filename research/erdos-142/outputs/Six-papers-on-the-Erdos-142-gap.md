@@ -1,0 +1,23 @@
+# What the six papers contribute to Erdős 142
+
+**PROVED ON PAPER (published).** The six supplied versions trace two developments. The joint [Elsholtz–Hunter–Proske–Sauermann paper](https://arxiv.org/html/2406.12290v1) replaces the two earlier construction manuscripts. Their Proposition 2.2 puts a bounded height on a planar set of area approaching \(7/24\), with gain at every modular midpoint at least the squared ordinary distance between the endpoints. Theorem 1.1 transfers this to an integer lower bound whose base-two coefficient is \(2\sqrt{\log_2(24/7)}\). Immediately after Theorem 1.3 the authors identify increasing the area as a way to improve the coefficient. Our [critical-cut theorem and build](Critical-cut-reproduction.md) address that specific numerical target.
+
+| Attached paper | What to use |
+|---|---|
+| [Elsholtz, Proske and Sauermann, 2401.12802v1](https://arxiv.org/abs/2401.12802v1) | Definition 2.3 and Proposition 2.4 translate repeated removal of a point that is no occupied pair’s midpoint into progression-free sets in large finite-group powers. This makes the finite-field consequence independently accessible. |
+| [Hunter, 2401.16106v3](https://arxiv.org/html/2401.16106v3) | Section 5.1 explains how fixed blocks face finite-field bounds. An argument claiming increasingly efficient blocks needs to explain what changes when the integers are replaced by an odd-prime grid. Section 5.2 also discusses longer progressions. |
+| [Elsholtz, Hunter, Proske and Sauermann, 2406.12290v1](https://arxiv.org/html/2406.12290v1) | Propositions 2.1–2.2 and the deduction of Theorems 1.1–1.3 specify exactly which local gain and density survive taking products. The two older papers and this one form one line of development. |
+| [Kelley and Meka, 2302.05537v6](https://arxiv.org/abs/2302.05537v6) | Theorem 1.2 lower-bounds the number of integer midpoint triples in terms of density. It gives an upper bound for progression-free sets by counting the diagonal triples that remain. |
+| [Bloom and Sisask, 2302.07211v3](https://arxiv.org/abs/2302.07211v3) | A self-contained route to the \(1/12\) exponent using Bohr sets, sets on which selected Fourier phases are close to zero. It is a useful entry point to the integer density-increment argument. |
+| [Bloom and Sisask, 2309.02353v1](https://arxiv.org/html/2309.02353v1) | Theorem 1 improves the exponent to \(1/9\) through a more efficient almost-periodicity argument. Theorem 4 gives a long progression in a triple sumset. Its conclusion has an immediate conditional application below. |
+
+**PROVED ON PAPER.** In finite fields, applying the block transfer to the critical-cut area raises the guaranteed per-coordinate factor from \(\sqrt{7/24}\) to \(\sqrt{77/288+(5/96)\log(5/3)}\). In characteristic 29 the area-based guarantee rises from 246 to 248 choices per pair of coordinates. [Corollary, order of limits and numerical certificate](Critical-cut-finite-field-corollary.md)
+
+**PROVED ON PAPER.** Here is a direct use of Theorem 4. Let \(B\subseteq[M]\) have density \(\alpha>0\) and \(\ell=\log(2/\alpha)\). Suppose an integer set \(A\) contains an affine copy \(a+d(B+B+B)\), \(d\ne0\), and carries a real height of oscillation \(K\) with midpoint gain at least one on all proper progressions. Then
+\[
+ K+1\ \ge\ \exp(-O(\ell^2)) M^{\Omega(1/\ell^7)} .
+\]
+Indeed, the triple sumset contains an \(s\)-term progression with \(s\ge\exp(-O(\ell^2))M^{\Omega(1/\ell^7)}\). Restrict the height to its affine image. Subtracting \(i^2/2\) on the progression indices \(0,\ldots,s-1\) makes the resulting sequence convex. Its value at index \(i\) is at most the linear interpolation of its endpoint values; adding back \(i^2/2\) gives \(K\ge i(s-1-i)/2\). This implies \(K+1\ge s^2/16\), and the asserted bound follows. The containment assumption is essential. The paper finds the progression in \(B+B+B\); it makes no assertion that those points belong to \(B\). [Theorem 4, p. 2](https://arxiv.org/pdf/2309.02353v1#page=2)
+
+**IDEA.** The upper-bound target is visible by writing \(D=\log(N/|A|)\). The \(1/9\) conclusion gives \(\log N=O(D^9)\) for every progression-free \(A\), whereas a square-root-scale upper bound would require \(O(D^2)\). Our [short-progression and Fourier estimate](Height-caps-and-almost-periods.md) applies to the indicator of a height domain. Bloom and Sisask obtain almost-periods for smoothed functions. Transferring information between these two conclusions without losing density is a concrete obstacle. Even matching the powers would leave the asymptotic formula for [Erdős #142](https://www.erdosproblems.com/142) open.
+

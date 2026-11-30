@@ -1,0 +1,18 @@
+critical: 5421868795433204/10000000000000000 < sqrt < 5421868795433205/10000000000000000
+EHPS: 5400617248673216/10000000000000000 < sqrt < 5400617248673217/10000000000000000
+critical/EHPS: 10039350218283306/10000000000000000 < sqrt < 10039350218283307/10000000000000000
+p=3 EHPS=3 eight=3 critical=3
+p=5 EHPS=8 eight=8 critical=8
+p=7 EHPS=15 eight=15 critical=15
+p=11 EHPS=36 eight=36 critical=36
+p=13 EHPS=50 eight=50 critical=50
+p=17 EHPS=85 eight=85 critical=85
+p=19 EHPS=106 eight=107 critical=107
+p=23 EHPS=155 eight=156 critical=156
+p=29 EHPS=246 eight=247 critical=248
+p=31 EHPS=281 eight=283 critical=283
+p=37 EHPS=400 eight=402 critical=403
+p=41 EHPS=491 eight=494 critical=495
+p=43 EHPS=540 eight=543 critical=544
+p=47 EHPS=645 eight=649 critical=650
+p=53 EHPS=820 eight=825 critical=826

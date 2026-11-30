@@ -1,0 +1,4 @@
+all_nonempty_masks length=1..12 tested=8178
+m=21 holes=[] center=10 expected_steps=100 potential_gap=50 universal_cap_bound=361/8
+m=41 holes=[8, 9, 17] center=20 expected_steps=911/3 potential_gap=110 universal_cap_bound=45
+m=79 holes=[13, 14, 15, 26, 37, 51] center=39 expected_steps=1146 potential_gap=891/2 universal_cap_bound=1357/8

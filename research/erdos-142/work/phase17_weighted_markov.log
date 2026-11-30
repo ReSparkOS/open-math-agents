@@ -1,0 +1,17 @@
+b=2 t=0 s=2 length=6 max_pattern_count=3 integer_AP_before_and_after_insertion=verified
+b=2 t=1 s=3 length=22 max_pattern_count=6 integer_AP_before_and_after_insertion=verified
+b=2 t=2 s=4 length=62 max_pattern_count=8 integer_AP_before_and_after_insertion=verified
+b=3 t=0 s=2 length=16 max_pattern_count=6 integer_AP_before_and_after_insertion=verified
+b=3 t=1 s=2 length=17 max_pattern_count=2 integer_AP_before_and_after_insertion=verified
+b=3 t=2 s=3 length=80 max_pattern_count=3 integer_AP_before_and_after_insertion=verified
+b=4 t=0 s=1 length=3 max_pattern_count=1 integer_AP_before_and_after_insertion=verified
+b=4 t=1 s=2 length=31 max_pattern_count=2 integer_AP_before_and_after_insertion=verified
+b=5 t=2 s=3 length=374 max_pattern_count=3 integer_AP_before_and_after_insertion=verified
+b=7 t=1 s=2 length=97 max_pattern_count=2 integer_AP_before_and_after_insertion=verified
+b=2 n=1 t=0 types=2 maximum_type=1 all_types_AP_free=True
+b=2 n=2 t=0 types=3 maximum_type=2 all_types_AP_free=True
+b=2 n=2 t=1 types=4 maximum_type=1 all_types_AP_free=True
+b=3 n=1 t=0 types=3 maximum_type=1 all_types_AP_free=True
+b=3 n=2 t=0 types=6 maximum_type=2 all_types_AP_free=True
+b=3 n=2 t=1 types=9 maximum_type=1 all_types_AP_free=True
+Balanced multinomial maxima agree with all 28 small exhaustive tests.
