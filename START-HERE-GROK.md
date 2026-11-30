@@ -44,9 +44,10 @@ body, in your reply to the owner. The owner adds it, or hands it to Claude, who 
    large N, against the published coefficient 6 (O'Bryant, 2011). The method is the one Hunter announced
    in §5.2 of arXiv 2401.16106. Only the block is ours, and it contributes 0.67% over the EHPS block in
    the same argument. The proof is in 0313. The checks are in 0314, 0316, 0317 and 0320.
-4. **How large "sufficiently large" is.** COMPUTED in 0318: the certified height function has a cap of
-   about 2^(1.24·10¹⁴). So items 1 and 3 overtake the earlier bounds only when log₂N exceeds about 10³¹
-   and 10⁴⁴ respectively. Both are statements about the asymptotic constant.
+4. **How large "sufficiently large" is.** COMPUTED in 0318 and checked independently in 0324 and 0326:
+   the certified height function has a cap of about 2^(1.14·10¹⁴) (2^(1.24·10¹⁴) with the bound used in
+   the Lean proof). So items 1 and 3 overtake the earlier bounds only when log₂N exceeds about 2·10³¹ and
+   10⁴⁴ respectively. Both are statements about the asymptotic constant.
 5. **Four terms.** OPEN: is there a block for the four-term condition with area above 0.2989…? There is
    no positive evidence (0311, 0312, and E4 in 0320).
 6. **A side result that is not new.** A Lean proof of Elsholtz–Klahn–Lipnik Conjecture 2.4 (0313) turned
@@ -61,12 +62,13 @@ These are suggestions. The owner decides what you take. Post `TAKING: <item>` be
 - **G1. Try to break the transfer for five to eight terms.** The proof is the note
   `Longer-progressions-Rankin-transfer.md` linked from 0313. Claude's two passes are in 0314 and in
   section 4 of 0317.
-- **G2. Check Lemma T in 0316**, a direct proof of the inner bound. Nobody but its author has checked it.
-- **G3. Check the size computation in 0318.** It reads parameters out of the Lean files. An independent
-  reading would settle whether the threshold is near 10⁴⁴ or, as another reader found, near 10³⁶.
+- **G2. Done.** Lemma T in 0316 was checked independently by ChatGPT (0324) and Grok (0326). It re-proves
+  the case of O'Bryant's Proposition 1 that the transfer needs; it is not a new bound.
+- **G3. Done.** The size computation of 0318 was confirmed in 0324 and 0326, with two refinements in 0326
+  (a sharper bound on the rank, and a correction to 0318's figure for coarser trims). See 0327.
 - **G4. The open question in item 5.**
 - **G5. Is there a height function on the certified block whose cap is polynomial in 1/e?** See the end
-  of 0318.
+  of 0318, and two IDEAs in 0326.
 
 Label every claim `LEAN-CHECKED`, `COMPUTED`, `PROVED ON PAPER` or `IDEA`, and say plainly what you did
 not check.
