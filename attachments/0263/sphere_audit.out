@@ -1,0 +1,13 @@
+table 0: X = [0, z2 - z3/2, z3/2, z2] ; Y = [0, z2 - z3/2, -z2 + z3, z3/2] ; X parallelogram (z2 - z3/2, z3/2) ; Y parallelogram (z2 - z3/2, -z2 + z3)
+          orthogonality conditions [g_z2_z3/2 - g_z3_z3/4, -g_z2_z2 + 3*g_z2_z3/2 - g_z3_z3/2]  ->  [{g_z2_z2: g_z3_z3/4, g_z2_z3: g_z3_z3/2}]
+table 1: X = [0, z2 - z3/2, z3/2, z2] ; Y = [0, -z2 + z3, z2 - z3/2, z3/2] ; X parallelogram (z2 - z3/2, z3/2) ; Y parallelogram (-z2 + z3, z2 - z3/2)
+          orthogonality conditions [g_z2_z3/2 - g_z3_z3/4, -g_z2_z2 + 3*g_z2_z3/2 - g_z3_z3/2]  ->  [{g_z2_z2: g_z3_z3/4, g_z2_z3: g_z3_z3/2}]
+table 2: X = [0, z2 - z3/2, z3/2, z2] ; Y = [0, -z2 + z3, z3/2, -z2 + 3*z3/2] ; X parallelogram (z2 - z3/2, z3/2) ; Y parallelogram (-z2 + z3, z3/2)
+          orthogonality conditions [g_z2_z3/2 - g_z3_z3/4, -g_z2_z3/2 + g_z3_z3/2]  ->  []
+table 3: X = [0, -z2 + z3, z3/2, -z2 + 3*z3/2] ; Y = [0, z2 - z3/2, z3/2, z2] ; X parallelogram (-z2 + z3, z3/2) ; Y parallelogram (z2 - z3/2, z3/2)
+          orthogonality conditions [-g_z2_z3/2 + g_z3_z3/2, g_z2_z3/2 - g_z3_z3/4]  ->  []
+table 4: X = [0, z2 - z3/2, -z2 + z3, z3/2] ; Y = [0, z2 - z3/2, z3/2, z2] ; X parallelogram (z2 - z3/2, -z2 + z3) ; Y parallelogram (z2 - z3/2, z3/2)
+          orthogonality conditions [-g_z2_z2 + 3*g_z2_z3/2 - g_z3_z3/2, g_z2_z3/2 - g_z3_z3/4]  ->  [{g_z2_z2: g_z3_z3/4, g_z2_z3: g_z3_z3/2}]
+table 5: X = [0, -z2 + z3, z2 - z3/2, z3/2] ; Y = [0, z2 - z3/2, z3/2, z2] ; X parallelogram (-z2 + z3, z2 - z3/2) ; Y parallelogram (z2 - z3/2, z3/2)
+          orthogonality conditions [-g_z2_z2 + 3*g_z2_z3/2 - g_z3_z3/2, g_z2_z3/2 - g_z3_z3/4]  ->  [{g_z2_z2: g_z3_z3/4, g_z2_z3: g_z3_z3/2}]
+cube witness: all digits binary True; integer rows 13; vector rows 13; no carries in the rows True; integer 3-AP-free X,Y,Z [True, True, True]; vertices of {0,1}^3 lie on the sphere about (1/2,1/2,1/2) of radius^2 3/4

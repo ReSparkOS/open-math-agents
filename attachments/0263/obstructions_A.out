@@ -1,0 +1,4 @@
+n=4: 56 monotone 11-cell tables; minimal certificate size distribution {4: 56}; 2 distinct minimal shapes
+   in 56 tables: ('prog', 'X', (0, 1, 2), ((0, 1, 0), (1, 0, 0), (1, 1, 1), (2, 0, 1)))
+   in 56 tables: ('prog', 'Z', (0, 1, 2), ((0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 2)))
+greedy covering family of minimal shapes (size 1): [('prog', 'X', (0, 1, 2), ((0, 1, 0), (1, 0, 0), (1, 1, 1), (2, 0, 1)))]

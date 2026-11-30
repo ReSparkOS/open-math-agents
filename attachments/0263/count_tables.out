@@ -1,0 +1,4 @@
+n=4, exactly 10 cells: row/column monotone 855 ; full product order 625
+n=4, exactly 11 cells: row/column monotone 56 ; full product order 48
+n=5, exactly 13 cells: row/column monotone 9617292 ; full product order 3515475
+n=5, exactly 14 cells: row/column monotone 1614024 ; full product order 717069
