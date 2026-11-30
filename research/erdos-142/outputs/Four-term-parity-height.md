@@ -1,5 +1,7 @@
 # A parity height for a conjectured four-progression-free alphabet
 
+**LEAN-CHECKED.** [The formal statement of Conjecture 2.4](EKLFourDigitWords.lean) uses words indexed by the coordinates of the authors' finite group, the multiplicity of each specified digit, their exact divisibility assumption, and a common modular step. The conclusion says the step is zero. [The scalar proof and its extension to vectors](EKLFourDigitRows.lean) also cover composite moduli of the indicated form. A fresh build of both files on Lean 4.33.1 with Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` reported only `propext`, `Classical.choice`, and `Quot.sound` for the nine audited theorems. With that Mathlib built, run `bash work/check_ekl_four_digit.sh /path/to/mathlib` from the research directory. [Rebuild script](../work/check_ekl_four_digit.sh)
+
 **PROVED ON PAPER.** Let $m=4t+1$ with $t\ge3$ an integer, and use representatives $0,\ldots,m-1$. Put
 
 $$

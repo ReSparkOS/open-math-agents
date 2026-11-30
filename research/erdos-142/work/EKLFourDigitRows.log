@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d57b1bbedbae9ca6d86e44a98643b450f26a57a4d01b695508162714ea4f5d5a  EKLFourDigitRows.lean
+'EKLFourDigitRows.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EKLFourDigitRows.ordinary_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EKLFourDigitRows.exceptional_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EKLFourDigitRows.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EKLFourDigitRows.common_level_free' depends on axioms: [propext, Classical.choice, Quot.sound]

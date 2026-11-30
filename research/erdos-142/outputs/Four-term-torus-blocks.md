@@ -1,5 +1,7 @@
 # Four-term torus blocks and the sharp bound for a single arc
 
+**LEAN-CHECKED.** [The sixfold lifting lemma](FourRowCommonMultiple.lean) uses the projected Euclidean ball from the existing integer construction. [The comparison of interval extremal functions](LongerProgressionComparison.lean) identifies the two library definitions at length three, and carries the three-term lower bound to every longer length. The continuum slicing and the arc theorem below have paper proofs.
+
 **PROVED ON PAPER.** Let $T$ be a measurable subset of the planar unit torus, of Haar area $\theta>0$. Write $\|z\|$ for Euclidean distance to the integer lattice and $\rho(v)=\min_{1\le j\le3}\|jv\|$. Suppose a bounded measurable height $H:T\to[0,B]$ satisfies, whenever all four arguments belong to $T$,
 
 $$

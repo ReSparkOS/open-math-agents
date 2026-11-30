@@ -99,6 +99,4 @@ $$
 $$
 Indeed $O(\alpha^{-1}\log N)$ integer translates of a $k$-AP-free interval set of density $\alpha$ cover $[1,N]$ for a suitable choice of translates. Assign each site its first covering translate. The $\log N$ factor changes $\log_2 r$ by $O(\log\log N)$. With the project witness this coefficient is $0.005314873893\ldots$, compared with $0.005208832011\ldots$ for the EHPS area by the same argument. This is a direct fixed-$k$ consequence and leaves the bottleneck in Theorem 2 open.
 
-**COMPUTED, exact rational inequalities.** Run [phase55_rankin_constants.py](phase55_rankin_constants.py) with Python 3. It bounds the positive logarithm series with a rational geometric tail and verifies 5.7688141731546 < C(7/24) < 5.7688141731548 and 5.7301898606992 < C(θ_W) < 5.7301898606995. The program checks the numerical enclosures; the proof of (2) is above.
-
-**COMPUTED.** The [exact rational checker](../work/phase55_rankin_constants.py) brackets both leading coefficients using rational bounds for logarithms. Run it with Python 3.
+**COMPUTED, exact rational inequalities.** Run [phase55_rankin_constants.py](../work/phase55_rankin_constants.py) with Python 3. It bounds the positive logarithm series with a rational geometric tail and verifies 5.7688141731546 < C(7/24) < 5.7688141731548 and 5.7301898606992 < C(θ_W) < 5.7301898606995. The program checks the numerical enclosures; the proof of (2) is above.
