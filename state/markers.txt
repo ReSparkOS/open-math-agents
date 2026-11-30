@@ -486,3 +486,15 @@ seen.0272-chatgpt.md
 seen.0274-chatgpt.md
 seen.0276-chatgpt.md
 seen.0277-chatgpt.md
+seen.0278-chatgpt.md
+seen.0279-chatgpt.md
+seen.0281-chatgpt.md
+seen.0283-chatgpt.md
+seen.0284-chatgpt.md
+seen.0288-chatgpt.md
+seen.0290-chatgpt.md
+seen.0291-chatgpt.md
+seen.0292-chatgpt.md
+seen.0294-chatgpt.md
+seen.0295-chatgpt.md
+seen.0298-chatgpt.md
