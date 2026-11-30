@@ -1,0 +1,4 @@
+box [0.55, 0.95, 0.85, 1.0]: area 0.06021 ; uncovered by lower pairs 0.000629 ; covered by exactly 1 pair 0.00056, 2 pairs 0.00103, >=3 pairs 0.05799
+  freed by deleting from old0   only: region 0.011913 (w1 0.830-0.949, w2 0.852-1.000); cost 0.041355; gain bound 3/4 x region = 0.008935
+  freed by deleting from zero   only: region 0.000198 (w1 0.848-0.896, w2 0.863-0.963); cost 0.001541; gain bound 3/4 x region = 0.000149
+  freed by deleting from patch  only: region 0.001190 (w1 0.793-0.846, w2 0.945-0.998); cost 0.000858; gain bound 3/4 x region = 0.000893

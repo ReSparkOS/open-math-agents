@@ -1,0 +1,11 @@
+n=1024: lower-tier area 0.279149 ; hole of L+L: 0.029098 of the torus ; W (seam base) 0.028635 ; W inside the hole: 100.0000% ; hole outside W: 0.000463
+  unused hole component: area 0.000322  w1 in [0.5000, 0.8291]  w2 in [1.0000, 1.0000]
+  unused hole component: area 0.000057  w1 in [0.5000, 0.5000]  w2 in [0.0010, 0.0586]
+  unused hole component: area 0.000001  w1 in [0.8428, 0.8428]  w2 in [0.9727, 0.9727]
+  unused hole component: area 0.000001  w1 in [0.8438, 0.8438]  w2 in [0.9707, 0.9707]
+  unused hole component: area 0.000001  w1 in [0.8408, 0.8408]  w2 in [0.9766, 0.9766]
+  unused hole component: area 0.000001  w1 in [0.8398, 0.8398]  w2 in [0.9785, 0.9785]
+  unused hole component: area 0.000001  w1 in [0.8389, 0.8389]  w2 in [0.9805, 0.9805]
+  unused hole component: area 0.000001  w1 in [0.8418, 0.8418]  w2 in [0.9746, 0.9746]
+  unused hole component: area 0.000001  w1 in [0.8447, 0.8447]  w2 in [0.9688, 0.9688]
+  unused hole component: area 0.000001  w1 in [0.8359, 0.8359]  w2 in [0.9863, 0.9863]

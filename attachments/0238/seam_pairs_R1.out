@@ -1,0 +1,23 @@
+n=512: areas old0 0.14123, old1 0.04652, old2 0.01891, zero 0.00520, odd10 0.03353, odd01 0.03273, patch 0.00086, seam00 0.00718, seam11 0.00718, seam01 0.00537 ; total 0.298714
+R: box [0.77, 0.86, 0.94, 1.02], D < 12 cells: area 0.005577 (base units); D values in R: [4. 8.]
+  old0   + seam01 covers  97.8% of R, depth  8 cells ; delete from old0: 0.00858  or from seam01: 0.00263
+  zero   + seam01 covers  72.6% of R, depth  8 cells ; delete from zero: 0.00439  or from seam01: 0.00310
+  odd10  + seam11 covers  72.6% of R, depth  8 cells ; delete from odd10: 0.00636  or from seam11: 0.00310
+  odd01  + seam00 covers  72.6% of R, depth  8 cells ; delete from odd01: 0.00636  or from seam00: 0.00310
+  zero   + patch  covers  46.5% of R, depth  2 cells ; delete from zero: 0.00274  or from patch: 0.00029
+  odd10  + patch  covers  46.5% of R, depth  2 cells ; delete from odd10: 0.00291  or from patch: 0.00029
+  odd01  + patch  covers  46.5% of R, depth  2 cells ; delete from odd01: 0.00291  or from patch: 0.00029
+  patch  + seam11 covers  40.2% of R, depth  2 cells ; delete from patch: 0.00029  or from seam11: 0.00223
+  patch  + seam01 covers  40.2% of R, depth  2 cells ; delete from patch: 0.00029  or from seam01: 0.00223
+  patch  + seam00 covers  40.2% of R, depth  2 cells ; delete from patch: 0.00029  or from seam00: 0.00223
+  zero   + zero   covers  29.8% of R, depth  4 cells ; delete from zero: 0.00256  or from zero: 0.00256
+  odd10  + odd10  covers  29.8% of R, depth  4 cells ; delete from odd10: 0.00256  or from odd10: 0.00256
+  odd01  + odd01  covers  29.8% of R, depth  4 cells ; delete from odd01: 0.00256  or from odd01: 0.00256
+  old0   + old2   covers  24.7% of R, depth  4 cells ; delete from old0: 0.00415  or from old2: 0.00201
+  old0   + odd01  covers  24.7% of R, depth  8 cells ; delete from old0: 0.00426  or from odd01: 0.00376
+  patch  + patch  covers  18.3% of R, depth  2 cells ; delete from patch: 0.00086  or from patch: 0.00086
+  seam11 + seam11 covers  17.5% of R, depth  4 cells ; delete from seam11: 0.00093  or from seam11: 0.00093
+  seam01 + seam01 covers  17.5% of R, depth  4 cells ; delete from seam01: 0.00093  or from seam01: 0.00093
+  seam00 + seam00 covers  17.5% of R, depth  4 cells ; delete from seam00: 0.00093  or from seam00: 0.00093
+  old0   + zero   covers  14.0% of R, depth  2 cells ; delete from old0: 0.00076  or from zero: 0.00015
+  old0   + seam00 covers  10.9% of R, depth  4 cells ; delete from old0: 0.00051  or from seam00: 0.00051

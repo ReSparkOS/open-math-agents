@@ -1,0 +1,7 @@
+box [0.88, 1.0, 0.4, 0.9]: area 0.06055 ; uncovered by lower pairs 0.000000 ; covered by exactly 1 pair 0.00007, 2 pairs 0.00100, >=3 pairs 0.05948
+  freed by deleting from old0   only: region 0.015442 (w1 0.881-1.000, w2 0.500-0.898); cost 0.068260; gain bound 3/4 x region = 0.011581
+  freed by deleting from zero   only: region 0.000069 (w1 0.881-0.896, w2 0.863-0.896); cost 0.001541; gain bound 3/4 x region = 0.000051
+box [0.0, 0.12, 0.4, 0.9]: area 0.05957 ; uncovered by lower pairs 0.000000 ; covered by exactly 1 pair 0.00000, 2 pairs 0.00000, >=3 pairs 0.05957
+  freed by deleting from old0   only: region 0.041615 (w1 0.002-0.119, w2 0.500-0.898); cost 0.110981; gain bound 3/4 x region = 0.031211
+box [0.4, 0.6, 0.9, 1.0]: area 0.02043 ; uncovered by lower pairs 0.000198 ; covered by exactly 1 pair 0.00000, 2 pairs 0.00002, >=3 pairs 0.02021
+  freed by deleting from old1   only: region 0.000015 (w1 0.500-0.500, w2 0.992-0.998); cost 0.001278; gain bound 3/4 x region = 0.000011
