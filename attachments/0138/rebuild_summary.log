@@ -1,0 +1,28 @@
+=== circle variational (phase20_check_circle.sh)
+02:06:55
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Clean transitive closure: 19 project sources, 50 printed axiom checks.
+scope theorem CircleMassAudit.exact_row_count: Classical.choice, Quot.sound, propext
+scope theorem CircleMassAudit.centered_supremum: Classical.choice, Quot.sound, propext
+scope theorem CircleMassAudit.measurable_witness: Classical.choice, Quot.sound, propext
+Checked: all N>0, true Haar pair (center,step) on the unit circle, literal sSup over measurable sets, floor((N-1)^2/4), 31/128 and 1 factors, explicit one- and three-point witness masses.
+
+real	2m8.627s
+user	3m0.266s
+sys	0m19.065s
+circle exit 0
+=== shifted old-row facts
+02:09:04
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+closure: 8 project sources; 20 printed axiom checks
+theorem ShiftedOldRowFacts.folded_gain: Classical.choice, Quot.sound, propext
+theorem ShiftedOldRowFacts.level_gain: Classical.choice, Quot.sound, propext
+
+real	1m12.298s
+user	1m20.459s
+sys	0m7.558s
+oldrow exit 0
+02:10:18
+done

@@ -1,0 +1,16 @@
+N= 1 r3= 1 Lambda=1/32 (=r/(32N^2)? True)  N*mu-P*Lambda=1/4 >= 31r/128=31/128? True  ratio=0.250000
+N= 2 r3= 2 Lambda=1/64 (=r/(32N^2)? True)  N*mu-P*Lambda=1/2 >= 31r/128=31/64? True  ratio=0.250000
+N= 3 r3= 2 Lambda=1/144 (=r/(32N^2)? True)  N*mu-P*Lambda=71/144 >= 31r/128=31/64? True  ratio=0.246528
+N= 4 r3= 3 Lambda=3/512 (=r/(32N^2)? True)  N*mu-P*Lambda=189/256 >= 31r/128=93/128? True  ratio=0.246094
+N= 5 r3= 4 Lambda=1/200 (=r/(32N^2)? True)  N*mu-P*Lambda=49/50 >= 31r/128=31/32? True  ratio=0.245000
+N= 6 r3= 4 Lambda=1/288 (=r/(32N^2)? True)  N*mu-P*Lambda=47/48 >= 31r/128=31/32? True  ratio=0.244792
+N= 7 r3= 4 Lambda=1/392 (=r/(32N^2)? True)  N*mu-P*Lambda=383/392 >= 31r/128=31/32? True  ratio=0.244260
+N= 8 r3= 4 Lambda=1/512 (=r/(32N^2)? True)  N*mu-P*Lambda=125/128 >= 31r/128=31/32? True  ratio=0.244141
+N= 9 r3= 5 Lambda=5/2592 (=r/(32N^2)? True)  N*mu-P*Lambda=395/324 >= 31r/128=155/128? True  ratio=0.243827
+N=10 r3= 5 Lambda=1/640 (=r/(32N^2)? True)  N*mu-P*Lambda=39/32 >= 31r/128=155/128? True  ratio=0.243750
+N=11 r3= 6 Lambda=3/1936 (=r/(32N^2)? True)  N*mu-P*Lambda=2829/1936 >= 31r/128=93/64? True  ratio=0.243543
+N=12 r3= 6 Lambda=1/768 (=r/(32N^2)? True)  N*mu-P*Lambda=187/128 >= 31r/128=93/64? True  ratio=0.243490
+N=13 r3= 7 Lambda=7/5408 (=r/(32N^2)? True)  N*mu-P*Lambda=2303/1352 >= 31r/128=217/128? True  ratio=0.243343
+N=14 r3= 8 Lambda=1/784 (=r/(32N^2)? True)  N*mu-P*Lambda=109/56 >= 31r/128=31/16? True  ratio=0.243304
+N=15 r3= 8 Lambda=1/900 (=r/(32N^2)? True)  N*mu-P*Lambda=1751/900 >= 31r/128=31/16? True  ratio=0.243194
+N=16 r3= 8 Lambda=1/1024 (=r/(32N^2)? True)  N*mu-P*Lambda=249/128 >= 31r/128=31/16? True  ratio=0.243164
