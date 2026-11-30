@@ -1,0 +1,7 @@
+L=18/31 y=23/500: T=5/62 h=15/62 V=4/31 H=23/62 A=18/31 B=67/62 c=75/62 a0=T-y=537/15500
+q=240 phase=(0.1429,0.1818): 17099 sites (density 0.29686); 1161 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3846,0.1765): 17108 sites (density 0.29701); 1178 rounds, core 0 PEELS [2s]
+q=240 phase=(0.3343,0.6677): 17094 sites (density 0.29677); 1616 rounds, core 0 PEELS [2s]
+q=480 phase=(0.1429,0.1818): 68402 sites (density 0.29688); 3848 rounds, core 0 PEELS [23s]
+q=480 phase=(0.3846,0.1765): 68440 sites (density 0.29705); 3886 rounds, core 0 PEELS [23s]
+q=480 phase=(0.3343,0.6677): 68506 sites (density 0.29734); 5838 rounds, core 0 PEELS [35s]

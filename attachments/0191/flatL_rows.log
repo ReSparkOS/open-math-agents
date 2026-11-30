@@ -1,0 +1,13 @@
+L=18/31 y=23/500: T=5/62 h=15/62 V=4/31 H=23/62 A=18/31 B=67/62 c=75/62 a0=T-y=537/15500
+mixed returns, middles uniform   endpoints uniform  : {'lower': (1437, 1.787807, 'n_m=0.0402 a_m=0.4933 n_e=0.3465 a_e=0.1602'), 'upper': (32536, 1.003269, 'n_m=0.1558 a_m=0.3850 n_e=0.3119 a_e=0.1902'), 'zero-endpoint': (4628, 1.037593, 'n_m=0.3614 a_m=0.1812 n_e=0.2002 a_e=0.3674')}
+mixed returns, middles low       endpoints uniform  : {'lower': (5114, 1.456935, 'n_m=0.0550 a_m=0.4963 n_e=0.3694 a_e=0.1919'), 'upper': (90398, 1.004734, 'n_m=0.0729 a_m=0.3471 n_e=0.1461 a_e=0.1150'), 'zero-endpoint': (3139, 3.385044, 'n_m=0.0788 a_m=0.0318 n_e=0.2435 a_e=0.0799')}
+mixed returns, middles edge      endpoints uniform  : {'lower': (3081, 1.382441, 'n_m=0.0541 a_m=0.4976 n_e=0.3664 a_e=0.1736'), 'upper': (32262, 1.000485, 'n_m=0.1183 a_m=0.4622 n_e=0.3375 a_e=0.2429'), 'zero-endpoint': (0, None)}
+mixed returns, middles shoulder  endpoints uniform  : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (5584, 1.026001, 'n_m=0.3675 a_m=0.1733 n_e=0.2106 a_e=0.3531')}
+mixed returns, middles uniform   endpoints shoulder : {'lower': (5629, 1.694982, 'n_m=0.0492 a_m=0.4924 n_e=0.3677 a_e=0.1914'), 'upper': (46301, 1.000967, 'n_m=0.1691 a_m=0.3889 n_e=0.3395 a_e=0.1961'), 'zero-endpoint': (10833, 1.040605, 'n_m=0.2521 a_m=0.0457 n_e=0.2358 a_e=0.0998')}
+mixed returns, middles shoulder  endpoints shoulder : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (9062, 1.016284, 'n_m=0.3004 a_m=0.0946 n_e=0.2433 a_e=0.1933')}
+mixed returns, middles low       endpoints shoulder : {'lower': (20079, 1.424987, 'n_m=0.0497 a_m=0.4991 n_e=0.3584 a_e=0.1680'), 'upper': (84933, 1.111843, 'n_m=0.0781 a_m=0.4923 n_e=0.3628 a_e=0.2115'), 'zero-endpoint': (7751, 3.17079, 'n_m=0.0785 a_m=0.0069 n_e=0.2399 a_e=0.0275')}
+new middle between two old points: 0
+new-new-new: 0 violations, 265871 base-midpoint rows
+old rows at eps=0.01: 297926 rows, minimum slack 9.477e-05
+old rows at eps=0.001: 304962 rows, minimum slack 0.0005552
+[5s]

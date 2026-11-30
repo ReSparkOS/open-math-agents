@@ -1,0 +1,5 @@
+L=18/31 y=23/500: T=5/62 h=15/62 V=4/31 H=23/62 A=18/31 B=67/62 c=75/62 a0=T-y=537/15500
+old (limit) 108366631/480500000 = 0.225528888658 ; I 0.130545265349 ; Z 0.025333531703 ; LIMIT AREA 0.297134904258 coefficient 2.646363548
+L=18/31 y=23/500: T=5/62 h=15/62 V=4/31 H=23/62 A=18/31 B=67/62 c=75/62 a0=T-y=537/15500
+with cut: overlapping cases 0, total overlap area 0.000e+00
+NO cut: overlapping cases 2, total overlap area 5.935e-03
