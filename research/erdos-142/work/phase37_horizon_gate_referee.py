@@ -1,6 +1,8 @@
 """Independently check the continuous mixed conditions and bound the unused area."""
 from fractions import Fraction as F
 from itertools import product
+from math import isqrt
+from phase30_ridge_polygon_referee import log_bounds
 from phase37_horizon_gate import b,c,t,pole,rho,theta0,roi,l,s,cells
 from phase37_rising_perspective_referee import z3 as z,halfplanes
 from phase36_joint_ridge import data
@@ -64,4 +66,12 @@ if __name__=='__main__':
     lo,hi=bracket(256)
     print('remaining physical third-lift area over 16-slab certificate in [',lo,',',hi,']',flush=True)
     assert hi<F(1,100000)
+    # Hold the old-area accounting and all other sheets fixed.
+    upper_mass=F('0.2989257505675837')+hi
+    scale=10**16
+    square=4*scale**2*log_bounds(1/upper_mass)[0]/log_bounds(F(2))[1]
+    floor_coefficient=F(isqrt(square.__floor__()),scale)
+    possible_gain=F('2.6398037150075010')-floor_coefficient
+    assert possible_gain<F('0.0000194')
+    print('upper bound on coefficient improvement from filling this gate alone:',possible_gain)
 

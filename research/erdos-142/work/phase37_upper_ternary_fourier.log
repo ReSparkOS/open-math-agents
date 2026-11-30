@@ -1,0 +1,5 @@
+11-point ordinary cap, maximal disjoint lines [(0, 15, 21), (2, 3, 7)] full-alignment table histogram [(0, 12), (1, 12), (2, 3)] pair-test histogram [(0, 12), (1, 12), (2, 3)]
+3 digits, model one integer sites 9 positive shifts 9 nonzero nonconstant modes 2 weights [3]
+3 digits, model complement integer sites 24 positive shifts 24 nonzero nonconstant modes 8 weights [2, 3]
+4 digits, model one integer sites 27 positive shifts 27 nonzero nonconstant modes 2 weights [4]
+4 digits, model complement integer sites 78 positive shifts 78 nonzero nonconstant modes 26 weights [2, 3, 4]

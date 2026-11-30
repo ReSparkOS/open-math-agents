@@ -1,0 +1,3 @@
+ordinary progression-free set: [0, 1, 3, 7, 10, 15, 18, 22, 24]
+number of field lines, sum of 27 response counts, least real coefficient times 54, minimizing frequencies (low digit first), site-class sizes: (2, 18, -18, [(0, 2, 1), (0, 1, 2)], [[3, 3, 3], [3, 3, 3]])
+integer product control: 27 sites, only constant progressions; each selected phase has site counts 9,9,9
