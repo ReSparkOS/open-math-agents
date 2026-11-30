@@ -1,0 +1,6 @@
+minimal non-peelable subset: 94 points [12s] EXACT certificate: 93 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 2]
+minimal non-peelable subset: 95 points [10s] EXACT certificate: 94 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 3]
+minimal non-peelable subset: 102 points [13s] EXACT certificate: 101 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 4]
+minimal non-peelable subset: 92 points [10s] EXACT certificate: 92 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 5]
+minimal non-peelable subset: 103 points [14s] EXACT certificate: 101 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 6]
+minimal non-peelable subset: 97 points [14s] EXACT certificate: 93 rows, integer weights all positive: True, net coefficient zero on every cousin class: True  [deletion order 7]

@@ -1,0 +1,8 @@
+mixed None None {'lower': (1893, 0.004739, 'n_m=0.3760 a_m=0.1808 n_e=0.0005 a_e=0.4710'), 'upper': (32297, 1.002569, 'n_m=0.1171 a_m=0.4648 n_e=0.2631 a_e=0.3176'), 'zero-endpoint': (4263, 1.052954, 'n_m=0.3432 a_m=0.1423 n_e=0.2442 a_e=0.2853')}
+mixed shoulder None {'lower': (14, 0.003211, 'n_m=0.3854 a_m=0.1936 n_e=0.0003 a_e=0.4845'), 'upper': (0, None), 'zero-endpoint': (5081, 1.019223, 'n_m=0.3198 a_m=0.1108 n_e=0.2491 a_e=0.2222')}
+mixed None shoulder {'lower': (7520, 1.324572, 'n_m=0.0609 a_m=0.4994 n_e=0.3860 a_e=0.1820'), 'upper': (44463, 1.008172, 'n_m=0.1292 a_m=0.3758 n_e=0.2592 a_e=0.1703'), 'zero-endpoint': (10731, 1.024648, 'n_m=0.2503 a_m=0.0406 n_e=0.2362 a_e=0.0835')}
+mixed shoulder shoulder {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (8449, 1.022476, 'n_m=0.2890 a_m=0.0784 n_e=0.2491 a_e=0.1577')}
+mixed low shoulder {'lower': (31171, 1.358331, 'n_m=0.0578 a_m=0.4973 n_e=0.3762 a_e=0.1713'), 'upper': (72708, 1.152584, 'n_m=0.0699 a_m=0.4967 n_e=0.3784 a_e=0.1766'), 'zero-endpoint': (5716, 3.715605, 'n_m=0.0696 a_m=0.0137 n_e=0.2496 a_e=0.0332')}
+mixed edge None {'lower': (4175, 1.321518, 'n_m=0.0573 a_m=0.4986 n_e=0.3681 a_e=0.1718'), 'upper': (32233, 1.000157, 'n_m=0.1186 a_m=0.4627 n_e=0.2378 a_e=0.3414'), 'zero-endpoint': (0, None)}
+two_old 0
+three_new (0, 267955)
