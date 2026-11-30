@@ -1,0 +1,6 @@
+base area 6051030993229020866554770808174267/20808174267000000000000000000000000
+six cropped old sectors plus base, lower floor 148567026027591/500000000000000
+new triangle mass (all three tags) 6249955000081/2160000000000000000
+combined area, lower floor 297136945552867/1000000000000000
+verified target 92855295485271/312500000000000
+solver 5.4.1 concave secants/2 UNSAT {'old+old -> new': 4, 'old/new disjoint': 3, 'one old -> new with bad rank': 27, 'all new, bad tags or nonordinary base': 27}

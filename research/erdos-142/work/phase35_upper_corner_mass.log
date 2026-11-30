@@ -1,0 +1,4 @@
+'UpperCornerMass.old_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperCornerMass.new_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperCornerMass.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperCornerMass.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

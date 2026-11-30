@@ -1,0 +1,2 @@
+'UpperCornerCells.no_old_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperCornerCells.mixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
