@@ -1,0 +1,25 @@
+Binary block inequalities checked: 25278
+steps 1,2: 2/3; dual states 13, edges 23
+steps 1,3: 4/7; dual states 44, edges 73
+steps 1,4: 2/3; dual states 149, edges 253
+steps 1,5: 2/3; dual states 504, edges 855
+steps 1,6: 8/13; dual states 1705, edges 2883
+steps 1,7: 2/3; dual states 5768, edges 9769
+steps 2,3: 3/5; dual states 49, edges 82
+steps 2,4: 2/3; dual states 169, edges 299
+steps 2,5: 2/3; dual states 576, edges 984
+steps 2,6: 4/7; dual states 1936, edges 3212
+steps 2,7: 2/3; dual states 6561, edges 11077
+steps 3,4: 3/5; dual states 196, edges 316
+steps 3,5: 5/8; dual states 637, edges 1075
+steps 3,6: 2/3; dual states 2197, edges 3887
+steps 3,7: 8/13; dual states 7488, edges 12856
+steps 4,5: 2/3; dual states 784, edges 1264
+steps 4,6: 3/5; dual states 2401, edges 4018
+steps 4,7: 2/3; dual states 8281, edges 13975
+steps 5,6: 7/11; dual states 3136, edges 5056
+steps 5,7: 2/3; dual states 9604, edges 15484
+steps 6,7: 12/19; dual states 12544, edges 20224
+Bellman certificates across 21 spacings: 64742 states, 107665 edges
+Periodic lower witnesses checked: 4950
+Lengths 2 through 8: 242746 local words, 158 periodic witnesses
