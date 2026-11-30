@@ -18,7 +18,17 @@ Its image contains \(8,0,3\), a progression modulo eleven. Lean checked both act
 
 **COMPUTED.** In the cyclic group of order 17 a largest cap has size five, and two disjoint such caps exist. Over eleven a largest output cap has size four. In the cyclic group of order 35 a largest input cap has size nine; exactly 210 have this size. A four-cap partition of 35 would include three disjoint nine-point caps. There are 420 unordered choices of three such caps. Their remaining eight sites contain six progressions in 210 cases and eight progressions in the other 210. A four-cap coloring of 34 sites would have at least two nine-point classes and a third of size at least eight. The checker exhausts these possibilities and verifies that the last class still contains a progression. Four disjoint caps of total size 33 and a five-cap partition of all 35 points are supplied explicitly. The cap catalogue is obtained by increasing-index search that excludes the three possible completions of every chosen pair. [Reproducible counts and witnesses](../work/phase32_palette_gap.log)
 
-## Why the finite gap alone cannot lower the asymptotic coefficient
+## The smallest working label set at 35 inputs
+
+**COMPUTED.** Five is also the *minimum number of output labels* needed for any progression-free graph covering all 35 inputs at modulus eleven. The four-color obstruction above supplies the lower bound for any output palette. For the upper bound, read this sequence at residues \(0,\ldots,34\) in order:
+
+    1 2 2 5 0 5 0 4 5 5 1 1 0 4 0 4 5 5 1 1 5 4 5 0 4 2 4 0 0 1 4 1 4 2 1
+
+It uses \(0,1,2,4,5\) with multiplicities \(7,8,4,8,8\). Its labels admit the two unoriented nonconstant output rows with triples \((0,1,2)\) and \((0,2,4)\). The graph avoids each possible input alignment of either row. One verifier checks all 1,190 ordered nonzero steps, then independently takes midpoints of every distinct endpoint pair in the product group. [Witness verification](../work/phase32_minlabels_verify.py) · [Output](../work/phase32_minlabels_verify.log)
+
+**LEAN-CHECKED.** Lean verifies that the displayed five-label word has progression-free full graph, that its actual image is exactly \(\{0,1,2,4,5\}\), and that this image has five elements. The lower bound of five uses the independent finite cap enumeration above. **COMPUTED.** The five-label example requires a different partition of the inputs from the displayed separable formula: no map on that formula's eight occupied output values can send it to five labels while keeping its graph progression-free. The separate search tries every five-element output set up to affine changes of \(\mathbb F_{11}\) and every assignment to the old occupied labels. [Lean theorem](MixedPaletteWitness.lean) · [Axiom report](../work/phase32_palette_lean.log) · [Relabeling check](../work/phase32_palette_relabel.py) · [Transcript](../work/phase32_palette_relabel.log)
+
+## The asymptotic cost of restricting the palette
 
 **PROVED ON PAPER.** Let \(M_p(G)\) be the largest domain of a partial progression-free scalar graph \(G\to\mathbb F_p\), and let \(P_p(G)\) impose the extra cap-palette condition. For any odd-order finite abelian \(G\) and odd prime \(p\),
 \[

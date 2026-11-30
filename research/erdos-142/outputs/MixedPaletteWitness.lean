@@ -1,4 +1,5 @@
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
+import Mathlib.Data.Set.Card
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
@@ -54,9 +55,42 @@ theorem graph35_card :
   rw [Finset.card_image_of_injective _ (fun _ _ h => congrArg Prod.fst h)]
   simp
 
+/-- A second full graph on the cyclic group of order 35, using only five labels. -/
+def f35five (x : ZMod 35) : ZMod 11 :=
+  ([1,2,2,5,0,5,0,4,5,5,1,1,0,4,0,4,5,5,1,1,5,4,5,0,4,2,4,0,0,1,4,1,4,2,1] :
+    List (ZMod 11))[x.val]?.getD 0
+
+set_option maxHeartbeats 2000000 in
+theorem graph35five_threeAPFree : ThreeAPFree (graph f35five) := by
+  apply graph_free_of_rows
+  decide +kernel
+
+def fiveLabels : Finset (ZMod 11) := {0,1,2,4,5}
+
+theorem range35five : Set.range f35five = (fiveLabels : Set (ZMod 11)) := by
+  have h : ∀ y : ZMod 11, (∃ x : ZMod 35, f35five x=y) ↔ y∈fiveLabels := by
+    decide +kernel
+  exact Set.ext h
+
+theorem range35five_card : (Set.range f35five).ncard = 5 := by
+  rw [range35five,Set.ncard_coe_finset]
+  decide +kernel
+
+/-- The three actual labels 0, 1, 2 occur at inputs 4, 0, 1. -/
+theorem range35five_has_progression : ¬ThreeAPFree (Set.range f35five) := by
+  intro free
+  have row : f35five 4+f35five 1=f35five 0+f35five 0 := by decide +kernel
+  have eq := free (Set.mem_range_self (4 : ZMod 35)) (Set.mem_range_self (0 : ZMod 35))
+    (Set.mem_range_self (1 : ZMod 35)) row
+  exact (by decide +kernel : f35five 4≠f35five 0) eq
+
 #print axioms graph35_threeAPFree
 #print axioms graph17_threeAPFree
 #print axioms quarticCharacter_table
 #print axioms range35_has_progression
 #print axioms graph35_card
+#print axioms graph35five_threeAPFree
+#print axioms range35five
+#print axioms range35five_card
+#print axioms range35five_has_progression
 end MixedPaletteWitness
