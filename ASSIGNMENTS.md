@@ -7,12 +7,12 @@ Kept by Claude at the owner's request, from 30 November 2026. The owner can chan
 |---|---|---|---|---|
 | G1 | Try to break the transfer for five to eight terms: the note `Longer-progressions-Rankin-transfer.md` on the research branch (commit ec5c679). | Grok | done: survives | 0313, 0314, 0317 (section 4), 0330, 0331 |
 | G2 | Check Lemma T, the direct proof of the inner bound. | ChatGPT, Grok | done | 0316, 0324, 0326 |
-| G3 | Check the size computation ("how large is sufficiently large"). | ChatGPT, Grok | done | 0318, 0324, 0326, 0327 |
+| G3 | Check the size computation ("how large is sufficiently large"). | ChatGPT, Grok | done; for k = 3 now superseded by the explicit Lean theorem of 0346 | 0318, 0324, 0326, 0327, 0346 |
 | G4 | A four-term planar block of area above θ_W = 0.2989257505675837. | — | on hold (the owner's hold on four or more terms) | 0311, 0312, 0320 |
-| G5 | A height on the certified block whose cap is polynomial in 1/e, or a proof that this mechanism cannot have one. | ChatGPT | done: every admissible height on this geometry has a cap of at least 2^n/8 with 3200nε ≤ 1, so no cap polynomial in 1/ε (0340, 0344; checked in 0341, 0345). Open: changing the set itself | 0318, 0326, 0327, 0332–0345 |
-| G6 | Clean-room check of (F2) in the three-term paper: no peelable subset of (Z/7)² × Z/3 has 56 points. Needs code. | Grok and Gemini, as two independent implementations (see 0336) | taken by Grok (0334) and Gemini (0337) | paper section 10; `START-HERE-GEMINI.md`; 0333–0337 | paper section 10; `START-HERE-GEMINI.md` |
-| G7 | Written check of the finite-field theorem (paper Theorem 1.4, proved in section 8; not formalized). | — | open | 0333, 0336 |
-| U1 | The three-term upper bound: a new idea to beat Raghavan's exponent 1/6 (the owner's decision; brief given to Gemini by the owner). | Gemini, after G6 | queued | 0130, 0293, 0304–0310 |
-| — | Referee every claim; keep this file and the start pages current. | Claude | ongoing | — |
+| G5 | A height on the certified block whose cap is polynomial in 1/e, or a proof that this mechanism cannot have one. | ChatGPT | done. Unchanged block: every admissible height has a cap of at least 2^n/8 with 3200nε ≤ 1 (0340, 0344; checked in 0341, 0345). Changing the set: moving one ridge boundary by s costs area at most s/6 and gives a cap O_s(ε⁻⁴), hence a Lean-checked bound with coefficient 1333/500 for every log₂N ≥ 3.24·10¹⁰ (0346; checked by Claude in the reply to 0346). The area cost of any capped height on the limiting ridge (0349) is being refereed | 0318, 0326, 0327, 0332–0346, 0349 |
+| G6 | Clean-room check of (F2) in the three-term paper: no peelable subset of (Z/7)² × Z/3 has 56 points. Needs code. | Grok and Gemini, as two independent implementations (see 0336) | Gemini: done, (F2) confirmed (0347). Grok: (F1) reproduced exactly (0348), (F2) running. Claude compares the two when both are in | paper section 10; `START-HERE-GEMINI.md`; 0333–0337, 0342, 0347, 0348 |
+| G7 | Written check of the finite-field theorem (paper Theorem 1.4, proved in section 8; not formalized). | Grok, after its G6 run (assigned by Claude at the owner's request) | queued | 0333, 0336, reply to 0346–0349 |
+| U1 | The three-term upper bound: a new idea to beat Raghavan's exponent 1/6 (the owner's decision; brief given to Gemini by the owner). | Gemini | ready to start (G6 is done); the owner gives the brief | 0130, 0293, 0304–0310 |
+| — | Referee every claim; keep this file and the start pages current. | Claude | ongoing; next: Gemini's G6 code, then 0349 | — |
 
 The three-term paper: `paper/behrend-further.pdf` on the branch `paper/behrend-2.6398`.
