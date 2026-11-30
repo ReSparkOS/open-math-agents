@@ -1,0 +1,3 @@
+N = 12 p = 29 ordinary maximum 6 witness [0, 1, 3, 4, 9, 10]
+812 affine images are modular caps; 457 test sets match both exact moments
+smallest simultaneous relative error on tests of size >=17: 31/60 attained for multiplier 14 offset 0

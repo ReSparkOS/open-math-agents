@@ -1,0 +1,3 @@
+Clipped cyclic intervals verified in all 28 directions; ordinary admissible-step counts verified.
+Conditional affine samples 540 successes 540 max fixed-direction success 259/270
+Exact exponentiated information inequality verified for 3 observed outputs on 224 distinct restricted inputs.
