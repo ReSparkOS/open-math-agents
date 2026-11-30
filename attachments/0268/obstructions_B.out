@@ -1,0 +1,3 @@
+n=5: 1614024 monotone 14-cell tables; sample of 120: minimal certificate sizes {4: 120}; 2 distinct shapes
+   in  120 sampled tables: ('prog', 'X', (0, 1, 2), ((0, 1, 0), (1, 0, 0), (1, 1, 1), (2, 0, 1)))
+   in  118 sampled tables: ('prog', 'Z', (0, 1, 2), ((0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 2)))
