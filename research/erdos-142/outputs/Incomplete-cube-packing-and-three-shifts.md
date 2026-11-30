@@ -1,6 +1,6 @@
 # A sharper three-shift bound from complete squares
 
-**PROVED ON PAPER.** If an integer set $A\subset[0,N)$ has size $r_3(N)$ and contains no nonconstant three-term arithmetic progression, then for every $d>0$
+**LEAN-CHECKED.** If an integer set $A\subset[0,N)$ has size $r_3(N)$ and contains no nonconstant three-term arithmetic progression, then for every $d>0$
 \[
  \min\{C_A(d),C_A(5d),C_A(25d)\}\le \frac{25}{52}|A|,
  \qquad C_A(k)=|A\cap(A+k)|.
@@ -11,6 +11,14 @@ In fact, for $E_k=|A|-2C_A(k)$ and each permutation $(i,j,k)$ of $(d,5d,25d)$,
 \]
 If two of the shifts have exactly half-overlap, the third satisfies $C_A(k)\le 21|A|/52$. This is a restriction on every true integer maximizer and every scale $d$. The proof does not establish an absolute bound on $r_3(N)$.
 
+
+**LEAN-CHECKED.** The three-shift conclusion follows from just the ordinary integer progression-free predicate, the interval inclusion, exact cardinal maximality and positive integer scale. For an arbitrary progression-free $A$ of size $n$ in the same interval the proof gives
+
+$$
+ 260\big(C_A(d)+C_A(5d)+C_A(25d)\big)\le351n+24r_3(N).
+$$
+
+In particular the smallest overlap is at most $25n/52+2(r_3(N)-n)/65$. The lock, cardinal recursion, square specialization, and finite substitution all compile in Lean 4.33.1 with its three standard axioms. [Locked neighbors](BinaryBlockNeighbors.lean) · [Cardinal recursion](IncompleteCubeRecursion.lean) · [Three-shift theorem](ThreeShiftPacking.lean) · [Kernel log](../work/phase24_three_shift_packing_lean.log)
 ## The packing argument
 
 For a set $I$ of distinct positive directions write $m_I$ for the number of occupied sites outside any complete translate of its binary cube. Its fully occupied translates are disjoint components of the corresponding direction matchings. Let $k\in I$, $J=I\setminus\{k\}$, $Q$ the binary sums of $J$, and assume $k\notin Q-Q$. This condition holds at every stage for distinct powers of a common integer base at least three, also after a common positive dilation. The following recursion is the improvement over requiring each individual walk address to succeed:

@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+checked SaturatedCubePacking  sha256 133cce973dd8f36d4ff0d44cbb2dfa904a5e60f749e54b8176cff694f85cf4c5
+checked AlternatingCapPaths  sha256 56b4fe26992e5c2e12a395095815cc268ffde98e276b8989723097904891172c
+checked SaturatedDigitSubstitution  sha256 18c188ed9b41f85afa51e2696c6676b3b089fd3305463def089a123c3a82a79c
+checked BinaryBlockNeighbors  sha256 fa4655f0cd4a718364f5f06e39381c2bcc02f9bb8b952b63eae20a9ea5330e38
+checked SmallSaturatedReplacements  sha256 ab77e30e1e7d192d2411c936718fb7aeeba671ff101855077c4b619724b96e09
+checked RobustSaturatedOverlaps  sha256 b0a915938ce972dd2ba9e4e63e2f5f4ade7bc6f338dac80ad2072bbc9fb22244
+checked IncompleteCubeRecursion  sha256 efa27a87e3412c01108263ca4e9e9fe0a649a91ea788dc6b789691eb251a544a
+checked ThreeShiftPacking  sha256 c680b4ac66141abb58e7a8b8fd769d509dbe501879851269c8423283c2ed4613
+Fresh project modules: 8
+Axiom reports, including independent scope: 36
+Scope axioms: ['Classical.choice', 'Quot.sound', 'propext']
