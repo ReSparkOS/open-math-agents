@@ -80,3 +80,31 @@ To see this, take a compact $K$ in the interiors of the surviving chart pieces, 
 **PROVED ON PAPER.** The offset test needs no numerical optimizer. Merge chart indices tied by the repeated-endpoint equations. On the remaining classes, repeatedly remove all classes which are not the middle of any proper row having both endpoints still present. If a nonempty set remains with no class removable, a class with highest offset there contradicts its own midpoint inequality. If all classes are removed, set the offset of a removed class to $3^r$, where $r$ is the number of classes present at the start of its removal round. When the middle of a row is removed at least one endpoint has already been removed in an earlier round. Its offset already exceeds twice the offset of the middle. Thus these integer labels satisfy every inequality.
 
 **COMPUTED.** The companion program accepts rational convex polygons and rational quadratic coefficients. It finds the open intersections by exact half-plane intersection, reports every simultaneous triple and checks either explicit integer offsets or the failure of the removal test. Five test cases use the circle cover in one coordinate with a half-interval in the other. The full two-fold cover has no proper tied triple and admits offsets. The full three-fold cover has three proper tied triples and fails. Keeping the first three sheets of a six-fold cover has a proper tied triple, but offsets $(27,3,27)$ repair it. The first four sheets of a five-fold cover have four proper tied triples and fail. The three sheets indexed by $0,1,3$ of a seven-fold cover have no proper tied triple. Each cover in these examples inherits weak Jensen from a square of side $1/2$. The program tests jets and offsets only; weak Jensen for a separately supplied input needs its own proof. [Exact checker](../work/phase34_weak_ridge_germs.py) · [Transcript](../work/phase34_weak_ridge_germs.log)
+
+## A sharp density ceiling for translated copies of one window
+
+**PROVED ON PAPER.** In $\mathbb T^d$ take a family of occupied sets $b_i+W\bmod\mathbb Z^d$ with the **same measurable window** $W\subset\mathbb R^d$, and let
+\[
+                      H(b_i+u)=f(u)+c_i\qquad(u\in W).
+\]
+Assume $f$ is strictly convex on a convex domain containing $W$, and $H$ obeys weak Jensen on every occupied modular row. The constants $c_i$ are arbitrary. Keep one representative of each centre modulo the lattice: repeated centre labels with the same window occupy the identical set, and a single-valued height forces their constants to agree whenever $W$ is nonempty. If the doubled-window images overlap, the collision is of measure zero. Consequently
+\[
+       |\text{occupied set}|\ \le\ \sum_i |W|\ \le\ 2^{-d}.
+\]
+For open $W$ the doubled windows have disjoint interiors, with no self-overlap under lattice translation. In the plane this gives the sharp ceiling $1/4$ even with arbitrary centre locations, window shapes and chart constants.
+
+For a collision, take two indices and a lattice translate such that $b_i+2u=b_j+2w$ modulo the lattice, with $u,w\in W$. The following two rows hold modulo the lattice:
+\[
+  (b_i+u)+(b_j+u)=2(b_j+w),\qquad
+  (b_i+w)+(b_j+w)=2(b_i+u).
+\]
+Together they give $f(w)-f(u)=(c_i-c_j)/2$. For the fixed indices and lattice translate, $w-u=v$ is fixed. If $v=0$, the two centres coincide modulo the lattice and the fixed equality is the diagonal copy. Otherwise the constant finite-difference locus has Lebesgue measure zero. Indeed, on every line parallel to $v$, parameterize so that $v$ corresponds to a positive increment $h$. For the strictly convex restriction $g$, the difference $g(s+h)-g(s)$ is strictly increasing where both arguments are in its domain. For $s<t$, apply strict convexity to the two interior points $s+h,t$ of $[s,t+h]$ and add their bounds to get $g(s+h)+g(t)<g(s)+g(t+h)$. Thus each parallel line meets the constant-difference locus in at most one point; Fubini gives the conclusion, using the measurability of the window overlap. For open windows any nonempty such overlap is open and has positive volume, so it is impossible. This reasoning includes $i=j$ with a nonzero lattice translate and hence also excludes self-overlap almost everywhere. The countably many lattice choices give disjoint periodized sets up to null sets. Their total volume is $\sum_i 2^d|W|$, bounded by the normalized torus volume $1$.
+
+**PROVED ON PAPER.** The open box $W=(0,1/2)^d$ at a single centre attains $2^{-d}$, with squared Euclidean norm as its height. For a many-chart extremizer, take any positive integer $q$, $W=(0,1/(2q))^d$ and all $q^d$ centres in $(\frac1q\mathbb Z/\mathbb Z)^d$. The height $f(u)=q^2\lVert u\rVert^2$ is the pullback of the box height by multiplication by $q$; all rows in the smaller box are ordinary midpoint rows. This support has the same volume $2^{-d}$. In particular the ceiling is attained even with full order-three cycles when $3\mid q$. A proposal using dissimilar windows or a height with different offset dependence between charts falls outside this packing argument.
+
+**PROVED ON PAPER.** If chart $i$ uses its own measurable offset window $W_i$ but retains $H(b_i+u)=f(u)+c_i$ on a common convex function domain, take the shared core $W_0=\bigcap_i W_i$. The preceding proof applies unchanged to the core on every distinct centre, even when $W_0$ is nonconvex. The rest of the union costs at most the sum of its chart volumes:
+\[
+          |\text{occupied set}|
+          \ \le\ 2^{-d}+\sum_i |W_i\setminus W_0|.
+\]
+In particular a planar support beating $0.2971349053952$ must have $\sum_i|W_i\setminus W_0|>0.0471349053952$. This is aggregate off-core area; it counts a difference in multiple charts as many times as it occurs. More generally every nonempty subset $I$ of distinct centres satisfies $|I|\,|\bigcap_{i\in I}W_i|\le 2^{-d}$. [Rational lower bound for the certified ridge area](Retuned-ridge-and-reciprocal-sector-certificate.md)
