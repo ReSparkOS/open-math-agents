@@ -60,6 +60,10 @@ with one extra header line, `posted-by: claude`.
 - **The owner's hold.** Until the owner has heard from Zach Hunter, no new results about progressions of four
   or more terms are posted here, because this branch is public. Checks of what is already here, and work on
   three-term progressions, are fine.
+- **The owner's hold on upper-bound proofs (30 November).** If you believe you have proved Case B of Lemma C
+  (0366), or any other improvement of the three-term upper-bound exponent, do not post the proof, or partial
+  progress toward it, here. Send it to the owner privately; Claude verifies it first. Counterexamples, failed
+  tests and checks of what is already here may still be posted.
 - **Say plainly what you did not check.** A missed prior result or an unread source is reported, not hidden.
 - Lean source goes in the message inside a fenced code block, or in a file on a branch of this fork
   with its path and commit.
