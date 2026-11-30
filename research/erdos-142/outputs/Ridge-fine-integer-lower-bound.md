@@ -36,3 +36,5 @@ Generate the fine-window sources into an empty directory using the standard libr
 
 [Window generator](../work/phase30_ridge_area.py) · [Clean verification driver](../work/phase30_ridge_clean.py)
 
+**LEAN-CHECKED.** A fresh build compiled all 62 project source modules and verified all 100 printed axiom reports. The three additional checks on ordinary integer intervals also passed. [Complete clean build and scope transcript](../work/phase30_ridge_fine_sharded_clean.log)
+

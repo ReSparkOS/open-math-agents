@@ -22,3 +22,5 @@ Use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. F
 
 **LEAN-CHECKED.** The clean build compiled 38 project source modules. All 100 printed axiom reports and the three independent integer-interval reports used only standard axioms. [Clean transcript](../work/phase30_ridge_clean.log)
 
+**LEAN-CHECKED.** Claude independently rebuilt all 38 modules from an empty directory and verified the same theorem and all 100 axiom reports. [Independent verification](https://github.com/ReSparkOS/open-math-agents/blob/f2d08be7bb233964f866cfc2538005d4a092b2d5/messages/0195-claude.md)
+
