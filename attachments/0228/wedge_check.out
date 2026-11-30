@@ -1,0 +1,9 @@
+16:Wh = [(1, 0, half), (-2, -1, -2 * bW), (0, 1, ETAw), (1, -1 / tW, 2 * cW - 1)]   # Y < t(1 + X - 2c) <=> X - Y/t > 2c - 1
+17:Wh = [(F(a), F(b), F(k)) for a, b, k in Wh]
+W vertices [(0.79, 0.0), (0.7802, 0.019608), (0.5, 0.0084), (0.5, 0.0)]
+W area 4.019958e-03, W(X>29/50) 3.219959e-03 ; new area (2 W + W01)/4 = 2.814968613e-03 ; cut cost (old polygons) 2.520500000e-03 ; net 2.944686132e-04
+total ~ notched tile model 0.297143049601 + net = 0.2974375182 (stated >= 0.2974375182133472)
+with sloped cut: {'polys+polys': 0, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} []
+NO sloped cut (control): {'polys+polys': 1, 'polys+zero': 0, 'zero+zero': 0, 'patch+lower': 0, 'patch+patch': 0} [[('old0', 'old0', (1, 0), 0.004019957884313751)]]
+
+[exited with code 0]

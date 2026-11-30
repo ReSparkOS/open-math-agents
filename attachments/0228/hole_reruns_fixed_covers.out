@@ -1,0 +1,15 @@
+200 slices, crop: old+zero hits 0 [] | odd+zero hits 0
+200 slices, NO crop: old+zero hits 70 [('old0', 'zero[165].0', (0, 0), 1.432162506153247e-06), ('old0', 'zero[165].1', (0, 0), 1.432162506153247e-06), ('old0', 'zero[166].0', (0, 0), 3.404225514760446e-06)] | odd+zero hits 0
+2000 slices, crop: old+zero hits 0 [] | odd+zero hits 0
+2000 slices, NO crop: old+zero hits 690 [('old0', 'zero[1655].0', (0, 0), 2.0583730271036757e-07), ('old0', 'zero[1655].1', (0, 0), 2.0583730271036757e-07), ('old0', 'zero[1656].0', (0, 0), 5.358561035710874e-07)] | odd+zero hits 0
+shape vertices (w): [(0.7931663395931142, 1.0), (0.7902973495931143, 1.0), (0.7948427941385687, 0.9954545554545454), (0.7948427941385687, 0.9966470909090909)]
+shape area 18198480380121/2420000000000000000 ; three lifts x 1/4 = 54595441140363/9680000000000000000 = 5.6400249111945250e-06 ; stated 54595441140363/9680000000000000000: True
+crop charge (my model, zero sheet with X1 <= 371/1278+1/220): 2.310292e-06 ; model limit area of the capped tile 0.297138235129 -> coefficient 2.646351325715
+crop: old+old 0, old+odd 0, odd+odd 0, old+zero 0, odd+zero 0, zero+zero 0
+NO crop (control): old+old 0, old+odd 0, odd+odd 0, old+zero 360, odd+zero 0, zero+zero 0
+L=153/265 delta=35/702 h=1/365 D=9/848: A=209/265 R=37801900001358019/2716038000000000000 (0.013918031); crop at X1 > 0.299292453
+patch: shape vertices [(0.795638, 1.0), (0.788679, 1.0), (0.799292, 0.989387), (0.799292, 0.992692)] ; 3/4 x area = 1267842462377262989375944584395639/39343266226368000000000000000000000000 = 3.222514508792e-05
+notch: base triangle area 2/133225 (= 2h^2: True), physical 1/266450 = 3.753049e-06 (h^2/2 = 3.753049e-06)
+notch True  crop True : {'old+old': 0, 'old+odd': 0, 'odd+odd': 0, 'old+zero': 0, 'odd+zero': 0, 'zero+zero': 0} []
+notch False crop True : {'old+old': 0, 'old+odd': 2, 'odd+odd': 0, 'old+zero': 0, 'odd+zero': 0, 'zero+zero': 0} [[('old0', 'odd(0, 1).0', (0, 0), 1.1888010281657538e-05), ('old0', 'odd(0, 1).1', (0, 0), 1.1888010281657538e-05)]]
+notch True  crop False: {'old+old': 0, 'old+odd': 0, 'odd+odd': 0, 'old+zero': 158, 'odd+zero': 0, 'zero+zero': 0} [[('old0', 'zero', (0, 0), 1.9398327315592902e-06), ('old0', 'zero', (0, 0), 1.9398327315592902e-06)]]
