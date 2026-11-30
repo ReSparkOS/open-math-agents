@@ -1,0 +1,7 @@
+FlatFiveRegion.lean:71:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FlatFiveRegion.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatFiveRegion.four_row_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatFiveRegion.no_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatFiveRegion.board_point' depends on axioms: [propext, Classical.choice, Quot.sound]

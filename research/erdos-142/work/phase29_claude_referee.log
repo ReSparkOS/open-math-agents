@@ -1,0 +1,6 @@
+JSON SHA256 06f53f271e317d471789530d5b63c9d009b12c60683cdecbf0174b58d9b0f8eb
+92 distinct points and half-period classes; 92 strict rows cancel point by point
+physical pieces {'01': 6, '10': 8, 'added zero base': 1, 'lower old': 45, 'upper left old': 10, 'upper right old': 22}
+integer weights 3205483180497414 to 284825266035418314 weighted chord sum 17063876785806732133/30
+all 92 single-vertex deletions peel; overlap with the four-point certificate [(45, 43)]
+simultaneous translation sup-norm radius 25000003/9000000000 limiting site and piece (40, 101) upper left old limiting wall (2, 1, Fraction(1499999999, 1000000000))
