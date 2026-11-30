@@ -1,0 +1,4 @@
+'TaggedArcCap.quarter_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedArcCap.selected_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedArcCap.cyclic_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedArcCap.cyclic_affine_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
