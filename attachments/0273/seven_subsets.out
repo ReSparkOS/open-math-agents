@@ -1,0 +1,8 @@
+drop equation 0 (0, 2, 2): forms in span 0 ; explicit progression-free realization found True
+drop equation 1 (0, 4, 4): forms in span 0 ; explicit progression-free realization found True
+drop equation 2 (2, 0, 2): forms in span 0 ; explicit progression-free realization found True
+drop equation 3 (3, 2, 5): forms in span 0 ; explicit progression-free realization found True
+drop equation 4 (4, 0, 4): forms in span 0 ; explicit progression-free realization found True
+drop equation 5 (4, 6, 3): forms in span 0 ; explicit progression-free realization found True
+drop equation 6 (6, 4, 3): forms in span 0 ; explicit progression-free realization found True
+drop equation 7 (6, 6, 5): forms in span 0 ; explicit progression-free realization found True

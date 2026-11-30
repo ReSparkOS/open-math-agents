@@ -1,0 +1,4 @@
+closure of IsolatedUnitCurvature: 1 local modules
+IsolatedUnitCurvature        74a0fc45845794fa    6.1s  ok
+    'IsolatedUnitCurvature.small_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 1 MODULES BUILT [6s]
