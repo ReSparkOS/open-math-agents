@@ -1,0 +1,7 @@
+p=3 full ensemble: 11664 objects, E0=2, per-compatible-physical-pair rate=4/27, window (coarse potential, mean integer edges)=[(18, '8/3'), (3, '4/9'), (0, '0'), (4, '16/27')]
+  total edge-count histogram: [(0, 361), (1, 1672), (2, 3266), (3, 3460), (4, 2105), (5, 700), (6, 100)] minimum gain on nonempty objects: 2 guarantee: 2
+p=5 local experiment: 50 high-digit/carry patterns, each checked across 250 equiprobable assignments; hit fraction 4/125, E0=3
+p=7 local experiment: 98 high-digit/carry patterns, each checked across 686 equiprobable assignments; hit fraction 27/686, E0=3
+p=7 seeded realization: X=[0, 8, 10, 28, 35, 36, 38, 43, 45], Y=[8, 11, 18, 23, 30, 32, 36, 43, 44], Z=[21, 22, 28, 36, 38, 64, 66, 73, 91]
+  coarse E0=3, full edges=9, best class edges=4, occupied gain=4, guaranteed >=3
+  2365416 skew windows with K meeting I+J; 489777 with coarse potential; largest |observed-ensemble mean|=1977/686; (step,a,lenI,b,lenJ,c,lenK,observed,potential)=(7, 36, 2, 23, 2, 66, 2, 3, 3)

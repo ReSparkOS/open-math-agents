@@ -1,0 +1,4 @@
+Raw moments: 147 relation/window pairs at p=3,5,7; 21 exact line extremizers.
+p=5, |W|=25, |R|=3, step=1, |K|=all: 100 placements, 400 lift assignments, 40 two-sided placements; raw mean/variance 3,0; lifted mean/variance 3/2,17/20
+p=7, |W|=42, |R|=5, step=-2, |K|=all: 294 placements, 2352 lift assignments, 112 two-sided placements; raw mean/variance 30/7,52/49; lifted mean/variance 15/7,463/294
+p=7, |W|=10, |R|=5, step=-2, |K|=4: 294 placements, 2352 lift assignments, 0 two-sided placements; raw mean/variance 50/49,1910/2401; lifted mean/variance 25/49,1286/2401
