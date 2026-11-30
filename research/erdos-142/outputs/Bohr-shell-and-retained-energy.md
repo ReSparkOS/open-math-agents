@@ -16,6 +16,8 @@ Lemma 16 has an elementary direct strengthening at this specific point. For none
 
 ## The two retained energies
 
+**Published narrowing result.** Raghavan explicitly attributes the wider-radius narrowing estimate used in his Lemma A.8 to Schoen's Lemma 12. The averaging calculation above audits its use in the older proofs. [Raghavan, Appendix A](https://arxiv.org/html/2603.27045v3#A1) · [Schoen, *On convex equations*](https://arxiv.org/abs/2310.09584)
+
 **PROVED ON PAPER.** With uniform probability normalization, put μ_X=1_X/μ(X), F=(μ_A₁∘μ_A₂)∗(μ_A∘μ_A), and
 
     M* = μ(B) Σχ |F̂(χ)|,      Mᵢ = μ(B) ⟨μ_Aᵢ∘μ_Aᵢ, μ_A∘μ_A⟩.
