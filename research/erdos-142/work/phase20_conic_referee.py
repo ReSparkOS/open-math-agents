@@ -76,7 +76,7 @@ def check_norm_bound():
                          for y in range(-isqrt(600//d),isqrt(600//d)+1))
         for m in range(1,601):
             divisors = sum(m % k == 0 for k in range(1,isqrt(m)+1))*2-(isqrt(m)**2==m)
-            assert counts[m] <= 8*divisors
+            assert counts[m] <= 4*divisors
     print("Norm multiplicity upper bound passed at 42,000 positive (d,M) pairs.")
 
 

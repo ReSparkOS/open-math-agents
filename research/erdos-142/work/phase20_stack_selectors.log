@@ -1,0 +1,11 @@
+Z/2: verified all 4 ordered selector pairs
+Z/4: verified all 16 ordered selector pairs
+Z/8: verified all 256 ordered selector pairs
+Z/16: verified all 65536 ordered selector pairs
+Z/32: verified 100 deterministic samples
+Z/64: verified 100 deterministic samples
+Z/128: verified 100 deterministic samples
+Z/256: verified 100 deterministic samples
+Z/512: verified 100 deterministic samples
+Z/1024: verified 100 deterministic samples
+0.31933 < 2 theta^(3/2) < 0.31934 for the shifted planar theta

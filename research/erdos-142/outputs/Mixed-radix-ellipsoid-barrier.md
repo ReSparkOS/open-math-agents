@@ -37,7 +37,7 @@ For \(U=\Delta y+2ae-bd\), \(V=2ax+by+d\), and \(n=(2ae-bd)^2+\Delta(d^2-4af)\),
 \[
  U^2+\Delta V^2=n,\qquad 0<n\le34H^4.
 \]
-A zero value would give at most one point. Extract the square part of \(\Delta\) and absorb it into \(V\). It suffices to show that \(X^2+qY^2=n\) has at most \(8\tau(n)\) integer solutions for any squarefree \(q\ge1\).
+A zero value would give at most one point. Extract the square part of \(\Delta\) and absorb it into \(V\). It suffices to show that \(X^2+qY^2=n\) has at most \(4\tau(n)\) integer solutions for any squarefree \(q\ge1\).
 
 First count primitive solutions for a positive right-hand side \(s>1\). Then \(Y\) is invertible modulo \(s\), since a prime divisor of both would also divide \(X\). The residue \(r=X/Y\bmod s\) satisfies \(r^2\equiv-q\bmod s\). There are at most \(2\cdot2^{\omega(s)}\) choices: for an odd prime power coprime to \(q\) there are at most two roots; for a power of two coprime to \(q\) there are at most four. At a prime dividing \(q\), its first power has one root and higher powers have none by squarefreeness. Combine by the Chinese remainder theorem.
 
@@ -45,7 +45,7 @@ For two solutions in one residue class, their determinant \(XY'-X'Y\) is divisib
 \[
  (XX'+qYY')^2+q(XY'-X'Y)^2=s^2 .
 \]
-For \(q>1\) the determinant vanishes, leaving at most a point and its antipode. For \(q=1\) a nonzero determinant forces orthogonality, leaving at most four points including the antipodes. For \(s=1\) the same bound of four points follows directly. Grouping all solutions by their coordinate gcd \(g\), we obtain the stated bound from
+For \(q>1\) the determinant vanishes, leaving at most a point and its antipode. For \(q=1\) a nonzero determinant forces orthogonality, leaving at most four points including the antipodes. When \(q=1\) the congruence has no roots modulo four, so in that case there are at most \(2^{\omega(s)}\) residue classes. Thus both cases give at most \(4\cdot2^{\omega(s)}\) primitive solutions. For \(s=1\) the same bound of four points follows directly. Grouping all solutions by their coordinate gcd \(g\), we obtain the stated bound from
 \[
  \sum_{g^2\mid n}2^{\omega(n/g^2)}=\tau(n).
 \]
@@ -72,11 +72,11 @@ Putting the losses together and applying arithmetic-geometric mean yields
 \]
 This proves the assertion.
 
-**Consequence for the current construction.** An exact ellipsoid reaching the [shifted coefficient](ShiftedCutHeadline.lean) in a full digit box must have \(\log_2\kappa\ge(2\sqrt2-2.656742-o(1))\sqrt L\), or distribute its mass across a corresponding number of levels. The [modular tile argument](ShiftedCutTile.lean) permits carries and uses a piecewise height. The theorem above leaves such heights, thick shells cut by additional constraints, and the unrestricted integer extremal problem open.
+**Consequence for the current construction.** An exact ellipsoid reaching the [shifted coefficient](ShiftedCutHeadline.lean) in a full digit box must have \(\log_2\kappa\ge(2\sqrt2-2.656742-o(1))\sqrt L\), or distribute its mass across a corresponding number of levels. The [modular tile argument](ShiftedCutTile.lean) permits carries and uses a piecewise height. The penalty for collisions is necessary even for the size of a level: every vertex of a binary digit cube lies on the sphere centered at its all-halves vector, and its positional image fills the entire interval. The theorem above leaves such heights, thick shells cut by additional constraints, and the unrestricted integer extremal problem open.
 
 ## Verification
 
 **LEAN-CHECKED.** The square-completion identity, coordinate injection, determinant obstruction and final optimization are formalized in [MixedRadixConic.lean](MixedRadixConic.lean). The uniform lattice count, digit-product estimate and asymptotic theorem above are paper proofs.
 
-**COMPUTED.** An exact [referee](../work/phase20_conic_referee.py) recovers every ellipse containing five or more points on the squares of sides 4, 5 and 6. On each square the largest intersection has eight points. The script also checks the norm bound at 42,000 pairs of positive parameters. Run it with the three arguments `4 5 6`. [Transcript](../work/phase20_conic_referee.log)
+**COMPUTED.** An exact [referee](../work/phase20_conic_referee.py) recovers every ellipse containing five or more points on the squares of sides 4, 5 and 6. On each square the largest intersection has eight points. An [independent enumeration](../work/phase20_conic_pencil_referee.py) through four-point conic pencils recovered every entry of the histogram. [Independent transcript](../work/phase20_conic_pencil_referee.log) The script also checks the norm bound at 42,000 pairs of positive parameters. Run it with the three arguments `4 5 6`. [Transcript](../work/phase20_conic_referee.log)
 

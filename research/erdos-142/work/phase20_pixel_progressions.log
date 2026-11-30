@@ -1,0 +1,8 @@
+m=3, denominator=1296, minima by cardinality 0..9:
+[0, 4, 14, 48, 100, 212, 360, 604, 908, 1296]
+First minimizing masks (row major, low bit at origin):
+['0x0', '0x1', '0xa', '0xb', '0x1b', '0x1f', '0x3f', '0x7f', '0xff', '0x1ff']
+m=4, denominator=4096, minima by cardinality 0..16:
+[0, 4, 8, 26, 64, 116, 192, 320, 480, 676, 960, 1284, 1664, 2172, 2736, 3372, 4096]
+First minimizing masks (row major, low bit at origin):
+['0x0', '0x1', '0x14', '0x128', '0x33', '0x156', '0x356', '0x376', '0x377', '0x777', '0x77f', '0x7ff', '0xfff', '0x1fff', '0x3fff', '0x7fff', '0xffff']
