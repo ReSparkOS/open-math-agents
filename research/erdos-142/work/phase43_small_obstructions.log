@@ -1,0 +1,6 @@
+six sorted tables: each has 10 constant and 2 injective maps from P
+k=2 direct integer enumeration: 100 genuine rows, 44 labeled embeddings, 22 copies
+k=1 copies=1 optimal orbit-symmetric induced retention=3/5
+k=2 copies=22 optimal orbit-symmetric induced retention=12/25
+k=3 copies=364 optimal orbit-symmetric induced retention=54/125
+k=4 copies=5368 optimal orbit-symmetric induced retention=216/625

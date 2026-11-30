@@ -1,0 +1,5 @@
+k=1, genuine rows=10, occupied norm triples=10, largest triple=(0, 1, 1), rows=1, layer sizes=[1, 1, 1]
+k=2, genuine rows=100, occupied norm triples=55, largest triple=(0, 17, 17), rows=2, layer sizes=[1, 2, 2]
+k=3, genuine rows=1000, occupied norm triples=218, largest triple=(17, 17, 42), rows=12, layer sizes=[6, 6, 6]
+three cyclic blocks: layer sizes 3/2/2, base rows=3, balanced size=12, rows=27
+all 100 full-word multiplicities match the transition product

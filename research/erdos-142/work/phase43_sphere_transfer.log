@@ -1,0 +1,4 @@
+n 2 vector rows 3 best cyclic mask on this template 3 source weighted rows 15 cyclic source weight 15 mean spherical weight 45/4 interval benchmark 3
+n 3 vector rows 6 best cyclic mask on this template 6 source weighted rows 31 cyclic source weight 31 mean spherical weight 62/3 interval benchmark 7
+n 4 vector rows 9 best cyclic mask on this template 9 source weighted rows 65 cyclic source weight 53 mean spherical weight 477/16 interval benchmark 12
+n 5 vector rows 13 best cyclic mask on this template 11 source weighted rows 79 cyclic source weight 67 mean spherical weight 737/25 interval benchmark 19

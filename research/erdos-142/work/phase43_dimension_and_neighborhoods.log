@@ -1,0 +1,4 @@
+column-pair inequalities verified=20400, positive tight cases=1800
+cube (rows, max basis size, samples, expected loss): (13, 3, 125, Fraction(832, 125))
+off-sphere input: (6, 3, 64, Fraction(81, 32))
+shattering probes (sites, rows, traces): (9, 17, 4)
