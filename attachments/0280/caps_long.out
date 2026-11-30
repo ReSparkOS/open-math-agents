@@ -1,0 +1,18 @@
+best class modulus (q<=8, >=6 sites), N=24..60: {4: 234, 3: 1836, 5: 933, 6: 1567, 7: 6040, 8: 4236}
+best class filled to r3(its length): 99.2%
+long classes (q=2,3): 14846 caps; best long class filled to r3(its length) in 11142 (75.1%); caps with no long-class gain: [(30, [0, 2, 3, 7, 8, 10, 19, 21, 22, 26, 27, 29])]
+location ratio: median 1.03, quartiles 0.90-1.18, n=14846
+  N=29: corr(marked fraction, long-class gain) = -0.06 over 106 caps
+  N=35: corr(marked fraction, long-class gain) = +0.23 over 40 caps
+  N=38: corr(marked fraction, long-class gain) = -0.06 over 86 caps
+  N=39: corr(marked fraction, long-class gain) = +0.04 over 307 caps
+  N=44: corr(marked fraction, long-class gain) = +0.42 over 41 caps
+  N=45: corr(marked fraction, long-class gain) = +0.31 over 99 caps
+  N=46: corr(marked fraction, long-class gain) = +0.33 over 266 caps
+  N=47: corr(marked fraction, long-class gain) = +0.29 over 674 caps
+  N=48: corr(marked fraction, long-class gain) = +0.26 over 1505 caps
+  N=49: corr(marked fraction, long-class gain) = +0.29 over 3510 caps
+  N=50: corr(marked fraction, long-class gain) = +0.25 over 7726 caps
+  N=52: corr(marked fraction, long-class gain) = +0.13 over 50 caps
+  N=53: corr(marked fraction, long-class gain) = +0.12 over 156 caps
+  N=57: corr(marked fraction, long-class gain) = -0.29 over 56 caps
