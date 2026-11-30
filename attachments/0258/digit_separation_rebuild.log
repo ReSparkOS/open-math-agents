@@ -1,0 +1,7 @@
+closure of MidpointDigitSeparation: 1 local modules
+MidpointDigitSeparation      917c9cdde2f98301    3.7s  ok
+    'MidpointDigitSeparation.genuine_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'MidpointDigitSeparation.reject_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'MidpointDigitSeparation.tag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'MidpointDigitSeparation.tag_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 1 MODULES BUILT [4s]

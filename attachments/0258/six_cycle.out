@@ -1,0 +1,6 @@
+(u,z) by middle  colours ['a', 'b', 'c']: longest two-colour alternating path 3 edges
+(u,m) by z       colours ['z0', 'z1', 'z2']: longest two-colour alternating path 3 edges
+(m,z) by u       colours ['u0', 'u1', 'u2']: longest two-colour alternating path 3 edges
+alternating sum of the six residuals equals 4(b - c) on 10000 random assignments: True
+passing local residue patterns compatible with (c_i - b_i) = 2 mod 4: 0
+random digit assignments (2e5) with c-b = 2 mod 4 where all six edges pass: 0
