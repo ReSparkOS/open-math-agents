@@ -1,0 +1,59 @@
+through axial size 2 checked 27938 valid 0 orbits 0 images 0
+through axial size 3 checked 724386 valid 39 orbits 16 images 16
+through axial size 4 checked 2971692 valid 246 orbits 89 images 89
+Wrote 89 full affine orbit representatives
+PASS: 89 affine orbits, 117265386 independent tails, 5460 admissible normalized masks, 8742384 distinct labeled size-19 masks, 2670 rejected representative extensions to size 20
+catalogue 8742384 highZero 217728
+disjoint pairs with 1 exposed shifts: 50
+First-two tests 682795008 passing 2307 distinct first masks 1740; NO 57-POINT SET
+representatives 89 disjoint partners 50 unique cross-layer hole in every pair is 0
+anchored searches 3136 first-two passes 2307 distinct first layers 1740 distinct layer triples 2307 admissible triples 0
+all disjoint pairs and candidate triples match the comparison files with multiplicity
+representatives 1 distinct pairs 1383
+representatives 5 distinct pairs 5481
+representatives 10 distinct pairs 10369
+representatives 15 distinct pairs 13815
+representatives 20 distinct pairs 19368
+representatives 25 distinct pairs 23360
+representatives 30 distinct pairs 29047
+representatives 35 distinct pairs 34246
+representatives 40 distinct pairs 40571
+representatives 45 distinct pairs 46014
+representatives 50 distinct pairs 51992
+representatives 55 distinct pairs 55879
+representatives 60 distinct pairs 59300
+representatives 65 distinct pairs 63945
+representatives 70 distinct pairs 68070
+representatives 75 distinct pairs 72500
+representatives 80 distinct pairs 76510
+representatives 85 distinct pairs 80379
+representatives 89 distinct pairs 84268
+a18266223e37eedb48c2821b454c4e6a09d4ee8069d638d7282000b7300342d3  -
+unique partners 84268 affine deficient-mask groups 11486 anchored 19-masks 217728 preparation seconds 0.288248
+groups 500 large 369014 small 142579 elapsed 1.48992
+groups 1000 large 708523 small 299049 elapsed 2.54965
+groups 1500 large 1118125 small 461090 elapsed 3.48586
+groups 2000 large 1570433 small 662389 elapsed 4.39407
+groups 2500 large 1963227 small 831852 elapsed 5.23877
+groups 3000 large 2403015 small 994774 elapsed 6.05443
+groups 3500 large 2771033 small 1140567 elapsed 6.81578
+groups 4000 large 3111181 small 1274319 elapsed 7.49669
+groups 4500 large 3646960 small 1495595 elapsed 8.25107
+groups 5000 large 4015716 small 1642388 elapsed 8.96196
+groups 5500 large 4307718 small 1755283 elapsed 9.66067
+groups 6000 large 4734553 small 1925904 elapsed 10.3408
+groups 6500 large 5152456 small 2075213 elapsed 10.9711
+groups 7000 large 5549454 small 2209674 elapsed 11.7201
+groups 7500 large 5871337 small 2343642 elapsed 12.4055
+groups 8000 large 6280486 small 2480904 elapsed 13.0395
+groups 8500 large 6678578 small 2619401 elapsed 13.734
+groups 9000 large 7062800 small 2761986 elapsed 14.4788
+groups 9500 large 7501073 small 2912501 elapsed 15.1409
+groups 10000 large 7930308 small 3054492 elapsed 15.7685
+groups 10500 large 8475145 small 3224849 elapsed 16.5329
+groups 11000 large 8911084 small 3362971 elapsed 17.1969
+all groups 11486 large 9335721 small 3492046 admissible 0 total seconds 17.8405
+opposite pairs 50 second-removal contexts 3136 distinct short domains 2450 short masks across domains 622059 full candidates with multiplicity 794723 admissible 0
+(0, 0, 1, 1, 1, 1, 1, 1, 2) lines of types 19/18/18 and 19/19/17: 6 1 labelings: 36
+(0, 1, 1, 1, 1, 1, 1, 1, 1) lines of types 19/18/18 and 19/19/17: 4 0 labelings: 9
+unrestricted area bound 163/441 gap over 7/24 275/3528

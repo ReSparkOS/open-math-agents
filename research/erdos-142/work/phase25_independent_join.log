@@ -1,0 +1,24 @@
+unique partners 84268 affine deficient-mask groups 11486 anchored 19-masks 217728 preparation seconds 0.243963
+groups 500 large 369014 small 142579 elapsed 1.46576
+groups 1000 large 708523 small 299049 elapsed 2.50518
+groups 1500 large 1118125 small 461090 elapsed 3.44654
+groups 2000 large 1570433 small 662389 elapsed 4.35969
+groups 2500 large 1963227 small 831852 elapsed 5.19151
+groups 3000 large 2403015 small 994774 elapsed 6.02166
+groups 3500 large 2771033 small 1140567 elapsed 6.7816
+groups 4000 large 3111181 small 1274319 elapsed 7.45671
+groups 4500 large 3646960 small 1495595 elapsed 8.20916
+groups 5000 large 4015716 small 1642388 elapsed 8.92405
+groups 5500 large 4307718 small 1755283 elapsed 9.62672
+groups 6000 large 4734553 small 1925904 elapsed 10.2912
+groups 6500 large 5152456 small 2075213 elapsed 10.9266
+groups 7000 large 5549454 small 2209674 elapsed 11.6735
+groups 7500 large 5871337 small 2343642 elapsed 12.3513
+groups 8000 large 6280486 small 2480904 elapsed 12.9932
+groups 8500 large 6678578 small 2619401 elapsed 13.7003
+groups 9000 large 7062800 small 2761986 elapsed 14.529
+groups 9500 large 7501073 small 2912501 elapsed 15.2848
+groups 10000 large 7930308 small 3054492 elapsed 15.9684
+groups 10500 large 8475145 small 3224849 elapsed 16.7984
+groups 11000 large 8911084 small 3362971 elapsed 17.5081
+all groups 11486 large 9335721 small 3492046 admissible 0 total seconds 18.2139

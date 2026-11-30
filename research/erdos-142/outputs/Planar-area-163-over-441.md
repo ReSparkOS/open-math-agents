@@ -10,6 +10,8 @@ The height may be unbounded and need not be measurable. The quantitative EHPS mi
 
 ## The three-layer bound of 55
 
+**COMPUTED.** A later independent referee regenerated the partner list from the seven-by-seven catalogue and checked the short-first-layer search with a separate program. All three candidate counts in this note were reproduced with zero accepted. [Independent 56-point exclusion, code and full run](Independent-56-point-exclusion.md)
+
 **PROVED ON PAPER.** Write $H=(\mathbb Z/7)^2$ and $G=H\times\mathbb Z/3$. Within a finite set, call a point *exposed* if it is the midpoint of no two distinct remaining points. A highest point must be exposed. Conversely, if deleting exposed points empties the set in $L$ rounds, give a point deleted in round $r$ height $3^{L-r}$, counting rounds from 1. Every strict midpoint row has an endpoint removed before its middle, so these heights satisfy every row. A nonempty remainder certifies infeasibility by taking a highest point in it.
 
 **COMPUTED.** Every admissible subset of $H$ has at most 19 points. The 19-point sets have 89 types up to affine automorphisms, giving 8,742,384 labeled masks. Exactly 217,728 labeled masks contain an exposed origin. The earlier 57-point exclusion for $G$ forced three 19-point layers and rejected all 2,307 triples surviving its first two removals. An independent search regenerated both its 50 opposite pairs and its 2,307 triples, with multiplicities. [Seven-square bound and size-20 audit](Torus-height-and-slices.md#the-sharper-seven-by-seven-section) · [57-point proof and catalogue checks](https://github.com/ReSparkOS/open-math-agents/blob/b675a625b4db337cd9b729c6d655af134a189176/research/erdos-142/outputs/Three-layer-planar-upper-bound.md)
