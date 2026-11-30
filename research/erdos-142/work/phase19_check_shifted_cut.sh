@@ -27,4 +27,4 @@ version_text=$("$bin" --version)
 [[ $version_text = *'version 4.33.1,'* ]] || { echo "$version_text" >&2; exit 1; }
 deps=$(lake env printenv LEAN_PATH)
 printf '%s\nMathlib %s\n' "$version_text" "$version"
-python3 -u "$here/phase19_shifted_audit.py" "$here/../outputs" "$BUILD" "$bin" "$deps"
+python3 -u "$here/${1:-phase19_shifted_audit.py}" "$here/../outputs" "$BUILD" "$bin" "$deps"

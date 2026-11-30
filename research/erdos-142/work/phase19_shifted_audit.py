@@ -128,24 +128,25 @@ def build_roots(roots):
     return graph
 
 
-graph = build_roots([headline])
-if set(compiled) != set(graph):
-    raise ValueError("extraneous local modules outside the final import closure")
-expected_names = {"ShiftedCutHeadline.shifted_cut_integer_bound",
-                  "ShiftedCutHeadline.explicit_integer_lower_bound"}
-if set(axiom_reports[headline]) != expected_names:
-    raise ValueError("missing headline axiom report")
-for name, axioms in axiom_reports[headline].items():
-    print(f"headline theorem {name}: {', '.join(sorted(axioms))}")
-print(f"Clean transitive closure: {len(graph)} source modules; "
-      f"{sum(map(len, axiom_reports.values()))} printed axiom checks.")
-scope = Path(__file__).with_name("phase19_audit_claim.lean").read_bytes()
-reports = compile_module("ShiftedCutAudit", scope)
-expected_scope = {"ShiftedCutAudit.exact_claim", "ShiftedCutAudit.explicit_claim",
-                  "ShiftedCutAudit.explicit_sets", "ShiftedCutAudit.explicit_sets_one_to_N"}
-if set(reports) != expected_scope:
-    raise ValueError("missing independent type or extremal-set check")
-for name, axioms in reports.items():
-    print(f"scope theorem {name}: {', '.join(sorted(axioms))}")
-print("Scope verified: every positive asymptotic error; unconditional rounded constant; "
-      "actual subsets of both {0,...,N-1} and {1,...,N} satisfying the ordinary midpoint equation.")
+if __name__ == "__main__":
+    graph = build_roots([headline])
+    if set(compiled) != set(graph):
+        raise ValueError("extraneous local modules outside the final import closure")
+    expected_names = {"ShiftedCutHeadline.shifted_cut_integer_bound",
+                      "ShiftedCutHeadline.explicit_integer_lower_bound"}
+    if set(axiom_reports[headline]) != expected_names:
+        raise ValueError("missing headline axiom report")
+    for name, axioms in axiom_reports[headline].items():
+        print(f"headline theorem {name}: {', '.join(sorted(axioms))}")
+    print(f"Clean transitive closure: {len(graph)} source modules; "
+          f"{sum(map(len, axiom_reports.values()))} printed axiom checks.")
+    scope = Path(__file__).with_name("phase19_audit_claim.lean").read_bytes()
+    reports = compile_module("ShiftedCutAudit", scope)
+    expected_scope = {"ShiftedCutAudit.exact_claim", "ShiftedCutAudit.explicit_claim",
+                      "ShiftedCutAudit.explicit_sets", "ShiftedCutAudit.explicit_sets_one_to_N"}
+    if set(reports) != expected_scope:
+        raise ValueError("missing independent type or extremal-set check")
+    for name, axioms in reports.items():
+        print(f"scope theorem {name}: {', '.join(sorted(axioms))}")
+    print("Scope verified: every positive asymptotic error; unconditional rounded constant; "
+          "actual subsets of both {0,...,N-1} and {1,...,N} satisfying the ordinary midpoint equation.")

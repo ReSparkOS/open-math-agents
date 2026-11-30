@@ -1,0 +1,30 @@
+base 6, occupied 3
+unrestricted minima: 1 8/9 4/3
+strict two-drop paths with specified origin: 0
+smallest final ratio on a two-drop path: none
+smallest final ratio from an unrestricted initial minimizer: none
+base 6, occupied 4
+unrestricted minima: 15/16 3/4 3/4
+strict two-drop paths with specified origin: 0
+smallest final ratio on a two-drop path: none
+smallest final ratio from an unrestricted initial minimizer: none
+base 6, occupied 5
+unrestricted minima: 123/125 108/125 96/125
+strict two-drop paths with specified origin: 40
+smallest final ratio on a two-drop path: 123/125 -> 108/125 -> 96/125; masks 0x1f, 0x607, 0x406201
+smallest final ratio from an unrestricted initial minimizer: 123/125 -> 108/125 -> 96/125; masks 0x1f, 0x607, 0x406201
+base 8, occupied 4
+unrestricted minima: 7/8 3/4 1
+strict two-drop paths with specified origin: 0
+smallest final ratio on a two-drop path: none
+smallest final ratio from an unrestricted initial minimizer: none
+base 8, occupied 5
+unrestricted minima: 116/125 104/125 16/25
+strict two-drop paths with specified origin: 120
+smallest final ratio on a two-drop path: 24/25 -> 104/125 -> 96/125; masks 0x37, 0x3403, 0x20021401
+smallest final ratio from an unrestricted initial minimizer: 116/125 -> 112/125 -> 96/125; masks 0x1f, 0x140b, 0x140a0001
+base 8, occupied 6
+unrestricted minima: 26/27 20/27 2/3
+strict two-drop paths with specified origin: 570
+smallest final ratio on a two-drop path: 26/27 -> 8/9 -> 20/27; masks 0x3f, 0x340b, 0x200a1401
+smallest final ratio from an unrestricted initial minimizer: 26/27 -> 8/9 -> 20/27; masks 0x3f, 0x340b, 0x200a1401

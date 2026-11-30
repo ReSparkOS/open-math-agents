@@ -1,0 +1,9 @@
+M=16, base cap 8, 3 translates, q=128, exact Haar mass 1/524288
+M=32, base cap 12, 5 translates, q=256, exact Haar mass 1/4194304
+M=64, base cap 16, 7 translates, q=512, exact Haar mass 1/33554432
+m=8, mask=0x4b, all-refinements test ('varying', 0, 3)
+m=16, mask=0x14a, all-refinements test ('varying', 1, 6)
+m=24, mask=0x406201, all-refinements test ('varying', 9, 14)
+m=8, mask=0x7, all-refinements test ('positive semidefinite',)
+full four-selector, grid 16, normalized mass 3/4
+full four-selector, grid 40, normalized mass 3/5

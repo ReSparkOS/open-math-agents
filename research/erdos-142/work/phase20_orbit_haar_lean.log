@@ -1,0 +1,4 @@
+'OrbitHaarDeletion.row_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitHaarDeletion.circle_alteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitHaarDeletion.card_indices_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitHaarDeletion.four_card_indices_le' depends on axioms: [propext, Classical.choice, Quot.sound]

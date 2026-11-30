@@ -4,7 +4,7 @@
 \[
  \Lambda(U)=\int_{\mathbb T^2}1_U(y-t)1_U(y)1_U(y+t)\,dy\,dt .
 \]
-For \(N\ge1\) put \(P_N=\lfloor(N-1)^2/4\rfloor\), the number of increasing three-term progressions in \(\{0,\ldots,N-1\}\). The following two-sided comparison holds for every \(N\):
+For \(N\ge1\) put \(P_N=\lfloor(N-1)^2/4\rfloor\), the number of increasing three-term progressions in \(\{0,\ldots,N-1\}\). The following LEAN-CHECKED two-sided comparison holds for every \(N\):
 \[
  \frac{31}{128}r_3(N)\ \le\
  \sup_{U\subseteq\mathbb T}\{N\mu-P_N\Lambda(U)\}\ \le\ r_3(N).
@@ -30,7 +30,7 @@ Then \(\mu=r/(4N)\). Independently uniform endpoints \(X,Z\) and one of their tw
 \[
  \Lambda(U)=\frac{r}{2(4N)^2}=\frac{r}{32N^2}.
 \]
-Substituting \(P_N\le N^2/4\) proves the lower inequality. This representation starts from an integer cap. **LEAN-CHECKED.** The integer deletion inequality, four inverse-doubling branch count for the marked cells, and factor 31/128 for an extremal integer set have been machine checked. The analytic identification of the finite count with Haar measure is derived above. [Deletion theorem](OrbitDeletion.lean) · [Marked-cell theorem](ProgressionMassWitness.lean)
+Substituting \(P_N\le N^2/4\) proves the lower inequality. This representation starts from an integer cap. **LEAN-CHECKED.** The integer deletion inequality, four inverse-doubling branch count for the marked cells, and factor 31/128 for an extremal integer set have been machine checked. The independent Haar proof integrates the interval wedges and checks that the two circle conventions have equal mass. The 19-source clean build tests the literal supremum and the row count independently. [Full variational theorem](CircleMassVariational.lean) · [Haar calculation](ArcMidpointMass.lean) · [Clean transcript](../work/phase20_circle_scope_clean.log) [Deletion theorem](OrbitDeletion.lean) · [Marked-cell theorem](ProgressionMassWitness.lean)
 
 ## An equivalent square-root target
 

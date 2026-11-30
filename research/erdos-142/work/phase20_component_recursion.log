@@ -1,0 +1,8 @@
+j=0 side=24 k=5 endpoint=center=16 unique unordered cross row=(9,0,14) R=96/125
+j=1 side=96 k=10 endpoint=center=30 unique unordered cross row=(18,0,77) R=18/25
+j=2 side=384 k=20 endpoint=center=58 unique unordered cross row=(36,0,347) R=87/125
+j=3 side=1536 k=40 endpoint=center=114 unique unordered cross row=(72,0,1463) R=171/250
+j=4 side=6144 k=80 endpoint=center=226 unique unordered cross row=(144,0,5999) R=339/500
+j=5 side=24576 k=160 endpoint=center=450 unique unordered cross row=(288,0,24287) R=27/40
+j=6 side=98304 k=320 endpoint=center=898 unique unordered cross row=(576,0,97727) R=1347/2000
+j=7 side=393216 k=640 endpoint=center=1794 unique unordered cross row=(1152,0,392063) R=2691/4000

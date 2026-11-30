@@ -1,0 +1,2 @@
+'CircleMassVariational.exists_lower_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMassVariational.capacity_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
