@@ -14,5 +14,7 @@
 
 **COMPUTED.** The [new short-first-layer checker](../work/phase25_short_referee.cpp) takes the independently checked 50 opposite pairs. It covers 3,136 second-removal choices, which lead to 2,450 distinct short-layer domains. For each candidate it tests peeling using reflected endpoints and single-site removals. The recorded count of 794,723 includes the multiplicity induced by the second-removal choice.
 
+**LEAN-CHECKED.** Given the two finite capacities (19 on the seven-by-seven plane, 55 on three layers), the [formal bridge](PlanarLayerDeficit.lean) proves the (163/441) Haar-area bound for an arbitrary measurable planar subset carrying a strict real midpoint height. Lean checks the nine layer counts, the actual grid homomorphism and averaging over translations. [Pinned build and axiom reports](../work/phase25_planar_layer_lean.log)
+
 **Scope.** These are separate implementations of the finite cases in a computer-assisted proof. They share the mathematical reduction and the independently validated seven-by-seven catalogue. The exhaustive finite searches are implemented in C++. From the research directory run `bash work/phase25_referee_163.sh` with a C++17 compiler supporting OpenMP, Python 3 and standard GNU utilities.
 

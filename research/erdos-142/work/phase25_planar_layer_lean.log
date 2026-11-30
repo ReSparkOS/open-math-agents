@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'PlanarSectionAverage.translated_section_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSectionAverage.finite_height_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSectionAverage.planar_area_le_eight_over_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLayerDeficit.nine_layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLayerDeficit.grid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLayerDeficit.planar_area_le_163_over_441' depends on axioms: [propext, Classical.choice, Quot.sound]
