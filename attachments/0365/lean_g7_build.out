@@ -1,0 +1,3 @@
+ℹ [3468/3468] Replayed G7GateAdmissible
+info: G7GateAdmissible.lean:49:0: 'G7GateAdmissible.gate_block_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3468 jobs).

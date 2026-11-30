@@ -1,0 +1,10 @@
+p=5: largest peelable subset of (Z/5)^2 has 10 points
+example: (0,0) (0,1) (0,2) (1,0) (1,1) (1,2) (2,0) (2,1) (2,3) (3,2)
+peelable sets containing 0, by size: 1:1 2:24 3:276 4:2000 5:10020 6:35520 7:86800 8:134880 9:112860 10:35200
+
+real	0m0.181s
+user	0m0.170s
+sys	0m0.004s
+p=3: largest peelable subset of (Z/3)^2 has 4 points
+example: (0,0) (0,1) (1,0) (1,1)
+peelable sets containing 0, by size: 1:1 2:8 3:24 4:24

@@ -1,0 +1,19 @@
+sqrt(theta_W) = 0.546741026965768959020179983523934342215
+theta_1 = 0.294314614066659968616988375718009600626  sqrt(theta_1) = 0.5425077087624285257488831097330641849266
+sqrt(7/24) = 0.5400617248673216859138306196739997214754
+2 sqrt(log2(1/theta_W)) = 2.639803715007500984319252551716644167374
+odd primes checked: 2261 up to 19997
+b-1 < p^2 theta_W <= b <= p^2 failures: []
+sqrt(b_p)/p >= sqrt(theta_W) failures: []
+'b_p > ceil(7p^2/24) iff p>=11' failures: []
+sqrt(b_p)/p < J(p) (Ellenberg-Gijswijt) failures among first 100 primes: []
+p=3: b_p=3, EHPS ceil(7p^2/24)=3, sqrt(b_p)/p=0.57735, J(p)=0.918368
+p=5: b_p=8, EHPS ceil(7p^2/24)=8, sqrt(b_p)/p=0.565685, J(p)=0.892316
+p=7: b_p=15, EHPS ceil(7p^2/24)=15, sqrt(b_p)/p=0.553283, J(p)=0.879458
+p=11: b_p=37, EHPS ceil(7p^2/24)=36, sqrt(b_p)/p=0.552978, J(p)=0.866699
+p=13: b_p=51, EHPS ceil(7p^2/24)=50, sqrt(b_p)/p=0.549341, J(p)=0.86307
+p=29: b_p=252, EHPS ceil(7p^2/24)=246, sqrt(b_p)/p=0.547397, J(p)=0.851503
+table p=3: sqrt(4)/3 = 0.666667
+table p=5: sqrt(10)/5 = 0.632456
+table p=7: sqrt(19)/7 = 0.6227
+known small-p comparisons: 2.2202/3 = 0.7400666666666668  2.2208/3 = 0.7402666666666667  35^(1/3)/5 = 0.6542132620377179

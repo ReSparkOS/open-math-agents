@@ -1,0 +1,25 @@
+(1) weight lemma failures for b <= 24: 0
+
+(2) p=3, largest peelable, |D|=4: U=7
+  n=2: var=7.2 <= kU^2/4=12.2: True; inside fraction 1.000 >= 3/4: True; largest level set 1 (AP-free: True) >= bound 0.200: True; known r3(F_3^2) = 4
+  n=3: level set x {0} AP-free: True
+  n=4: var=14.4 <= kU^2/4=24.5: True; inside fraction 1.000 >= 3/4: True; largest level set 2 (AP-free: True) >= bound 0.577: True; known r3(F_3^4) = 20
+  n=5: level set x {0} AP-free: True
+  n=6: var=21.6 <= kU^2/4=36.8: True; inside fraction 0.984 >= 3/4: True; largest level set 6 (AP-free: True) >= bound 1.901: True; known r3(F_3^6) = 112
+  n=7: level set x {0} AP-free: True
+
+(2) p=5, largest peelable, |D|=10: U=511
+  n=2: var=24487.2 <= kU^2/4=65280.2: True; inside fraction 1.000 >= 3/4: True; largest level set 1 (AP-free: True) >= bound 0.007: True; known r3(F_5^2) = 6
+  n=3: level set x {0} AP-free: True
+  n=4: var=48974.4 <= kU^2/4=130560.5: True; inside fraction 0.990 >= 3/4: True; largest level set 2 (AP-free: True) >= bound 0.052: True; known r3(F_5^4) = None
+  n=5: level set x {0} AP-free: True
+  n=6: var=73461.6 <= kU^2/4=195840.8: True; inside fraction 0.996 >= 3/4: True; largest level set 6 (AP-free: True) >= bound 0.423: True; known r3(F_5^6) = None
+  n=7: level set x {0} AP-free: True
+
+(2) p=5, 8 points (= b_5) of the 10: U=127
+  n=2: var=1714.6 <= kU^2/4=4032.2: True; inside fraction 1.000 >= 3/4: True; largest level set 1 (AP-free: True) >= bound 0.024: True; known r3(F_5^2) = 6
+  n=3: level set x {0} AP-free: True
+  n=4: var=3429.2 <= kU^2/4=8064.5: True; inside fraction 0.984 >= 3/4: True; largest level set 2 (AP-free: True) >= bound 0.133: True; known r3(F_5^4) = None
+  n=5: level set x {0} AP-free: True
+  n=6: var=5143.8 <= kU^2/4=12096.8: True; inside fraction 0.992 >= 3/4: True; largest level set 6 (AP-free: True) >= bound 0.871: True; known r3(F_5^6) = None
+  n=7: level set x {0} AP-free: True

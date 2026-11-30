@@ -1,0 +1,13 @@
+p=3: mean count/p^2 = 0.27926, best 4, ceil(mean) 3, best>=ceil(mean): True
+p=5: mean count/p^2 = 0.28600, best 9, ceil(mean) 8, best>=ceil(mean): True
+p=7: mean count/p^2 = 0.28252, best 17, ceil(mean) 14, best>=ceil(mean): True
+p=11: mean count/p^2 = 0.28667, best 40, ceil(mean) 35, best>=ceil(mean): True
+p=13: mean count/p^2 = 0.28694, best 54, ceil(mean) 49, best>=ceil(mean): True
+p=17: mean count/p^2 = 0.28564, best 90, ceil(mean) 83, best>=ceil(mean): True
+p=19: mean count/p^2 = 0.28503, best 112, ceil(mean) 103, best>=ceil(mean): True
+p=23: mean count/p^2 = 0.28712, best 164, ceil(mean) 152, best>=ceil(mean): True
+p=29: mean count/p^2 = 0.28544, best 255, ceil(mean) 241, best>=ceil(mean): True
+p=31: mean count/p^2 = 0.28621, best 291, ceil(mean) 276, best>=ceil(mean): True
+ordered rows checked: 1398768  failures: 0  min gain/|x-z|^2: 1.5
+p=7 converse over all 49^3 triples, mismatches: 0
+EHPS area 7/24 - eps = 0.2816666666666667
