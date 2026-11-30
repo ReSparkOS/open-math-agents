@@ -20,3 +20,5 @@ Use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. F
 
 [Clean checker](../work/phase30_ridge_clean.py) · [Rational window generator](../work/phase30_ridge_area.py)
 
+**LEAN-CHECKED.** The clean build compiled 38 project source modules. All 100 printed axiom reports and the three independent integer-interval reports used only standard axioms. [Clean transcript](../work/phase30_ridge_clean.log)
+
