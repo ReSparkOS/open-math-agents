@@ -1,0 +1,6 @@
+mixed band excludes tag (0, 0) base x > 1/2 unwrapped old-x range 21/200 27/50
+mixed band excludes tag (1, 1) base x > 1/2 unwrapped old-x range -79/200 1/25
+mixed band excludes tag (0, 1) base x > 29/50 unwrapped old-x range 21/200 1/2
+gross physical addition 7656714628000051/2720000000000000000 crop upper bound 5041/2000000
+net area gain >= 800954628000051/2720000000000000000 = 0.000294468613235
+resulting physical area >= 809030049540304419/2720000000000000000 = 0.297437518213347

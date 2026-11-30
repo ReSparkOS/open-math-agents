@@ -1,0 +1,2 @@
+'TiltedSeamFrame.mixed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamFrame.old_new' depends on axioms: [propext, Classical.choice, Quot.sound]

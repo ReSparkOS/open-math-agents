@@ -1,0 +1,3 @@
+whole base area 8200714084000051/2040000000000000000 conditional third area 6568715716000051/2040000000000000000
+tilted triangle charge 5041/2000000 resulting lower area before conservative rounding 809030049540304419/2720000000000000000 0.29743751821334724
+interior hull checks: old+old, intersection and all three mixed endpoint cases clear

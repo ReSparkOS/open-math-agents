@@ -1,0 +1,3 @@
+'TiltedSeamHeadline.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamHeadline.explicit_integer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamHeadline.explicit_integer_sets_one_to_N' depends on axioms: [propext, Classical.choice, Quot.sound]

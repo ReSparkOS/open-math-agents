@@ -1,0 +1,5 @@
+Building TiltedSeamMass
+'TiltedSeamMass.old_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamMass.new_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamMass.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedSeamMass.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
