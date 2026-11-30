@@ -1,0 +1,8 @@
+All three physical comparisons checked: q=2, k=6, 4096 modular rows
+All three physical comparisons checked: q=3, k=4, 6561 modular rows
+All three physical comparisons checked: q=5, k=3, 15625 modular rows
+B=3 denominator=9 successes: XOR=8, arbitrary gate=9, one-way r=1,2,3: [8, 9, 9]
+B=4 denominator=16 successes: XOR=14, arbitrary gate=15, one-way r=1,2,3: [14, 16, 16]
+B=5 denominator=25 successes: XOR=21, arbitrary gate=23, one-way r=1,2,3: [21, 24, 25]
+B=6 denominator=36 successes: XOR=30, arbitrary gate=33, one-way r=1,2,3: [30, 34, 36]
+B=8 denominator=64 successes: XOR=52, arbitrary gate=57, one-way r=1,2,3: [52, 60, 62]

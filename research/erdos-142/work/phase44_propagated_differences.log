@@ -1,0 +1,8 @@
+p=5; B=[0, 1, 2]; rows=9; forbidden rectangles=0
+p=7; B=[0, 1, 2, 4]; rows=16; forbidden rectangles=0
+p=11; B=[0, 1, 2, 4, 5, 7]; rows=36; forbidden rectangles=0
+  step=1; equal increments=[('X', 3), ('Z', 2), ('Y', 3), ('X', 4)]; sufficient cells=[(3, 10), (4, 4), (4, 10), (5, 3), (10, 3), (10, 4)]
+p=13; B=[0, 1, 2, 4, 5, 7]; rows=36; forbidden rectangles=0
+  step=2; equal increments=[('X', 3), ('Y', 5), ('Z', 9), ('X', 5)]; sufficient cells=[(3, 7), (4, 5), (4, 7), (5, 4), (5, 5), (7, 4)]
+mod 7: all 8 single-row deletions admit injective cap labels
+mod 11: all 6 single-row deletions admit injective cap labels

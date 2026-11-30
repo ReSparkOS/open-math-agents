@@ -1,0 +1,8 @@
+modular reference q=2 k=5 rows=1024 conditional collision=243/1024
+modular reference q=3 k=4 rows=6561 conditional collision=130321/531441
+modular reference q=4 k=3 rows=4096 conditional collision=1331/4096
+modular reference q=5 k=2 rows=625 conditional collision=289/625
+ordinary interval control: q=2 k=5 rows=528 H(carries|X,Y,Z separately)=[1.196526, 1.196526, 1.196526] best single-guess hits=[259, 259, 259]
+five-site integer caps: q=2 k=4 rows=13 H(carries|X,Y,Z separately)=[0.400414, 0.360164, 0.293776] best single-guess hits=[10, 10, 11]
+four-digit ternary integer caps: q=3 k=4 rows=13 H(carries|X,Y,Z separately)=[0.57344, 0.57344, 0.0] best single-guess hits=[8, 8, 13]
+All recurrence counts, Renyi identities through order 4, optimal single-bit loss, and local/global Shannon balances verified exactly.

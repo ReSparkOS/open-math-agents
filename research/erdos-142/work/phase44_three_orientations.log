@@ -1,0 +1,10 @@
+full cyclic order 3: exact-seven configurations 27; six-site intercalates 0
+full binary order 4: exact-seven configurations 0; six-site intercalates 12
+cyclic m=3 order=13 rows=117, 468 comparisons, minimum margin 0
+cyclic m=5 order=121 rows=9801, 43560 comparisons, minimum margin 0
+cyclic m=7 order=1093 rows=796797, difference multiplicities verified
+induced integer domain=1051 sites=525 rows=103477/275625, comparisons=825300, minimum margin=40
+induced binary domain=1024 sites=520 rows=137250/270400, comparisons=809640, minimum margin=41
+prime 5: 26 four-AP-free masks; all-orientation rectangle-free, largest resulting table=9 rows
+prime 7: 78 four-AP-free masks; all-orientation rectangle-free, largest resulting table=16 rows
+prime 11: 661 four-AP-free masks; all-orientation rectangle-free, largest resulting table=36 rows

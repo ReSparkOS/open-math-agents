@@ -1,0 +1,3 @@
+cube: all 8192 complete sign selections fail; each of 8 seven-site deletions works
+one missing comparison is attainable: ((0, 1, 0), (1, 0, 1))
+all three integer square/cube counting inequalities passed on 400 independently drawn cap pairs
