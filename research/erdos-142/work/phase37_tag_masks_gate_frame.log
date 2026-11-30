@@ -1,0 +1,2 @@
+'HorizonGateFrame.no_old_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonGateFrame.contains_previous' depends on axioms: [propext, Classical.choice, Quot.sound]

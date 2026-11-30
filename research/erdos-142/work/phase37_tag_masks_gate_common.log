@@ -1,0 +1,3 @@
+'HorizonGateFrame.all_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonGateFrame.measurable_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonGateFrame.level_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
