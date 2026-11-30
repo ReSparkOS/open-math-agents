@@ -1,0 +1,13 @@
+all normalized centre triples modulo 4 double classes {(1, 1, 1): 48, (2, 1): 54, (3,): 3}
+all normalized centre triples modulo 6 double classes {(1, 1, 1): 448, (2, 1): 144, (3,): 3}
+all normalized centre triples modulo 9 double classes {(1, 1, 1): 3160}
+all normalized centre triples modulo 12 double classes {(1, 1, 1): 9520, (2, 1): 630, (3,): 3}
+m=2, pole=(Fraction(1, 2), Fraction(1, 2)), ratio=1, 36 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=2, pole=(Fraction(-1, 1), Fraction(0, 1)), ratio=4, 36 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=2, pole=(Fraction(-3, 1), Fraction(-1, 1)), ratio=1, 32 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=3, pole=(Fraction(1, 2), Fraction(1, 2)), ratio=1, 304 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=3, pole=(Fraction(-1, 1), Fraction(0, 1)), ratio=4, 246 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=3, pole=(Fraction(-3, 1), Fraction(-1, 1)), ratio=1, 190 exact forbidden subsets, 3 residual independence searches, sharp area 1/4
+m=4, pole=(Fraction(1, 2), Fraction(1, 2)), ratio=1, 988 exact forbidden subsets, 0 residual independence searches, sharp area 1/4
+m=4, pole=(Fraction(-1, 1), Fraction(0, 1)), ratio=4, 742 exact forbidden subsets, 4 residual independence searches, sharp area 1/4
+m=4, pole=(Fraction(-3, 1), Fraction(-1, 1)), ratio=1, 568 exact forbidden subsets, 64 residual independence searches, sharp area 1/4

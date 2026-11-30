@@ -1,0 +1,2 @@
+'CappedCornerFrame.all_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCornerFrame.zero_level_min' depends on axioms: [propext, Classical.choice, Quot.sound]

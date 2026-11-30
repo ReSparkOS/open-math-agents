@@ -1,0 +1,3 @@
+'QuarterRidgeArc.transports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterRidgeArc.full_old_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterRidgeArc.no_single' depends on axioms: [propext, Classical.choice, Quot.sound]
