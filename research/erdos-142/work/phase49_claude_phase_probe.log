@@ -1,0 +1,26 @@
+Fixed original nonunit masks; null permutes values within each index residue mod 3.
+m  best  top/all   first top line: cross obs/exp %; same obs/exp %; tied winners: cross/same excess range in percentage points
+ 8    6  1/1  line   1: 100.0/100.0; 0.0/0.0; 0.0..0.0; 0.0..0.0
+10    9 15/15 line   2: 30.0/44.4; 0.0/75.0; -26.3..0.0; -75.0..25.0
+12   13  7/7  line  17: 17.6/43.8; --/--; -26.1..0.0; -75.0..25.0
+14   17  3/3  line  24: 70.6/80.0; 0.0/15.0; -24.4..0.0; -15.0..5.7
+16   22  2/2  line  27: 69.6/83.3; 0.0/13.6; -18.7..-13.8; -30.0..-13.6
+18   26  2/2  line  29: 27.8/58.3; 20.0/50.0; -30.6..-16.5; -30.0..-25.0
+20   31  7/7  line  31: 24.4/51.7; 28.6/48.5; -27.3..-7.3; -19.9..2.0
+24   40 11/11 line  38: 32.9/50.0; 36.4/46.3; -20.1..-5.9; -25.7..-6.5
+30   57  5/9  line  49: 72.5/81.0; 7.8/18.2; -16.6..-8.5; -10.9..-6.7
+36   78  1/14 line  58: 52.2/63.9; 19.4/35.4; -11.7..-11.7; -16.0..-16.0
+  line 72: best mod-3 quadratic fit 38/40, coefficients (a,b,c)=[(2, 1, 0)]
+40   93  1/15 line  72: 79.6/85.7; 5.0/14.3; -6.1..-6.1; -9.4..-9.4
+50  128  2/14 line  87: 56.1/60.9; 21.2/32.9; -4.8..-3.6; -11.7..-10.0
+60  165  1/6  line 101: 36.9/40.8; 27.8/40.0; -3.9..-3.9; -12.2..-12.2
+Fixed-nonunit-mask leader totals cross below=53, equal=5, above=0, empty=0
+Fixed-nonunit-mask leader totals same below=40, equal=9, above=5, empty=4
+All geometric triples including true units: cross obs/exp %; same obs/exp %
+30 line 49: 81.3/81.0; 21.7/20.0
+30 line 50: 51.3/52.0; 58.3/46.7
+30 line 51: 46.7/46.0; 61.7/48.6
+30 line 52: 51.3/52.0; 58.3/46.7
+30 line 53: 52.0/52.0; 60.0/46.7
+40 line 72: 85.7/85.7; 15.8/15.2
+60 line 101: 48.2/40.8; 43.3/40.4

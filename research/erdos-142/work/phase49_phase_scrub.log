@@ -1,0 +1,10 @@
+m=8, full sites=216, fixed sites=24, physical rows=11556
+Exactly 12 units, two copies of 6; no zero curvatures.
+Every index class has 24 of each residue; all 27 quadratics agree at 72/216.
+Tested 7776 genuine nonunit physical rows at spacings not divisible by 3.
+target=0, endpoints=(2256,3228), largest swap change=54, chosen=2588/7776, all residue counts=[2588, 2560, 2628]
+Two further swaps give one common witness: [2592, 2592, 2592].
+target=1, endpoints=(2256,3228), largest swap change=54, chosen=2588/7776, all residue counts=[2628, 2588, 2560]
+target=2, endpoints=(2256,3228), largest swap change=54, chosen=2588/7776, all residue counts=[2560, 2628, 2588]
+Shifted bands: 225 sites, 12544 physical rows, exactly 12 units at spacings [64, 82]; no zero curvatures.
+Every shifted index class has 25 of each residue; all 27 quadratics agree at 75/225.

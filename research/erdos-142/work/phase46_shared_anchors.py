@@ -32,6 +32,9 @@ def rectangle_audit(cap, centers, rights, shift):
     assert homomorphisms * n**4 >= edges**4
     assert homomorphisms - proper <= 2 * n**3
     assert (largest + 2) * n**7 >= edges**4
+    assert homomorphisms * len(centers)**2 * len(rights)**2 >= edges**4
+    assert homomorphisms - proper <= (len(centers) + len(rights)) * edges
+    assert largest * n**7 + edges * n**5 >= 16 * edges**4
     for labels, realizations in fibers.items():
         c, d, r, s = realizations[0]
         shifts = {other[0] - c for other in realizations}
