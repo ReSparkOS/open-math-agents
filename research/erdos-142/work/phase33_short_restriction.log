@@ -1,0 +1,8 @@
+q | hosts at N=1..12 | exact budget profiles | weighted cases | sampled affine maps
+3 | 8190 | 378 | 939 | 110358
+4 | 8190 | 357 | 858 | 106956
+5 | 8190 | 336 | 534 | 71316
+7 | 8190 | 336 | 534 | 71316
+13 | 8190 | 336 | 534 | 71316
+Total | 40950 | 1743 | 3399 | 431262
+PASS: uniform comparability, matching block budgets and both affine row-charge estimates.
