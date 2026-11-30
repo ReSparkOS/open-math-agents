@@ -1,0 +1,7 @@
+number of canonical periods 499997 first 9 last 1000001
+donor area 1/1000002000001000000000 proposed additions area 499997/1000002000001000000000
+canonical-only best eviction/addition coefficient on this block 1/499997
+necessary true eviction/addition coefficient for these additions 496996993999997/499997000000000
+whole physical zero-candidate area in the band 62499999500000001/8000000000000000000
+whole-band additive eviction error 1499999999/8000000000000000000
+right semicircle minus two slits and left triangle geometry: both UNSAT

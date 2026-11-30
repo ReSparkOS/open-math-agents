@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'RidgeParameters.Data.old_old_no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeParameters.Data.all_new_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeParameters.Data.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RidgeParameters.Data.mixed_odd_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
