@@ -1,0 +1,4 @@
+closure of RoundedMidpointAnchor: 1 local modules
+RoundedMidpointAnchor        fc9dc9c02122b762    3.7s  ok
+    'RoundedMidpointAnchor.preserves_and_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 1 MODULES BUILT [4s]
