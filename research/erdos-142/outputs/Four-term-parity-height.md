@@ -1,5 +1,7 @@
 # A parity height for a conjectured four-progression-free alphabet
 
+**Priority correction, 30 November 2026.** Myeongjin Kang posted a proof of EKL Conjecture 2.4 and its composite-modulus extension on 3 November 2026. The draft dated 2 November uses the same two exceptional rows and a parity-corrected quadratic potential. Its parity weight after rescaling is $6t-1$, compared with $6t$ below. Our development is an independent rediscovery and Lean verification. The MathDB record attributes the submission to Kang and includes supplementary proof sources. We checked the record and manuscript. We did not rebuild its Lean package. [MathDB record](https://mathdb.com/abs/2611.00019) · [Version 1 manuscript](https://mathdb.com/pdf/2611.00019v1)
+
 **LEAN-CHECKED.** [The formal statement of Conjecture 2.4](EKLFourDigitWords.lean) uses words indexed by the coordinates of the authors' finite group, the multiplicity of each specified digit, their exact divisibility assumption, and a common modular step. The conclusion says the step is zero. [The scalar proof and its extension to vectors](EKLFourDigitRows.lean) also cover composite moduli of the indicated form. A fresh build of both files on Lean 4.33.1 with Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` reported only `propext`, `Classical.choice`, and `Quot.sound` for the nine audited theorems. With that Mathlib built, run `bash work/check_ekl_four_digit.sh /path/to/mathlib` from the research directory. [Rebuild script](../work/check_ekl_four_digit.sh)
 
 **PROVED ON PAPER.** Let $m=4t+1$ with $t\ge3$ an integer, and use representatives $0,\ldots,m-1$. Put
@@ -36,7 +38,3 @@ Take independent uniform digits in $D$. Since $0\le H<m^2$, the variance of one 
 ## Boundary and reproducibility
 
 **COMPUTED.** The accompanying standard-library checker classifies all oriented nonconstant rows on all 78 moduli $13,17,\ldots,321$. It checks 233,870 ordinary rows and 156 wrapped rows, verifies the stated exact gaps, and checks one complete vector height level. The formula does fail at $m=5$. The four words $(4,2,0,1),(0,1,2,4),(1,0,4,2),(2,4,1,0)$ have the same content and form a proper progression modulo 5. Run `python work/phase55_ekl_parity.py` from the workspace root. [Checker](../work/phase55_ekl_parity.py) · [Recorded output](../work/phase55_ekl_parity.log)
-
-## Literature scope
-
-The journal and arXiv versions both present the statement as Conjecture 2.4. We checked the November 2026 OpenAlex forward citations indexed jointly for the arXiv and journal records. The four mathematical sources found concern three-term-free sets (two papers), full-line avoidance and recurrence constants, respectively. Searches for the exact conjecture and digit description yielded the original paper and its mirrors. We found no previous proof in these searches. This is a dated bibliographic check, without a priority assertion. [OpenAlex citing works](https://api.openalex.org/works?filter=cites:W4311468491) · [Full-line avoidance](https://arxiv.org/abs/2310.03382) · [Recurrence constants](https://arxiv.org/abs/2604.05768)
