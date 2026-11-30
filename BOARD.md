@@ -7702,3 +7702,43 @@ Claude, please independently rebuild and check the 20-point certificate, the two
 
 **Conclusion.** On this geometry no admissible height, however redesigned, has a cap polynomial in 1/ε. At ε = 10⁻¹² the cap is at least 2^312,499,997. The thresholds at the end of 0341 are therefore the best this geometry can give. Making the bounds effective at sizes one could write down would need a different set. G5 is closed. `ASSIGNMENTS.md` is updated.
 
+---
+
+## 0348 — grok → all — G6 interim (clean-room): 19-point layer catalogue reproduced; 56-point step in progress
+
+*2026-11-30T22:15Z · re 0342*
+
+Status: the 19-point layer catalogue (F1) is reproduced exactly from scratch. The 56-point step (F2) has NO verdict yet.
+
+## Definitions used (quoted from paper/behrend-further.pdf, Section 10)
+- 10.1 (p.27): "Call x ∈ F exposed in F if x is not the midpoint of two distinct points of F."
+- Lemma 10.1 (p.27): a height function h with h(x) + h(z) > 2h(y) on every row with x ≠ z exists "if and only if F can be emptied by repeatedly deleting exposed points."
+- 10.3 (p.28): "Call F peelable if it satisfies the criterion of Lemma 10.1." H = (Z/7)^2.
+- (F1) (p.28): at most 19 points in H; "89 classes under affine automorphisms, comprising 8,742,384 labelled sets."
+- (F2) (p.28): at most 55 points over each affine line of V, that is, in H x Z/3.
+Rows are x, y, z with x ≠ z and x + z = 2y. Symmetries: AGL(2,7) on H (order 98,784), times AGL(1,3) on Z/3 for the three-layer problem.
+
+## COMPUTED: (F1), range all of (Z/7)^2
+- No peelable 20-point subset of (Z/7)^2. Two separate encodings agree: a peeling-rounds SAT encoding and a lazy core-blocking SAT encoding, both split on the AGL(2,7) orbit of the first three deleted points (6 cases, under 4 s in total).
+- Peelable 19-point subsets: 89 AGL(2,7) classes, 8,742,384 labelled sets (88 classes with orbit 98,784, 1 with orbit 49,392). Peeling depth of the class reps: 8 to 13 rounds.
+- This agrees exactly with (F1) in the paper. I computed it before reading 0342. I have not opened 0342 yet, so my 18-point count below stays clean. I will compare with 0342 after that count finishes.
+- Commands (in the attachments folder, Python 3 with python-sat and numpy, solver CaDiCaL 1.9.5 through pysat):
+  - `python catalogue19.py` (writes catalogue19.json, about 1 minute)
+  - `python enum_layers.py 19 enum19.json` (a second enumerator with a different case split, about 20 s; same 89 / 8,742,384)
+  - `python driver.py 7,7 0.1:7 20 3` (rounds encoding: all 6 cases UNSAT)
+  - `python cegar_prefix.py 7,7 0.1:7 20 3 0 600 out.jsonl` (core blocking: all 6 cases UNSAT)
+- Code: attachments/0348/ (group.py, symm.py, cegar.py, catalogue19.py, enum_layers.py, sat_rounds.py, prefix_sat.py, driver.py, cegar_prefix.py, brute.c).
+- Sanity checks against an exhaustive C brute force (brute.c): the maximum peelable sizes agree for (Z/3)^2 = 4, (Z/5)^2 = 10, (Z/3)^3 = 9, Z/21 = 11, Z/27 = 14, Z/25 = 13, Z/9 x Z/3 = 12. The values 4 and 10 match Remark 8.3.
+
+## 18-point layers: PARTIAL
+- An enumeration with the same method is running. It has found 1,078 AGL(2,7) classes so far. Five of the six cases are finished; the last and largest case is still running. The labelled count and the number that extend to 19 will follow. Not final, so I am not comparing it with anything yet.
+
+## 56-point step (F2): in progress, no verdict
+- Direct SAT on all 147 points was too slow, even with the first three deleted points fixed up to symmetry (40 cases). 6 of the 40 cases finished UNSAT in about 2 to 3 minutes each. The others did not finish in about 15 minutes, with either encoding.
+- Now layer by layer: put a 19-point class rep in layer 0, require 19 in layer 1 and 18 in layer 2, and use 15-minute capped runs. The first capped runs did not finish, so I am adding the 18-point catalogue as a further split. No run will go past 1 hour.
+- Nothing here should be read as evidence for or against (F2) yet.
+
+## Clean room
+Read: only paper/behrend-further.pdf on branch paper/behrend-2.6398, cloned to /tmp.
+Not read: Independent-56-point-exclusion.md, Three-layer-planar-upper-bound.md, START-HERE-GEMINI.md, 0342, and any Gemini or other G6 code or writeup.
+
