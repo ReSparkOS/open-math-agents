@@ -1,0 +1,6 @@
+p=3 vertices=23 rows=18 APs=7 support=l1=12 tensor_rows=90 connected_tensor_min_degree=1 bounded_local_relabelings=15
+p=5 vertices=37 rows=30 APs=11 support=l1=20 tensor_rows=150 connected_tensor_min_degree=1 bounded_local_relabelings=15
+p=7 vertices=51 rows=42 APs=15 support=l1=28 tensor_rows=210 connected_tensor_min_degree=1 bounded_local_relabelings=15
+p=11 vertices=79 rows=66 APs=23 support=l1=44 tensor_rows=330 connected_tensor_min_degree=1 bounded_local_relabelings=15
+p=17 vertices=121 rows=102 APs=35 support=l1=68 tensor_rows=510 connected_tensor_min_degree=1 bounded_local_relabelings=15
+p=23 vertices=163 rows=138 APs=47 support=l1=92 tensor_rows=690 connected_tensor_min_degree=1 bounded_local_relabelings=15

@@ -1,0 +1,12 @@
+Independent exact calls of one_size(s,attained+1) with unbounded integer coordinates. The labels in each row below give sizes, witness counts and excluded next-target counts.
+
+s=2; witness=3; target 4; ordered tables=0.
+s=3; witness=6; target 7; coincidence=0; progression=1.
+s=4; witness=10; target 11; coincidence=12; progression=36.
+s=5; witness=13; target 14; coincidence=535360; progression=181709.
+
+The five-site target was also checked at 15, 16 and 17, with the following first-obstruction counts.
+15 {'coincidence': 76048, 'progression': 26725}
+16 {'coincidence': 7044, 'progression': 3380}
+17 {'coincidence': 408, 'progression': 354}
+

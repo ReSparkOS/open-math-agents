@@ -1,0 +1,3 @@
+Group order 2 endpoint map pairs 512 admissible pairs 36 max combined internal fail rate 1
+Group order 3 endpoint map pairs 131072 admissible pairs 176 max combined internal fail rate 8/9
+Exact order ceilings at epsilon=1/128: 1103/7 847/25 floors 157 33
