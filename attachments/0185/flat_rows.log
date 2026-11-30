@@ -1,0 +1,12 @@
+mixed returns, middles uniform   endpoints uniform  : {'lower': (1811, 1.600193, 'n_m=0.0481 a_m=0.4939 n_e=0.3498 a_e=0.1770'), 'upper': (32657, 1.005796, 'n_m=0.1695 a_m=0.3853 n_e=0.3476 a_e=0.1797'), 'zero-endpoint': (4425, 1.037955, 'n_m=0.3042 a_m=0.0934 n_e=0.2551 a_e=0.1875')}
+mixed returns, middles low       endpoints uniform  : {'lower': (7444, 1.38997, 'n_m=0.0518 a_m=0.4981 n_e=0.3570 a_e=0.1609'), 'upper': (93632, 1.008537, 'n_m=0.0500 a_m=0.3027 n_e=0.1007 a_e=0.0231'), 'zero-endpoint': (2532, 3.771851, 'n_m=0.0695 a_m=0.0191 n_e=0.2396 a_e=0.0679')}
+mixed returns, middles edge      endpoints uniform  : {'lower': (3887, 1.34707, 'n_m=0.0610 a_m=0.4997 n_e=0.3722 a_e=0.2041'), 'upper': (32160, 1.001812, 'n_m=0.0655 a_m=0.4789 n_e=0.1316 a_e=0.3740'), 'zero-endpoint': (0, None)}
+mixed returns, middles shoulder  endpoints uniform  : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (5573, 1.024098, 'n_m=0.2474 a_m=0.0362 n_e=0.2339 a_e=0.0781')}
+mixed returns, middles uniform   endpoints shoulder : {'lower': (7242, 1.379519, 'n_m=0.0546 a_m=0.4970 n_e=0.3598 a_e=0.1705'), 'upper': (44129, 1.005358, 'n_m=0.1417 a_m=0.3925 n_e=0.2851 a_e=0.2013'), 'zero-endpoint': (10425, 1.035039, 'n_m=0.2730 a_m=0.0629 n_e=0.2469 a_e=0.1286')}
+mixed returns, middles shoulder  endpoints shoulder : {'lower': (0, None), 'upper': (0, None), 'zero-endpoint': (8491, 1.015563, 'n_m=0.3093 a_m=0.1022 n_e=0.2471 a_e=0.2048')}
+mixed returns, middles low       endpoints shoulder : {'lower': (29718, 1.374228, 'n_m=0.0513 a_m=0.4976 n_e=0.3582 a_e=0.1480'), 'upper': (74352, 1.164282, 'n_m=0.0687 a_m=0.4950 n_e=0.3465 a_e=0.2007'), 'zero-endpoint': (6092, 3.71368, 'n_m=0.0687 a_m=0.0097 n_e=0.2467 a_e=0.0287')}
+new middle between two old points: 0
+new-new-new: 0 violations, 266820 base-midpoint rows
+old rows at eps=0.01: 297741 rows, minimum slack 2.868e-05
+old rows at eps=0.001: 304899 rows, minimum slack 0.000855
+[5s]

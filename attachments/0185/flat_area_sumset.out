@@ -1,0 +1,6 @@
+old area (limit) 290489/1292832 = 0.224691994010 ; odd base area I = 5107/38592 = 0.132333126036 ; zero base area 0.025093001075
+LIMITING AREA 0.297131807297 coefficient 2.646374912 ; claimed positive-trim area in [0.297131806338, 0.297131806386]
+with cut: 3 old pieces, 6 Minkowski sums, overlapping cases 0, total overlap area 0.000e+00
+NO cut (control): 3 old pieces, 6 Minkowski sums, overlapping cases 2, total overlap area 5.597e-03
+    (2, (0, 0), 'shoulder', 0.004594564490977946)
+    (2, (0, 0), 'top', 0.0010024504343951882)

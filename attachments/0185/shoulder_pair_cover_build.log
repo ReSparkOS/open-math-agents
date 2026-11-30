@@ -1,0 +1,8 @@
+closure of ShoulderPairCover: 1 local modules
+ShoulderPairCover            1884d5a83e16a31e    2.5s  ok
+    'ShoulderPairCover.involution_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShoulderPairCover.reflect_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShoulderPairCover.planar_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShoulderPairCover.planar_cover_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ShoulderPairCover.planar_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 1 MODULES BUILT [3s]
