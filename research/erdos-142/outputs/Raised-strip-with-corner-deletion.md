@@ -1,10 +1,12 @@
 # A raised strip with a triangular corner removed
 
-**PROVED ON PAPER and COMPUTED.** A fixed choice of positive trims and an explicit collection of rational rectangles give an admissible planar tile of area at least
+**LEAN-CHECKED.** A fixed planar tile with 21 rational trapezoids and area \(143620201448116436889630353/487975792824000000000000000>0.29431829\) gives a strictly smaller integer lower-bound coefficient than the archived shifted tile. The Lean kernel verified its area, bounded measurable height, the strict coefficient comparison and the eventual inequality for \(\mathrm{rothNumberNat}(N)\). [End-to-end integer theorem](RaisedStripArea.lean) · [Height](RaisedStripTile.lean) · [Row geometry](RaisedStripGeometry.lean)
+
+**PROVED ON PAPER and COMPUTED.** A finer fixed choice of rational rectangles gives an admissible tile of area at least
 \[
  \theta_{\rm fin}=\frac{132453825611269}{450000000000000}>0.2943400.
 \]
-Six polygonal zero-tag pieces instead of the rectangles already give area above \(0.2943184190\). Both bounds exceed the previous limiting area \(0.2943146140666601\). At the same displacement, letting the trims tend to zero gives a lower-bound coefficient \(2\sqrt{\log_2(1/\theta_\infty)}\), with \(0.2943438145591940<\theta_\infty<0.2943438145591944\). This construction changes the planar coefficient; the true order of \(r_3(N)\) remains open. [Previous construction](Sliding-old-sum-boundaries.md) · [Exact referee](../work/phase21_mixed_corner_referee.py)
+Six polygonal zero-tag pieces using exact tangent coefficients instead of the rectangles give area above \(0.2943184190\). The Lean witness uses six lines rounded outwards to millionths. These area bounds exceed the previous limiting area, which is less than \(0.2943146140666602\). At the same displacement, letting the trims tend to zero gives a lower-bound coefficient \(2\sqrt{\log_2(1/\theta_\infty)}\), with \(0.2943438145591940<\theta_\infty<0.2943438145591944\). The true order of \(r_3(N)\) remains open. [Previous construction](Sliding-old-sum-boundaries.md) · [Exact referee](../work/phase21_mixed_corner_referee.py)
 
 ## Physical tile
 
@@ -52,7 +54,7 @@ Each \(C-a\) lies between \(u\) and \(C\). Bernoulli's inequality gives \((1+t)^
 
 ## A single bounded physical height
 
-**PROVED ON PAPER.** On old sites use the archived \(H_0=24s^2/\varepsilon^2+6(x\bmod(1/2))^2\), bounded between zero and \(M=96/\varepsilon^2+2\). Since the cap \(c\) decreased and the other old constraints stay fixed, the archived squared-chord inequality applies. Let
+**LEAN-CHECKED at \(\delta=1/96\).** On old sites use the archived \(H_0=24s^2/\varepsilon^2+6(x\bmod(1/2))^2\), bounded between zero and \(M=96/\varepsilon^2+2\). Since the cap \(c\) decreased and the other old constraints stay fixed, the archived squared-chord inequality applies. Let
 \[
  j_0=u(\eta/C)^k,\quad U=2M+3,\quad V=2(U+5)/j_0,\qquad
  H_{\rm new}(w)=U+VJ(w)+\|w\|_2^2/2 .
@@ -78,3 +80,11 @@ For the limiting certificate let the four trims tend to zero, for example at a c
  \{2L(L-d)\log[L/(L-d)]-2Ld+3d^2/2\}/4 .
 \]
 The checker encloses the logarithm using the positive atanh series with its geometric tail. For each fixed positive tolerance choose the tile first and then apply the archived transfer as the integer endpoint \(N\) tends to infinity. This proves \(r_3(N)\ge N\,2^{-(2\sqrt{\log_2(1/\theta_\infty)}+o(1))\sqrt{\log_2N}}\). The finite and limiting area calculations are independent of the old height and are currently certified by exact arithmetic and the displayed integration. [Integer transfer](PlanarTileIntegerBound.lean) · [Area and geometry checker](../work/phase21_mixed_corner_referee.py)
+
+## Reproduction
+
+From a Lake project with Lean 4.33.1 and Mathlib commit \(\texttt{0df444a360eaa60ab8c11dca51a86af692955474}\), use the pinned build driver with the raised-strip audit:
+
+    bash /path/to/research/erdos-142/work/phase19_check_shifted_cut.sh phase21_mixed_clean.py
+
+The driver builds the transitive closure in an empty directory, checks the printed axioms, and independently elaborates the exact coefficient comparison and integer bound with their rational areas written out. Run \(\texttt{python work/phase21_mixed_corner_referee.py}\) for the real-linear checks and larger numerical bounds. Run \(\texttt{python work/phase21_mixed_write_finite.py}\) to regenerate the finite Lean witness from rational polygon inequalities. [Clean-build scope audit](../work/phase21_mixed_clean.py) · [Finite witness generator](../work/phase21_mixed_write_finite.py)
