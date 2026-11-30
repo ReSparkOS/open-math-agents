@@ -1,0 +1,7 @@
+verified JSON SHA256 d2acf5ca8f38e187a32308c023ce1a4f7e0bb5f37f86ca5e96e29e47be4b9554
+verified core-bearing boxes 2942 size 192 physical union area 1471/73728
+whole boxes outside prior excluded patches 2097 area 233/16384
+new excluded area counting partially overlapping boxes exactly 1116509224981/77184000000000
+raw ceiling 13087574170773812540401/40401000000000000000000 union with earlier two patches 6530705057607500201/321600000000000000000
+ceiling retaining old polygons and both odd sheets 98137234783294962621203/323208000000000000000000 upper trillionths 303634918639
+witness orders {3: 21, 5: 716, 7: 502, 8: 369, 9: 264, 11: 214, 12: 106, 13: 193, 14: 4, 15: 92, 16: 42, 17: 92, 18: 13, 19: 74, 20: 20, 21: 47, 22: 13, 23: 79, 24: 6, 25: 65, 26: 2, 27: 7, 28: 1} minimum surviving site count 3

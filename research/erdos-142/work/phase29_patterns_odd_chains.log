@@ -1,0 +1,6 @@
+Symbolic base exclusion and coverage of every permitted partner: both UNSAT.
+Unit-weight physical endpoint checks passed for 10 odd denominators; general telescoping proof in note.
+Last denominator 51 area lower numerator 1143690686833708263 over 100000000000000000000
+Last denominator 501 area lower numerator 1345775739068560702 over 100000000000000000000
+Last denominator 1000001 area lower numerator 1370514622368633562 over 100000000000000000000
+The physical forbidden area exceeds 0.0137051, or 0.00785 after subtracting both previously measured regions.
