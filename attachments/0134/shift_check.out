@@ -1,0 +1,11 @@
+L=43/96 h=1/4 d=19/96 A=125/192 B=221/192 c=245/192
+sheet integral from the defining inequality: 0.003014158337 ; closed form (43/768)ln(43/24)+... check below
+grid midpoint areas: old 0.250973  one-bit 0.040333  zero 0.003026  total 0.294333  (old/new overlaps counted: 0 cells)
+closed-form theta = 0.294314614067 ; implied old+one-bit area = theta - sheet = 0.291300455729
+coefficient 2*sqrt(log2(1/theta)) = 2.6567415489079
+q=240 phase=(1/7,2/11): 16916 sites (density 0.29368), 158 zero-tag sites; peeling 906 rounds, core 0 PEELS [3s]
+q=240 phase=(5/13,3/17): 16920 sites (density 0.29375), 162 zero-tag sites; peeling 910 rounds, core 0 PEELS [3s]
+q=240 phase=(1000/2991,1985/2973): 16967 sites (density 0.29457), 185 zero-tag sites; peeling 1224 rounds, core 0 PEELS [3s]
+q=480 phase=(1/7,2/11): 67783 sites (density 0.29420), 693 zero-tag sites; peeling 2906 rounds, core 0 PEELS [23s]
+q=480 phase=(5/13,3/17): 67727 sites (density 0.29395), 659 zero-tag sites; peeling 2870 rounds, core 0 PEELS [25s]
+q=480 phase=(1000/2991,1985/2973): 67818 sites (density 0.29435), 702 zero-tag sites; peeling 4189 rounds, core 0 PEELS [32s]
