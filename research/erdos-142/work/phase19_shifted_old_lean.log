@@ -1,0 +1,3 @@
+'ShiftedCutOldHeight.old_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCutOldHeight.old_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedCutOldHeight.measurable_oldHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
