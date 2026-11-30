@@ -1,0 +1,7 @@
+reuse witness 36/579; target 213/3386
+fixed parent plus centered third arc: optimum 37/565 witness (71, 837, 37, 565)
+common-radius regular child: center 166, cutoff 1210, frequencies 63,159,1362; parent displacements [52, 107] occupied 36/569
+rank-three common-radius slope bound 8p = 40024 < 170700
+independent direct comparisons: 64666154 legal parameter triples; 1 attain density 36/579
+maximum old-frequency volume reaching the second 3/2 gain: (2305, 510, 1379, 35, 555)
+short oblique frequencies: no coefficient length <=13 passes; only 9*63 + 5*159 passes at 14; witnesses [(9, 5, 166, 1204, 36, 565), (9, 5, 324, 1204, 36, 565), (9, 5, 2870, 1211, 36, 571)]
