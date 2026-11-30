@@ -1,0 +1,10 @@
+p=5, cap size=3, minimum fiber size=1, D=3, ordered proper low APs=2, wrong-carry solutions=0
+  minimum signed witnesses per AP=2; t=2 witnesses 2/2; guaranteed lower bound=361/7290000
+  certified role-frequency windows=6, smallest exact conditional half-window mass gain=3/5
+Greedy cap mod 289: [0, 1, 3, 4, 9, 10, 12, 13, 27, 28, 30, 31, 36, 37, 39, 40, 81, 82, 84, 85, 90, 91, 93, 94, 108, 109, 111, 112, 117, 118, 120, 121]
+p=17, cap size=32, minimum fiber size=1, D=17, ordered proper low APs=272, wrong-carry solutions=72
+  minimum signed witnesses per AP=6; t=6 witnesses 200/272; guaranteed lower bound=1444/585225
+  certified role-frequency windows=272, smallest exact conditional half-window mass gain=1/34
+p=17, cap size=32, minimum fiber size=2, D=11, ordered proper low APs=70, wrong-carry solutions=48
+  minimum signed witnesses per AP=6; t=6 witnesses 54/70; guaranteed lower bound=17689/11329956
+  certified role-frequency windows=176, smallest exact conditional half-window mass gain=1/34

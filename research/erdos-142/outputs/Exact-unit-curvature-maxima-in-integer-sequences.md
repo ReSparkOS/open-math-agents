@@ -18,7 +18,7 @@ For the integer upper bounds, subtracting an affine function sets \(f(0)=f(1)=0\
 
 The same eight-site upper bound applies over the reals: rational elimination of these rational equations gives the same inconsistencies and forced zeros. The seven-unit witness attains it. The general integer asymptotic, and therefore the proposed upper bound for Erdős #142, remains open. [Reduction connecting these maxima to Erdős #142](Unit-second-differences-on-an-integer-graph.md)
 
-**Reproduction.** Run the following from the research branch root with standard-library Python and assertions enabled. The saved transcript includes the number excluded by each obstruction. [Certificate and witnesses](../work/phase50_integer_curvature_certificate.py) · [Transcript](../work/phase50_integer_curvature_certificate.log)
+**Reproduction.** Run the following from the branch’s `research/erdos-142` directory with standard-library Python and assertions enabled. The saved transcript includes the number excluded by each obstruction. [Certificate and witnesses](../work/phase50_integer_curvature_certificate.py) · [Transcript](../work/phase50_integer_curvature_certificate.log)
 
 ~~~sh
 python work/phase50_integer_curvature_certificate.py
