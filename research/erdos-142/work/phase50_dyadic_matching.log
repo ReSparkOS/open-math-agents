@@ -1,0 +1,4 @@
+30352 states, 582566 merged edges, 612918 raw edges
+17 updating rounds; potential histogram {0: 14749, 1: 7440, 2: 2799, 3: 773, 4: 352, 5: 129, 6: 62, 7: 20, 8: 14, 9: 2257, 10: 1159, 11: 442, 12: 33, 13: 26, 14: 10, 15: 12, 18: 66, 19: 9}
+all dual inequalities pass; tile of size 8 has overlaps (1, 4, 2, 2)
+32-point product cap has overlaps (4, 16, 8, 8)

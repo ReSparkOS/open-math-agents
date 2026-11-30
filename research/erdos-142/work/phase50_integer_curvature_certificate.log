@@ -1,0 +1,4 @@
+n=8 all 4096 normalized mod-4 assignments: 17 survive, 17 distinct candidate patterns, 24 target subsets. Obstructions={'forced zero': 10, 'inconsistent unit': 13, 'integer divisibility': 1}; K_Z(8)=6.
+n=10 all 65536 normalized mod-4 assignments: 457 survive, 451 distinct candidate patterns, 1050 target subsets. Obstructions={'forced zero': 556, 'inconsistent unit': 439, 'integer divisibility': 55}; K_Z(10)=9.
+n=12 all 1048576 normalized mod-4 assignments: 3536 survive, 3530 distinct candidate patterns, 19075 target subsets. Obstructions={'forced zero': 11277, 'inconsistent unit': 7027, 'integer divisibility': 771}; K_Z(12)=13.
+All 495 target subsets excluded over the rationals; K_Q(8)=7.
