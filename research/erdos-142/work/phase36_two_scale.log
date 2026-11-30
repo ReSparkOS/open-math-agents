@@ -1,0 +1,10 @@
+M 4 a 1/64 disk-mass lower 23/73728 upper 15/32768 outer-square step length 1/128
+M 4 a 1/64 disk-mass lower 23/73728 upper 15/32768 outer-square step length 1/128
+M 16 a 1/256 disk-mass lower 95/4718592 upper 63/2097152 outer-square step length 1/2048
+M 16 a 1/64 disk-mass lower 23/294912 upper 15/131072 outer-square step length 1/512
+M 64 a 1/1024 disk-mass lower 383/301989888 upper 255/134217728 outer-square step length 1/32768
+M 64 a 1/64 disk-mass lower 23/1179648 upper 225/4194304 outer-square step length 1/1024
+M 256 a 1/4096 disk-mass lower 1535/19327352832 upper 1023/8589934592 outer-square step length 1/524288
+M 256 a 1/64 disk-mass lower 1771/75497472 upper 225/4194304 outer-square step length 1/1024
+M 512 a 1/8192 disk-mass lower 3071/154618822656 upper 2047/68719476736 outer-square step length 1/2097152
+M 512 a 1/64 disk-mass lower 7751/301989888 upper 225/4194304 outer-square step length 1/1024
