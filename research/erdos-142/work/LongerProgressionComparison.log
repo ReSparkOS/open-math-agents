@@ -1,0 +1,14 @@
+Lean and the two pinned repositories:
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
+0df444a360eaa60ab8c11dca51a86af692955474
+Upstream definition spelling:
+32:noncomputable abbrev r := Set.IsAPOfLengthFree.maxCard
+Rebuild original upstream definition module from source:
+Comparison and specialized bound:
+aab3f9aec79f3ff98e6030f1a4baa1dfac61ea398b0fd6d6cbe715d6fc2900ac  LongerProgressionComparison.lean
+'LongerProgressionComparison.free_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongerProgressionComparison.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongerProgressionComparison.roth_le_longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongerProgressionComparison.length_three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongerProgressionComparison.eventual_all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+m=13: ordinary=12, wrapped=2 (both orientations)
+m=17: ordinary=22, wrapped=2 (both orientations)
+m=29: ordinary=68, wrapped=2 (both orientations)
+m=101: ordinary=848, wrapped=2 (both orientations)
+m=321: ordinary=8586, wrapped=2 (both orientations)
+78 moduli, 233870 ordinary and 156 wrapped rows verified
+m=5: four distinct words of uniform content form a progression: [(4, 2, 0, 1), (0, 1, 2, 4), (1, 0, 4, 2), (2, 4, 1, 0)]
+m=13, n=3: largest level at 59, 15 vectors; no four-row
