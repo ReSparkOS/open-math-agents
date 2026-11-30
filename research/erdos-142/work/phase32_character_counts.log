@@ -1,0 +1,11 @@
+All 353 prime/index pairs at odd primes below 200 passed.
+q 17 m 4 proper steps from 1 for k=3..9: [0, 0, 0, 0, 0, 0, 0]
+q 29 m 2 proper steps from 1 for k=3..9: [6, 2, 0, 0, 0, 0, 0]
+q 31 m 3 proper steps from 1 for k=3..9: [2, 0, 0, 0, 0, 0, 0]
+q 41 m 2 proper steps from 1 for k=3..9: [8, 4, 2, 0, 0, 0, 0]
+q 97 m 4 proper steps from 1 for k=3..9: [6, 2, 0, 0, 0, 0, 0]
+q 65537 m 4 proper steps from 1 for k=3..9: [4094, 1064, 276, 66, 16, 4, 0]
+q=29, m=2; k=4; step 4 ; r3(4) 3 ; exact cap in H 6 ; averaging bound 10
+shifted q 257 orders (2, 4) k 4 exceptional anchors 15 slot totals [40, 40, 40, 40]
+shifted q 262147 orders (2, 2) k 3 exceptional anchors 7 slot totals [16456, 16456, 16456]
+rigorous shifted survivor fraction bound 51740510112/59841606425

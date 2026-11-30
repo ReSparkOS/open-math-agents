@@ -1,0 +1,4 @@
+sharp convex-box examples in dimensions 1..7, largest count 256
+same-parity same-box pairs checked 381
+window families 5461 progression-free 2246 using both separated bands 1187 deep sites 1245
+exact postselected histogram second moments checked 9
