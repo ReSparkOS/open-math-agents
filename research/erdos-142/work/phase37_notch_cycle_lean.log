@@ -1,0 +1,3 @@
+'JointCornerNotchCycle.restored_notch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerNotchCycle.no_strict_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerNotchCycle.zone_area' depends on axioms: [propext, Classical.choice, Quot.sound]
