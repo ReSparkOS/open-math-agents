@@ -1,0 +1,22 @@
+L 7/12 optimal shift in 44774212383 44774212384 over 1000000000000
+limiting area in 297131807299 297131807300 over 1000000000000
+L 18/31 optimal shift in 46013601650 46013601651 over 1000000000000
+limiting area in 297134904365 297134904366 over 1000000000000
+xi = 1/500000000 profile tangents = [(Fraction(1, 1), Fraction(0, 1))] old separator = 1/1000000000
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+L,d,delta 18/31 21/62 23/500 exact guard minimum 383093719/60062500000
+area at positive trim 297134903293 297134903341 over 1000000000000
+coefficient upper 2646363551691 over 1000000000000

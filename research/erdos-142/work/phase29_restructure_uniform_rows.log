@@ -1,0 +1,32 @@
+xi = 2*trim profile tangents = [(Fraction(1, 1), Fraction(0, 1))] old separator = trim
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+All 212 queries UNSAT for L = 7/12 and displacement in 4477/100000 2239/50000
+xi = 2*trim profile tangents = [(Fraction(1, 1), Fraction(0, 1))] old separator = trim
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+All 212 queries UNSAT for L = 18/31 and displacement in 23/500 461/10000
