@@ -1,0 +1,5 @@
+balanced 9-caps at n=3: 72
+(1) 81*E2 + E1 over 150 random pairs of balanced 9-caps: balanced everywhere in 150; smallest best ratio 1.0000 (E2=(0, 1, 3, 7, 10, 15, 18, 22, 24), E1=(0, 2, 3, 7, 8, 10, 19, 23, 26), block (0, 1), 56 active blocks) [44s]
+(2) n=4, [0,81): random-greedy caps (size, best class, ratio, block, active blocks, balanced): [(21, 11, 1.5714, (0, 2), 9, False), (22, 11, 1.5, (0, 2), 9, False), (21, 9, 1.2857, (0, 3), 9, False)] [46s]
+(2) n=5, [0,243): random-greedy caps (size, best class, ratio, block, active blocks, balanced): [(39, 18, 1.3846, (2, 4), 16, False), (39, 19, 1.4615, (1, 3, 4), 17, False), (39, 18, 1.3846, (1, 2), 17, False)] [48s]
+(2) n=6, [0,729): random-greedy caps (size, best class, ratio, block, active blocks, balanced): [(73, 36, 1.4795, (2, 4, 5), 44, False), (73, 34, 1.3973, (1, 3, 4), 35, False), (71, 32, 1.3521, (4, 5), 46, False)] [51s]
