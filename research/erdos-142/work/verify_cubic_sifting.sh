@@ -18,6 +18,11 @@ modules=(
   CubicSiftMixedNormAudit CubicSiftTensorAudit CubicSiftRealKernelAudit
   CubicSiftSemigroupAudit CubicSiftMomentAudit CubicSiftProductMomentAudit
   CubicSiftClipAudit CubicSiftSubgroupDensityAudit CubicSiftEndpointCostAudit
+  CubicSiftSamplingStabilityAudit CubicSiftBoundedDifferencesAudit
+  CubicSiftSamplingMeanAudit CubicSiftSimultaneousAudit CubicSiftUniformRoundingAudit
+  CubicSiftWeightedInputAudit CubicSiftRoundingScaleAudit CubicSiftRoundedInputAudit
+  CubicSiftCrtWitnessAudit CubicSiftCyclicTransportAudit CubicSiftCyclicRefutation
+  CubicSiftLocalBohrAudit CubicSiftLocalWitnessAudit CubicSiftSuccessAudit CubicSiftLocalRefutation
 )
 for name in "${modules[@]}"; do
   printf '\n%s\n' "$name.lean"
