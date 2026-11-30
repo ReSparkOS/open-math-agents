@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'QuarterShiftOddObstruction.four_lifts_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterShiftOddObstruction.partner_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterShiftOddObstruction.no_double_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterShiftOddObstruction.rational_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
