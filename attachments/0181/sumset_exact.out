@@ -1,0 +1,6 @@
+mode baseline: 5 old pieces, 15 Minkowski sums; overlapping (sum, k, region) cases: 0; total overlap area 0 = 0.000e+00
+mode trade: 6 old pieces, 21 Minkowski sums; overlapping (sum, k, region) cases: 0; total overlap area 0 = 0.000e+00
+mode shift_only: 5 old pieces, 15 Minkowski sums; overlapping (sum, k, region) cases: 3; total overlap area 2443789866193290422007654425845831/569953861834091667576366171722232960 = 4.288e-03
+   (4, (0, 0), 'shoulder1', 0.0014453374182056616)
+   (4, (0, 0), 'shoulder2', 0.0014338304915136946)
+   (4, (0, 0), 'shoulder0', 0.0014085297967743936)
