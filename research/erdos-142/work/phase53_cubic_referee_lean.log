@@ -1,0 +1,28 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+
+CubicSiftProgressionAudit.lean
+'CubicSiftProgressionAudit.progression_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProgressionAudit.product_progression_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProgressionAudit.below_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftLocalAudit.lean
+'CubicSiftLocalAudit.autocorrelation_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.normalized_indicator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.uniform_indicator_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.relative_density_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.card_in_tag_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.ordered_progressions_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftOneSiteAudit.lean
+'CubicSiftOneSiteAudit.entropy_renyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.centered_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.complex_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.four_mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.finite_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftTailAudit.lean
+'CubicSiftTailAudit.skew_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.mgf_implies_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.level_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.crt_size' depends on axioms: [propext, Classical.choice, Quot.sound]
