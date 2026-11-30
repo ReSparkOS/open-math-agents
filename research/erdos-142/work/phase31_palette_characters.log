@@ -1,0 +1,6 @@
+p,d,M,r: (3, 2, 4, 0) matrices 6561 first moment 8/81 good 6240
+p,d,M,r: (5, 2, 3, 0) matrices 15625 first moment 24/125 good 14880
+p,d,M,r: (7, 1, 3, 1) matrices 343 first moment 162/343 good 264
+guaranteed limiting dimension fraction bracket: (0.142791045136,0.142791045137)
+half-cube fraction bracket: (0.11247627,0.11247628)
+p=29 search: matrix [(2, 17), (7, 25), (15, 10), (17, 5)] resulting cap 4 [(7, 14), (12, 20), (16, 6), (28, 8)]
