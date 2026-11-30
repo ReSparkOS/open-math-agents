@@ -1,0 +1,8 @@
+old incl. diagonal cut, per piece 209687/1292832 53124999200000003/1200000000000000000 109375000249999991/6000000000000000000
+one odd sheet in base coordinates 319187498191/2412000000000
+zero sheet, base trillionths 25093001242 25093001243
+full physical area / 10^15 297131806338957 297131806338958
+full area coefficient / 10^12 2646374915852 2646374915853
+lower old mixed rank surplus > 671874933/134000000000
+z3-solver 5.4.1
+UNSAT exact physical queries {'two old to new': 9, 'actual mixed score ratio': 27, 'new midpoint and tag lifting': 54, 'ordinary chord on old points': 9, 'old and new disjoint': 3} ; total 102

@@ -8,7 +8,7 @@ import sys
 from phase19_shifted_audit import axiom_reports, build_roots, compile_module
 
 models = sys.argv[5:] or ["CornerTriangle", "CornerOptimal"]
-if any(m not in {"CornerTriangle", "CornerOptimal"} for m in models):
+if any(m not in {"CornerTriangle", "CornerOptimal", "FlatCorner"} for m in models):
     raise ValueError("unknown model")
 graph = build_roots([m+"Headline" for m in models])
 reports = 0

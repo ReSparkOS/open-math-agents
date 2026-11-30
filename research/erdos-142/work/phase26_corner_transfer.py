@@ -32,7 +32,7 @@ def generate(name):
         candidates = (
             *decimal_pair(area, 14), *decimal_pair(log, 13),
             *decimal_pair(x, 15), *decimal_pair(c, 9),
-            decimal_pair(c, 9 if name == "CornerOptimal" else 7)[1]
+            decimal_pair(c, 7 if name == "CornerTriangle" else 9)[1]
         )
     old_numbers = ("0.29659122069937", "0.29659122069938", "0.1708939116036",
                    "0.1708939116038", "0.08523960673893", "0.08523960673895",
@@ -42,7 +42,8 @@ def generate(name):
         for a,b in zip(old_numbers, candidates, strict=True):
             content = content.replace(a,b)
         return content
-    for kind in ("Coefficient", "Area", "Headline"):
+    kinds = ("Coefficient", "Headline") if name == "FlatCorner" else ("Coefficient", "Area", "Headline")
+    for kind in kinds:
         file = OUT / f"CornerTrade{kind}.lean"
         (OUT / f"{name}{kind}.lean").write_text(convert(file.read_text(encoding="utf8")), encoding="utf8")
     scope = ROOT / "work/phase25_corner_integer_scope.lean"
@@ -51,6 +52,6 @@ def generate(name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=("CornerTriangle", "CornerOptimal"))
+    parser.add_argument("model", choices=("CornerTriangle", "CornerOptimal", "FlatCorner"))
     generate(parser.parse_args().model)
 

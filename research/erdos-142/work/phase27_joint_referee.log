@@ -1,0 +1,21 @@
+xi = 1/90 profile tangents = [(Fraction(103105, 164738), Fraction(66924, 82369))] old separator = 1/1000000000
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
+Area interval 29807455597/100000000000 14903728053/50000000000 (0.29807455597, 0.29807456106)
+Coefficient bracket 26429187198/10000000000 26429187386/10000000000 perspective exponent 17863636150
+params Candidate(d=Fraction(13, 40), L=Fraction(47, 80), xi=Fraction(1, 90), anchor=Fraction(2, 13), cut=Fraction(5, 114), eps=Fraction(1, 1000000000)) g 404409/411845 delta 134803/3130022
+net area numerator over 10^12: 297130087803 297130092894
+coefficient upper numerator over 10^12: 2646381221990 amplification exponent: 17863636150
+(Fraction(297130087803, 1000000000000), Fraction(148565046447, 500000000000))
