@@ -1,0 +1,2 @@
+G=[7, 7, 3] target=56 k0=3 top cases=5 T=60.0
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 1, 1)], 'result': 'UNSAT', 'secs': 4.4, 'iters': 23, 'newcores': 85, 'pool': 85}

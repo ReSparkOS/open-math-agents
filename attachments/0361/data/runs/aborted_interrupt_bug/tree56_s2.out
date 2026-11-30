@@ -1,0 +1,77 @@
+G=[7, 7, 3] target=56 k0=3 top cases=6 T=60.0
+{'prefix': [(0, 0, 0), (0, 0, 1), (0, 1, 1)], 'result': 'UNSAT', 'secs': 2.6, 'iters': 22, 'newcores': 81, 'pool': 81}
+Exception in thread Thread-2248:
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1)], 'result': 'TIMEOUT', 'secs': 60.3, 'iters': 2227, 'newcores': 8847, 'pool': 8928}
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 1344, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/erdos142/g6/code/cegar_tree.py", line 36, in <lambda>
+    timer = threading.Timer(left, lambda: s.interrupt()); timer.start()
+                                          ~~~~~~~~~~~^^
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 1214, in interrupt
+    self.solver.interrupt()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 2838, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 0, 1)], 'result': 'UNSAT', 'secs': 1.1, 'iters': 1, 'newcores': 0, 'pool': 8928}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 0, 2)], 'result': 'UNSAT', 'secs': 1.9, 'iters': 1, 'newcores': 0, 'pool': 8928}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 1, 1)], 'result': 'UNSAT', 'secs': 2.5, 'iters': 1, 'newcores': 0, 'pool': 8928}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 1, 2)], 'result': 'UNSAT', 'secs': 1.7, 'iters': 1, 'newcores': 0, 'pool': 8928}
+Exception in thread Thread-2253:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 1344, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/erdos142/g6/code/cegar_tree.py", line 36, in <lambda>
+    timer = threading.Timer(left, lambda: s.interrupt()); timer.start()
+                                          ~~~~~~~~~~~^^
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 1214, in interrupt
+    self.solver.interrupt()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 0)], 'result': 'UNSAT', 'secs': 94.6, 'iters': 1, 'newcores': 0, 'pool': 8928}
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 2838, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Exception in thread Thread-2298:
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1)], 'result': 'TIMEOUT', 'secs': 60.1, 'iters': 46, 'newcores': 178, 'pool': 9106}
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 1344, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/erdos142/g6/code/cegar_tree.py", line 36, in <lambda>
+    timer = threading.Timer(left, lambda: s.interrupt()); timer.start()
+                                          ~~~~~~~~~~~^^
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 1214, in interrupt
+    self.solver.interrupt()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/erdos142/g6/venv/lib/python3.13/site-packages/pysat/solvers.py", line 2838, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 0, 1)], 'result': 'UNSAT', 'secs': 1.2, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 0, 2)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 1, 1)], 'result': 'UNSAT', 'secs': 1.8, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 1, 2)], 'result': 'UNSAT', 'secs': 1.1, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 2, 0)], 'result': 'UNSAT', 'secs': 1.9, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 2, 2)], 'result': 'UNSAT', 'secs': 1.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 3, 0)], 'result': 'UNSAT', 'secs': 0.4, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 3, 2)], 'result': 'UNSAT', 'secs': 0.4, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 4, 0)], 'result': 'UNSAT', 'secs': 4.9, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 4, 1)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 4, 2)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 5, 0)], 'result': 'UNSAT', 'secs': 3.7, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 5, 1)], 'result': 'UNSAT', 'secs': 3.7, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 5, 2)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 6, 0)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 6, 1)], 'result': 'UNSAT', 'secs': 2.7, 'iters': 1, 'newcores': 0, 'pool': 9106}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 3, 1), (0, 2, 1), (0, 6, 2)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'newcores': 0, 'pool': 9106}

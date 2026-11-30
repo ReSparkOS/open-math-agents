@@ -1,0 +1,4 @@
+G=[7, 7, 3] target=56 k=3 cases=20
+{'prefix': [(0, 0, 0), (0, 0, 1), (0, 0, 2)], 'result': 'UNSAT', 'secs': 0.0, 'iters': 1, 'cores': 0}
+{'prefix': [(0, 0, 0), (0, 0, 1), (0, 1, 1)], 'result': 'UNSAT', 'secs': 2.9, 'iters': 23, 'cores': 79}
+{'prefix': [(0, 0, 0), (0, 1, 0), (0, 0, 1)], 'result': 'UNSAT', 'secs': 4.0, 'iters': 22, 'cores': 80}

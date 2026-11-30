@@ -1,0 +1,5 @@
+{"prefix": [[0, 0, 0], [0, 0, 1], [0, 0, 2]], "result": "TRIVIAL-UNSAT", "secs": 0.0}
+{"prefix": [[0, 0, 0], [0, 0, 1], [0, 1, 0]], "result": "UNSAT", "secs": 140.38}
+{"prefix": [[0, 0, 0], [0, 0, 1], [0, 1, 1]], "result": "UNSAT", "secs": 157.96}
+{"prefix": [[0, 0, 0], [0, 0, 1], [0, 1, 2]], "result": "UNSAT", "secs": 164.4}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 0, 1]], "result": "UNSAT", "secs": 223.16}

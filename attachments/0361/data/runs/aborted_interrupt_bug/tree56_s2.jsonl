@@ -1,0 +1,25 @@
+{"prefix": [[0, 0, 0], [0, 0, 1], [0, 1, 1]], "result": "UNSAT", "secs": 2.6, "iters": 22, "newcores": 81, "pool": 81}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1]], "result": "TIMEOUT", "secs": 60.3, "iters": 2227, "newcores": 8847, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 0, 1]], "result": "UNSAT", "secs": 1.1, "iters": 1, "newcores": 0, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 0, 2]], "result": "UNSAT", "secs": 1.9, "iters": 1, "newcores": 0, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 1, 1]], "result": "UNSAT", "secs": 2.5, "iters": 1, "newcores": 0, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 1, 2]], "result": "UNSAT", "secs": 1.7, "iters": 1, "newcores": 0, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 0]], "result": "UNSAT", "secs": 94.6, "iters": 1, "newcores": 0, "pool": 8928}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1]], "result": "TIMEOUT", "secs": 60.1, "iters": 46, "newcores": 178, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 0, 1]], "result": "UNSAT", "secs": 1.2, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 0, 2]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 1, 1]], "result": "UNSAT", "secs": 1.8, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 1, 2]], "result": "UNSAT", "secs": 1.1, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 2, 0]], "result": "UNSAT", "secs": 1.9, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 2, 2]], "result": "UNSAT", "secs": 1.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 3, 0]], "result": "UNSAT", "secs": 0.4, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 3, 2]], "result": "UNSAT", "secs": 0.4, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 4, 0]], "result": "UNSAT", "secs": 4.9, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 4, 1]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 4, 2]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 5, 0]], "result": "UNSAT", "secs": 3.7, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 5, 1]], "result": "UNSAT", "secs": 3.7, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 5, 2]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 6, 0]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 6, 1]], "result": "UNSAT", "secs": 2.7, "iters": 1, "newcores": 0, "pool": 9106}
+{"prefix": [[0, 0, 0], [0, 1, 0], [0, 3, 1], [0, 2, 1], [0, 6, 2]], "result": "UNSAT", "secs": 0.0, "iters": 1, "newcores": 0, "pool": 9106}

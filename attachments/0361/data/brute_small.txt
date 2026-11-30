@@ -1,0 +1,30 @@
+== 5 5
+size 9: 313500
+size 10: 88000
+max 10
+--: line 1: bc: command not found
+t=
+== 3 3 3
+size 8: 63180
+size 9: 2106
+max 9
+--: line 1: bc: command not found
+t=
+== 25
+size 12: 58000
+size 13: 4750
+max 13
+--: line 1: bc: command not found
+t=
+== 27
+size 13: 67311
+size 14: 5103
+max 14
+--: line 1: bc: command not found
+t=
+== 9 3
+size 11: 230364
+size 12: 5832
+max 12
+--: line 1: bc: command not found
+t=
