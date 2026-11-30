@@ -1,0 +1,8 @@
+A further improvement of Behrend's construction, with a formally verified proof
+Jordan Rhodes, 30 November 2026 (31 pages)
+
+SHA-256
+5ad96760a60372427c9568c0c6c87208fa338042298c8bb97e35b2016a760d83  behrend-further.tex
+2d024c467f643ed90b18fc7398b04ef598478f138a4d38c4f188e6910ba70f99  behrend-further.pdf
+
+The Lean sources cited in the paper are in research/erdos-142/outputs/ in this same commit.

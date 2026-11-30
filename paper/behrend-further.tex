@@ -1,0 +1,1211 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{alltt}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\lev}{s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thst}{\theta_*}
+\newcommand{\thone}{\theta_1}
+\DeclareMathOperator{\vol}{\mu}
+
+\title[A further improvement of Behrend's construction]{A further improvement of Behrend's construction,\\ with a formally verified proof}
+\author{Jordan Rhodes}
+\date{30 November 2026}
+
+\begin{document}
+
+\begin{abstract}\sloppy
+Let $r_3(N)$ be the largest size of a subset of $\{1,\dots,N\}$ with no non-trivial three-term arithmetic progression. We prove $r_3(N)\ge N\,2^{-2.6398037150075010\sqrt{\log_2 N}}$ for all sufficiently large $N$. The proof is formally verified in Lean~4 with Mathlib, end to end: from an explicit planar block down to Mathlib's integer Roth number \texttt{rothNumberNat}, with no axioms beyond Lean's standard ones. The constructions and their Lean proofs were produced by ChatGPT; Claude recompiled every proof from an empty build directory and checked every construction with its own numerical model (see the acknowledgements).
+
+This improves the recent result of Elsholtz, Hunter, Proske and Sauermann, which, together with Hunter's independent preprint, gave the first improvement of the constant in Behrend's lower bound. They proved $r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2N}}$ with $C=2\sqrt{\log_2(24/7)}\approx 2.666539$. Their method turns a two-dimensional ``building block'' of area $\theta$ into the constant $2\sqrt{\log_2(1/\theta)}$. Their block has area approaching $7/24\approx0.29167$; our final block has area above $0.2989257$.
+
+We reach it in steps. The first construction, proved in full, cuts the EHPS block, rebuilds the removed cap from doubled copies of a thin strip, and adds a curved region in an empty quadrant. After a shift of the level boundaries it has area $\thone=4823/18432+(43/768)\log(43/24)\approx 0.2943146$ and constant $2.656742$. With the boundaries kept fixed, we show that $\thst=77/288+(5/96)\log(5/3)\approx0.2939666$ is the supremum of the areas in a natural family. Twelve further constructions then break the hypotheses of that family. They are a raised strip with a deleted corner, an exposed ``shoulder'' above the strip, a quarter edge, wider strips with a half-width cap, a variable cut with a curved corner guard, a level-dependent wall in the old polygons that moves the pole of the rank function, a concave wall made of three supporting lines, a trade that gives up a small triangle of old area to move the shoulder, a simpler tile with a flat wall and no guard, a small patch of new points placed above all other heights, with one old vertex notched to make room, a second patch, using the fourth tag, in a seam opened by a sloped cut, and a convex perspective level on that seam that lets its third lift grow behind a curved gate.
+
+We deduce $\liminf_{n\to\infty} r_3(\F_p^n)^{1/n}/p\ge0.54674$ for every odd prime $p$; for small $p$ finite peelable sets give more. Finally, a computer-assisted argument shows that no planar building block of this kind has area exceeding $166/441$, so two-dimensional blocks cannot give a constant below $2.3745$; one further search, not yet independently reproduced, would improve this to $163/441$ and $2.3966$. The finite-field corollary and the optimality and limitation results are not formalized.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A set $A$ of integers is \emph{progression-free} if it contains no three distinct elements $a,b,c$ with $a+c=2b$. Let $r_3(N)$ denote the maximum size of a progression-free subset of $\{1,\dots,N\}$. Roth~\cite{Roth} proved $r_3(N)=o(N)$.
+
+After a long line of work, Kelley and Meka~\cite{KM} proved the first upper bound of the same shape as the lower bounds, namely $r_3(N)\le N\exp(-c(\log N)^{\beta})$ with $\beta=1/12$. The exponent was improved to $1/9$ by Bloom and Sisask~\cite{BS-improve} (see also~\cite{BS-expo}). Recently Raghavan~\cite[Theorem~1.4]{Raghavan} improved it to $1/6$, up to a doubly logarithmic factor: $r_3(N)\le N\exp\bigl(-c(\log N)^{1/6}(\log\log N)^{-1/6}\bigr)$.
+
+In the other direction, Behrend~\cite{Behrend} showed in 1946 that
+\begin{equation}\label{eq:behrend}
+  r_3(N)\ \ge\ N\,2^{-(2\sqrt2+o(1))\sqrt{\log_2 N}}.
+\end{equation}
+For almost eighty years only the $o(1)$ term in~\eqref{eq:behrend} was improved~\cite{Elkin,GreenWolf}. In 2024 Elsholtz, Hunter, Proske and Sauermann~\cite{EHPS} (henceforth EHPS) improved the constant itself: they proved $r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2N}}$ with $C=2\sqrt{\log_2(24/7)}\approx 2.666539$. Their joint paper grew out of two preprints from January 2024. One, by Elsholtz, Proske and Sauermann~\cite{EPS}, gave new constructions in $\F_p^n$. The other, by Hunter~\cite{Hunter}, independently improved the constant to about $2.706$. The asymptotic behaviour of $r_3(N)$ is Erd\H{o}s Problem~\#142~\cite{ErdosProblems}, and it remains wide open.
+
+The EHPS argument reduces the problem to a two-dimensional question. Call a measurable set $T\subseteq(0,1)^2$ together with a bounded measurable function $H\colon T\to\R$ an \emph{admissible block} if
+\begin{equation}\label{eq:admissible}
+  H(x)+H(z)-2H(y)\ \ge\ |x-z|^2
+  \qquad\text{whenever } x,y,z\in T \text{ and } x+z\equiv 2y \pmod{\Z^2}.
+\end{equation}
+Here $|x-z|$ is the Euclidean distance between the points of $(0,1)^2$ themselves, not their distance on the torus. EHPS show that admissible blocks of area approaching $\theta$ yield the constant $2\sqrt{\log_2(1/\theta)}$ (Theorem~\ref{thm:transfer} below). Their block has area approaching $7/24$. They remark that their construction is ``somewhat ad-hoc'', and that a block of larger area would automatically improve the constant~\cite[\S1--2]{EHPS}. This paper provides such blocks.
+
+\begin{theorem}[formally verified]\label{thm:record}
+For all sufficiently large $N$,
+\[
+  r_3(N)\ \ge\ N\,2^{-2.6398037150075010\sqrt{\log_2 N}} .
+\]
+\end{theorem}
+
+{\sloppy The theorem comes from the flat family of Section~\ref{sec:flat}, at $L=\frac{11}{19}$, with one old vertex notched, a small patch of new points added above all other heights (Section~\ref{sec:patch}), and a second patch in a seam opened by a sloped cut (Section~\ref{sec:seam}), whose level is a convex perspective function and whose third lift is admitted behind a curved gate (Section~\ref{sec:gate}). Its witness has total area at least $\theta_W=0.2989257505675837$. For this value, $2\sqrt{\log_2(1/\theta_W)}=2.6398037150075009\ldots<2.6398037150075010$. As the trims tend to zero, the same witness has area $0.29892575\ldots$, and with the whole curved gate filled the block has area $0.29893073\ldots$, corresponding to the constant $2.6397854\ldots$. These limiting values were computed numerically and are not formalized. Table~\ref{tab:steps} lists all the constructions.\par}
+
+Sections~\ref{sec:construction}--\ref{sec:area} prove the first construction in full. Section~\ref{sec:further} builds the later ones on the same architecture.
+
+\begin{theorem}[formally verified; the first construction]\label{thm:main}
+Let
+\[
+\thone=4823/18432+(43/768)\log(43/24),\qquad C_1=2\sqrt{\log_2(1/\thone)},
+\]
+where $\log$ is the natural logarithm. Then $2.6567415489078<C_1<2.6567415489081$. For every $\eps>0$ and all sufficiently large $N$,
+\[
+  r_3(N)\ \ge\ N\,2^{-(C_1+\eps)\sqrt{\log_2 N}} .
+\]
+In particular $r_3(N)\ge N\,2^{-2.656742\sqrt{\log_2 N}}$ for all sufficiently large $N$.
+\end{theorem}
+
+Numerically $\thone=0.29431461\ldots$, compared with $7/24=0.29166666\ldots$. This is a relative gain in area of about $0.91\%$, and it lowers the constant from $2.666539\ldots$ to $C_1=2.656741\ldots$.
+
+\begin{remark}[Formal verification]
+Theorems~\ref{thm:record} and~\ref{thm:main} have been formalized in the Lean~4 proof assistant~\cite{Lean4}, building on the Mathlib library~\cite{Mathlib}. The formal statements concern Mathlib's \texttt{rothNumberNat}. Each development covers all the mathematics used for its theorem:
+\begin{itemize}
+\item the height inequality on the old part of the block;
+\item the construction and admissibility of the new blocks;
+\item the exact limiting area for Theorem~\ref{thm:main}, and, for Theorem~\ref{thm:record}, the certified lower bound $\theta_W$ for the area of an explicit finite witness made of rational trapezoids and curved sectors;
+\item the transfer from planar blocks to integers;
+\item the numerical bounds on the constants.
+\end{itemize}
+Each development compiles with no axioms beyond Lean's standard ones; see Section~\ref{sec:lean}. Each was written by ChatGPT and recompiled by Claude from an empty build directory, with identical axiom reports.
+
+By contrast, Theorem~\ref{thm:ff} and the optimality and limitation results of Sections~\ref{sec:optimality} and~\ref{sec:ceiling} are not formalized. Theorem~\ref{thm:ff} is a paper deduction from the formally verified block. Section~\ref{sec:optimality} is a paper proof. Section~\ref{sec:ceiling} rests on exhaustive computer searches. The bound $166/441$ uses only stages that were reproduced by independent implementations; the sharper $163/441$ also needs the exclusion of $56$ points in~\ref{it:F2}, which has not been reproduced by a fully independent implementation (Remark~\ref{rem:computations}).
+\end{remark}
+
+The improvement in area leads, by the EHPS method, to improvements for other abelian groups. We record the case of finite fields.
+
+\begin{theorem}\label{thm:ff}
+Let $p$ be an odd prime and $b_p=\lceil p^2\theta_W\rceil$, where $\theta_W=0.2989257505675837$ is the certified lower bound for the area of the witness of Theorem~\ref{thm:record}. Then $r_3(\F_p^n)\gg_p b_p^{\,n/2}/\sqrt n$, and consequently
+\[
+  \liminf_{n\to\infty}\frac{r_3(\F_p^n)^{1/n}}{p}\ \ge\ \frac{\sqrt{b_p}}{p}\ \ge\ \sqrt{\theta_W}=0.5467410\ldots .
+\]
+\end{theorem}
+For comparison, the EHPS block gives the factor $\sqrt{7/24}=0.5400617\ldots$, and the classical constructions give~$1/2$. This area bound is useful only for large $p$. For small $p$, finite peelable subsets of $\F_p^2$ give better constants; for example $\sqrt{19}/7\approx0.623$ for $p=7$ (Remark~\ref{rem:smallp}).
+
+\subsection*{The construction in brief}
+Our blocks keep most of the EHPS block. The EHPS block consists of three polygons whose \emph{levels} $x_1+x_2$ are bounded by $2/3$, $7/6$ and $17/12$. We move the first two boundaries to $2/3+t$ and $7/6+t$, and cut the block at the level $31/24+t$. The cap above the cut is rebuilt from ``doubled'' copies of a thin strip. This frees room for a new curved region in the quadrant $(0,1/2)^2$, which the EHPS block does not use. A convex ``rank'' function makes every mixed row gain enough height (Section~\ref{sec:construction}).
+
+The limiting area as a function of the shift is
+\[
+\Phi(t)=\frac7{24}-\frac{3t^2}{2}+\frac14\Bigl(2Lh\log\frac Lh-\frac{L^2}2-Lh+\frac{3h^2}2\Bigr),\qquad L=\frac5{12}-2t,\quad h=\frac14
+\]
+(Proposition~\ref{prop:area}). Here $\Phi(0)=\thst=77/288+(5/96)\log(5/3)\approx0.2939666$, with constant $C_*=2.658026\ldots$, and $\Phi(-\frac1{64})=\thone$. The function $\Phi$ is strictly concave and is maximized at $t_0\approx-0.0156088$, where $\Phi(t_0)-\thone<4.3\cdot10^{-10}$. We use the rational shift $t=-1/64$.
+
+The following two results show both why the parameters are what they are and how far the method can go.
+
+\begin{theorem}[informal; see Theorem~\ref{thm:family}]\label{thm:family-informal}
+Suppose the EHPS polygons are kept fixed ($t=0$), and only the cut, the strip and the rank functions are varied, as described in Section~\ref{sec:optimality}. Then no admissible block of this kind has area exceeding $\thst$.
+\end{theorem}
+
+\begin{theorem}[computer-assisted; see Remark~\ref{rem:computations}]\label{thm:ceiling}
+Let $S$ be a measurable subset of the torus $\R^2/\Z^2$. Suppose there is a function $h\colon S\to\R$, not necessarily measurable or bounded, with $h(x)+h(z)>2h(y)$ whenever $x,y,z\in S$, $x\neq z$ and $x+z=2y$. Then the Haar measure of $S$ is at most $166/441\approx 0.3764$. In particular every admissible block has area at most $166/441$. If the exhaustive search~\ref{it:F2} is correct, both bounds improve to $163/441\approx0.3696$.
+\end{theorem}
+
+Thus the supremum of the areas of admissible planar blocks lies in the interval $[\theta_W,\,166/441]$, and in $[\theta_W,\,163/441]$ if~\ref{it:F2} holds. Two-dimensional blocks therefore cannot improve the constant beyond $2\sqrt{\log_2(441/166)}=2.37452\ldots$, and not beyond $2\sqrt{\log_2(441/163)}=2.39658\ldots$ if~\ref{it:F2} holds. Behrend's constant is $2\sqrt2=2.82842\ldots$.
+
+\begin{remark}[History of this work]
+This work went through several intermediate constructions, with constants $2.666507$, $2.66157$, $2.660094$, $2.659228$ and $2.658027$. The last of these is the case $t=0$ above, and it has a separate formal proof. The value $2.660094$, from a block made of seven polygons, was communicated to the authors of~\cite{EHPS} and in a public note before the later constructions were formally verified. Theorem~\ref{thm:main} supersedes all of these, and Table~\ref{tab:steps} records what came after it.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\caption{The constructions of this paper. The \emph{limit} column is the area as all trims tend to zero (proved on paper where the text gives a closed form, and otherwise computed numerically, for the later rows with the independent numerical models); the \emph{Lean} column is the constant of the formally verified theorem for a fixed finite witness. Every Lean development was recompiled from an empty build directory by a second party.}\label{tab:steps}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Construction & Section & Limit area & Limit constant & Lean constant\\
+\midrule
+EHPS block & \cite{EHPS} & $0.2916667$ & $2.666539$ & --- \\
+Shifted cut, $t=-\frac1{64}$ & \ref{sec:construction}--\ref{sec:area} & $0.2943146$ & $2.656742$ & $2.656742$\\
+Raised strip, deleted corner & \ref{sec:raised} & $0.2943438$ & $2.656634$ & $2.656728$\\
+Shoulder over the strip & \ref{sec:shoulder} & $0.2945087$ & $2.656025$ & $2.656091$\\
+Quarter edge & \ref{sec:quarter} & --- & --- & $2.652884$\\
+Thirds cut & \ref{sec:thirds} & $0.2962134$ & $2.649748$ & $2.649759$\\
+Variable cut & \ref{sec:varcut} & $0.2962450$ & $2.649632$ & $2.6496375$\\
+Paired slant & \ref{sec:slant} & $0.2962563$ & $2.649590$ & $2.6495952$\\
+Three supports & \ref{sec:three} & $0.2962743$ & $2.649524$ & $2.6495327$\\
+Corner trade, rectangle & \ref{sec:corner} & $0.2965941$ & $2.648349$ & $2.6483597$\\
+Corner trade, triangle & \ref{sec:corner} & $0.2968656$ & $2.647352$ & $2.647383343$\\
+Flat wall, no guard & \ref{sec:flat} & $0.2971318$ & $2.646375$ & $2.646381014$\\
+Flat family, $L=\frac{18}{31}$ & \ref{sec:flat} & $0.297134904$ & $2.646363548$ & $2.646363597$\\
+Flat family, $L=\frac{371}{639}$ & \ref{sec:flat} & $0.297134905$ & $2.64636354397$ & $2.646363543977$\\
+Top patch, triangle & \ref{sec:patch} & $0.2971369$ & $2.646356$ & $2.646356057728096$\\
+Top patch, capped & \ref{sec:patch} & $0.2971382$ & $2.6463513$ & $2.6463513257172205$\\
+Top patch with a notch & \ref{sec:patch} & $0.2971430$ & $2.6463337$ & $2.6463336594379143$\\
+Seam patch, tilted & \ref{sec:seam} & $0.2974375$ & $2.6452535$ & $2.6452534526274202$\\
+Seam patch, rising & \ref{sec:seam} & $0.2978392$ & $2.6437811$ & $2.6437811269672267$\\
+Seam, perspective level & \ref{sec:gate} & $0.2988549$ & $2.6400629$ & $2.6400629450354889$\\
+Seam, curved gate & \ref{sec:gate} & $0.2989307$ & $2.6397855$ & $2.6398037150075010$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize For the quarter edge only the finite witness is recorded here.
+\end{table}
+
+\subsection*{Organization}
+\begin{itemize}
+\item Section~\ref{sec:framework} recalls the EHPS framework.
+\item Section~\ref{sec:construction} defines the new blocks, and Section~\ref{sec:proof} proves that they are admissible.
+\item Section~\ref{sec:area} computes their areas and proves Theorem~\ref{thm:main}.
+\item Section~\ref{sec:further} presents the twelve later constructions, the hole of the old sumset, and the proof of Theorem~\ref{thm:record}.
+\item Section~\ref{sec:lean} describes the formalization, and Section~\ref{sec:ff} proves Theorem~\ref{thm:ff}.
+\item Sections~\ref{sec:optimality} and~\ref{sec:ceiling} prove the limitation results.
+\item Section~\ref{sec:open} lists open problems.
+\end{itemize}
+
+\subsection*{Notation}
+For $x=(x_1,x_2)\in(0,1)^2$ write $\lev(x)=x_1+x_2$ for its \emph{level}. A \emph{row} in a set $T\subseteq(0,1)^2$ is a triple $(x,y,z)\in T^3$ with $x+z-2y\in\Z^2$. Its \emph{endpoints} are $x$ and $z$, and its \emph{middle} is $y$. The row is \emph{trivial} if $x=z$. We write $\vol$ for Lebesgue measure on $(0,1)^2$, which coincides with Haar measure on the torus.
+
+\section{The EHPS framework}\label{sec:framework}
+
+\begin{theorem}[EHPS~{\cite[Propositions~2.1--2.2 and \S3]{EHPS}}]\label{thm:transfer}
+Let $0<\theta<1$. Suppose that for every $\theta'<\theta$ there is an admissible block $(T,H)$ with $\vol(T)\ge\theta'$. Then for every $\eps>0$ and all sufficiently large $N$,
+\[
+  r_3(N)\ \ge\ N\,2^{-(2\sqrt{\log_2(1/\theta)}+\eps)\sqrt{\log_2 N}}.
+\]
+\end{theorem}
+
+EHPS state their results for their own block. However, the deduction uses only the admissibility inequality~\eqref{eq:admissible}, the area, and the bound on $H$. For the reader's convenience we sketch it; the formal version is described in Section~\ref{sec:lean}.
+
+\begin{proof}[Sketch of proof]
+Fix an admissible block $(T,H)$ of area $\theta'$ with $0\le H\le K$, and an integer $k\ge1$. Let $d=2k$ and $r=\frac12(2N)^{-1/d}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Slicing.} On $T^k\subseteq(0,1)^d$ the total height $F=\sum_{i\le k}H(x^{(i)})$ takes values in $[0,kK]$. Partition this range into intervals of length $r^2/2$. Some slice $S=\{F\in I\}$ has measure at least $\theta'^k/(1+2kK/r^2)$. If $x,y,z\in S$ satisfy $x+z\equiv 2y\pmod{\Z^d}$, then summing~\eqref{eq:admissible} over the $k$ planar factors gives
+\[
+\sum_i|x^{(i)}-z^{(i)}|^2\ \le\ F(x)+F(z)-2F(y)\ <\ r^2 .
+\]
+Hence every coordinate of $x-z$ has absolute value less than $r$.
+\item \emph{Embedding.} Choose $\beta\in(\R/\Z)^d$ such that no multiple $t\beta$ with $1\le t\le N$ lies in the cube $\{v:\|v_j\|_{\R/\Z}<r\ \text{for all } j\}$. Such $\beta$ exists by a union bound, since the cube has measure $(2r)^d=1/(2N)$. For a suitable translate $\tau$, the set $\{j\in[1,N]:\tau+j\beta\in S\}$ has at least $N\vol(S)$ elements. It is progression-free: a progression $j_1,j_2,j_3$ in it with $j_1\ne j_3$ would give a multiple $(j_1-j_3)\beta$ in the cube.
+\end{enumerate}
+Altogether $r_3(N)\gg_K N\theta'^k N^{-1/k}/k$. Taking $k\approx\sqrt{\log_2 N/\log_2(1/\theta')}$ gives
+\[
+r_3(N)\ \ge\ N\,2^{-(2\sqrt{\log_2(1/\theta')}+o(1))\sqrt{\log_2N}} .
+\]
+Finally let $\theta'\to\theta$.
+\end{proof}
+
+\subsection{The EHPS block}
+For $0<\eps<1$, EHPS~\cite[Definition~4.1]{EHPS} define $T_\eps=T_1\cup T_2\cup T_3$, where
+\begin{align*}
+  T_1&=\{x\in[\tfrac12,1)\times[0,1): \tfrac23<\lev(x)\le\tfrac76\},\\
+  T_2&=\{x\in[\tfrac12,1)\times[0,\tfrac12): \tfrac76+\eps\le\lev(x)\le\tfrac{17}{12}\},\\
+  T_3&=\{x\in[0,\tfrac12)\times[\tfrac12,1): \tfrac76+\eps\le\lev(x)\le\tfrac{17}{12},\ 2x_1+x_2\ge\tfrac32+\eps\}.
+\end{align*}
+The three pieces have areas $7/36$, $15/288-O(\eps)$ and $13/288-O(\eps)$, so $\vol(T_\eps)\ge 7/24-\eps$. Their height is
+\[
+  f_\eps(x)=\frac{24}{\eps^2}\lev(x)^2+6g(x_1),\qquad g(\sigma)=\begin{cases}\sigma^2,&\sigma<\tfrac12,\\(\sigma-\tfrac12)^2,&\sigma\ge\tfrac12,\end{cases}
+\]
+which satisfies $0\le f_\eps\le 100/\eps^2$. EHPS prove that $(T_\eps,f_\eps)$ is admissible~\cite[\S4]{EHPS}.
+
+\section{The construction}\label{sec:construction}
+
+Fix a shift $t$ with $|t|\le\frac1{32}$, and put
+\[
+A_t=\tfrac23+t,\qquad B_t=\tfrac76+t,\qquad c_t=\tfrac{31}{24}+t,\qquad L_t=3-2c_t=\tfrac5{12}-2t,\qquad h=\tfrac14 .
+\]
+Two identities drive the construction:
+\begin{equation}\label{eq:identities}
+  A_t+B_t=(2c_t-1)+h,\qquad B_t=c_t-\tfrac h2 .
+\end{equation}
+Theorem~\ref{thm:main} uses $t=-\frac1{64}$, for which $A_t=\frac{125}{192}$, $B_t=\frac{221}{192}$, $c_t=\frac{245}{192}$ and $L_t=\frac{43}{96}$.
+
+\subsection{The old part}
+For $0<\eps<1/48$ let $P_{\eps}$ be the set of $x\in(0,1)^2$ with $\lev(x)<c_t$ that lie in one of the following three open polygons:
+\begin{align*}
+  P^{\mathrm{low}}&:\quad x_1>\tfrac12,\quad A_t<\lev(x)<B_t;\\
+  P^{\mathrm{right}}&:\quad x_1>\tfrac12,\quad x_2<\tfrac12,\quad \lev(x)>B_t+\eps;\\
+  P^{\mathrm{left}}&:\quad x_1<\tfrac12,\quad x_2>\tfrac12,\quad \lev(x)>B_t+\eps,\quad 2x_1+x_2>\tfrac32+\eps.
+\end{align*}
+For $t=0$ this is the EHPS block cut at level $31/24$. For $t\ne0$ the three level boundaries move together, while the slant $2x_1+x_2>\frac32+\eps$ stays fixed. On $P_\eps$ we use the EHPS height $f_\eps$, and $0\le f_\eps\le M:=100/\eps^2$.
+
+\subsection{Bases, the strip and lifts}
+For a \emph{base point} $w\in(0,1)^2$ define
+\[
+  a(w)=1-w_1,\qquad b(w)=1-w_2,\qquad n(w)=w_1+w_2-(2c_t-1),
+\]
+so that $a+b+n=L_t$ identically. For $\eta\ge0$ define the \emph{strip}
+\[
+  \Sigma_\eta=\{w\in(0,1)^2:\ \eta<n(w)<h\}.
+\]
+Every $w\in\Sigma_0$ satisfies $2c_t-2<w_1,w_2<1$, where $2c_t-2=\frac7{12}+2t>\frac12$. Moreover $a(w),b(w)\ge0$ and $a+n\le L_t$. For $(i,j)\in\{0,1\}^2$ the \emph{lift} with \emph{tag} $(i,j)$ is
+\[
+  \lambda_{ij}(w)=\Bigl(\frac{w_1+i}{2},\frac{w_2+j}{2}\Bigr).
+\]
+The tags $(1,0)$ and $(0,1)$ are \emph{one-bit} tags, and $(0,0)$ is the \emph{zero} tag. For a one-bit tag,
+\begin{equation}\label{eq:onebitlevel}
+  \lev(\lambda_{ij}(w))=\frac{w_1+w_2+1}{2}=c_t+\frac{n(w)}2 .
+\end{equation}
+So as $w$ ranges over $\Sigma_\eta$, the lift $\lambda_{10}(w)$ fills $\{x_1<1,\ x_2<\frac12,\ c_t+\frac\eta2<\lev(x)<c_t+\frac18\}$. The lift $\lambda_{01}(w)$ fills the mirror-image region with $x_1<\frac12$. In the second region the slant condition $2x_1+x_2>3/2$ holds automatically. These two lifts rebuild the cap of the (shifted) EHPS block above the cut, up to the level $c_t+\frac18=B_t+\frac14$. The zero-tag lifts lie in $(0,\frac12)^2$, where the old part has no points.
+
+\subsection{The new part}
+Fix parameters $\eta,u,\tau>0$ with $\tau(L_t+u)\le u$, and set $C=L_t+u$. The \emph{zero patch} is
+\[
+  Z=\Bigl\{w\in\Sigma_\eta:\ (1+\tau)\,h\,(C-a(w))\ <\ n(w)\,\bigl(C-\tfrac{a(w)}2\bigr)\Bigr\}.
+\]
+The \emph{new part} is $Q=\lambda_{10}(\Sigma_\eta)\cup\lambda_{01}(\Sigma_\eta)\cup\lambda_{00}(Z)$, and the block is $T=P_\eps\cup Q$.
+
+The four pieces $P_\eps$, $\lambda_{10}(\Sigma_\eta)$, $\lambda_{01}(\Sigma_\eta)$ and $\lambda_{00}(Z)$ are pairwise disjoint:
+\begin{itemize}
+\item the one-bit lifts have level above $c_t$, while old points have level below it;
+\item every old point has $x_1>1/2$ or $x_2>1/2$, while zero-tag lifts lie in $(0,1/2)^2$;
+\item different tags occupy different quadrants of the square.
+\end{itemize}
+Each point $q\in Q$ determines its tag and its base point $w$, with $q=\lambda_{ij}(w)$.
+
+\subsection{The rank function and the height}
+For an integer $k\ge1$ define the \emph{rank} of a base point $w\in\Sigma_\eta$ by
+\[
+  J(w)=(C-a)\Bigl(\frac{n}{C-a}\Bigr)^{k}=\frac{n^k}{(C-a)^{k-1}},
+  \qquad a=a(w),\ n=n(w).
+\]
+Choose $k$ so large that
+\begin{equation}\label{eq:kchoice}
+  \frac{u}{C}\,(1+\tau)^k\ \ge\ \frac52 .
+\end{equation}
+Put $J_{\min}=u(\eta/C)^k$, $A=2M+3$ and $\Gamma=2(A+5)/J_{\min}$. Define $H\colon T\to\R$ by
+\[
+  H(x)=f_\eps(x)\ \ (x\in P_\eps),\qquad
+  H(\lambda_{ij}(w))=A+\Gamma J(w)+\tfrac12|w|^2\ \ (\lambda_{ij}(w)\in Q).
+\]
+
+\begin{theorem}\label{thm:admissible}
+Let $|t|\le\frac1{32}$, $0<\eps<\frac1{48}$ and $\eta,u,\tau>0$ with $\tau(L_t+u)\le u$. Then $T$ is measurable, $H$ is measurable and bounded, and $(T,H)$ is an admissible block.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=9]
+  \draw[thin,gray] (0,0) rectangle (1,1);
+  \draw[thin,gray,dashed] (0.5,0)--(0.5,1) (0,0.5)--(1,0.5);
+  % shifted lower polygon: x>1/2, 125/192<s<221/192
+  \fill[blue!18] (0.5,29/192)--(125/192,0)--(1,0)--(1,29/192)--(0.5,125/192)--cycle;
+  % shifted old upper-right: x>1/2,y<1/2, 221/192<s<245/192
+  \fill[blue!18] (125/192,0.5)--(1,29/192)--(1,53/192)--(149/192,0.5)--cycle;
+  % shifted old upper-left
+  \fill[blue!18] (1/4,1)--(67/192,154/192)--(0.5,125/192)--(0.5,149/192)--(53/192,1)--cycle;
+  % one-bit sheets rebuilding the caps up to 269/192
+  \fill[orange!45] (149/192,0.5)--(1,53/192)--(1,77/192)--(173/192,0.5)--cycle;
+  \fill[orange!45] (53/192,1)--(0.5,149/192)--(0.5,173/192)--(77/192,1)--cycle;
+  % zero-tag sheet
+  \fill[red!70] plot[domain=29/96:1/2,samples=60] (\x,{197/192-\x-(43/768)/(\x-5/96)}) -- (77/192,0.5) -- cycle;
+  \draw[thin] (149/192,0.5)--(1,53/192) (53/192,1)--(0.5,149/192);
+  \node[font=\small] at (0.78,0.2) {$P^{\mathrm{low}}$};
+  \node[font=\small] at (0.84,0.36) {$P^{\mathrm{right}}$};
+  \node[font=\small] at (0.36,0.86) {$P^{\mathrm{left}}$};
+  \node[font=\scriptsize,anchor=west] at (0.9,0.465) {$\lambda_{10}$};
+  \node[font=\scriptsize,anchor=south] at (0.42,0.955) {$\lambda_{01}$};
+  \draw[->,thin] (0.22,0.33)--(0.38,0.465);
+  \node[font=\scriptsize,anchor=north west] at (0.04,0.33) {zero-tag sheet $\lambda_{00}(Z)$};
+  \node[font=\scriptsize,below] at (0,0) {$0$};
+  \node[font=\scriptsize,below] at (0.5,0) {$\tfrac12$};
+  \node[font=\scriptsize,below] at (1,0) {$1$};
+  \node[font=\scriptsize,left] at (0,0.5) {$\tfrac12$};
+  \node[font=\scriptsize,left] at (0,1) {$1$};
+\end{tikzpicture}
+\caption{The limiting block for $t=-\frac1{64}$ ($\eps,\eta,u,\tau\to0$). Blue: the old part, i.e.\ the EHPS polygons with level boundaries moved down by $\frac1{64}$ and cut at level $c_t=\frac{245}{192}$. Orange: the one-bit lifts of the strip, which rebuild the removed cap up to level $\frac{269}{192}$. Red: the zero-tag sheet $\{\tfrac{29}{96}<x_1<\tfrac12,\ x_2<\tfrac12,\ \lev(x)<\tfrac{173}{192},\ (\tfrac{197}{192}-\lev(x))(x_1-\tfrac5{96})<\tfrac{43}{768}\}$, of area $\approx 0.0030$.}
+\label{fig:block}
+\end{figure}
+
+\section{Proof of admissibility}\label{sec:proof}
+
+We write $a_w,b_w,n_w$ for $a(w),b(w),n(w)$. All base points below lie in $\Sigma_\eta\subseteq(2c_t-2,1)^2$.
+
+\begin{lemma}[old rows]\label{lem:old}
+For every row $(x,y,z)$ in $P_\eps$, $f_\eps(x)+f_\eps(z)-2f_\eps(y)\ge|x-z|^2$.
+\end{lemma}
+\begin{proof}
+For $t=0$ this is part of~\cite[Proposition~2.2]{EHPS}, since then $P_\eps\subseteq T_\eps$. For general $t$ we check that the proof in~\cite[\S4]{EHPS} goes through. That proof uses the block only through~\cite[Fact~4.3, Lemmas~4.4 and~4.6]{EHPS}. (For $t=-\frac1{64}$ the lemma is also part of the formal verification, Section~\ref{sec:lean}.) The rest (Corollaries~4.5 and~4.7 and the final computation) uses only these, the bound $0\le g\le\frac14$, and $|x-z|^2\le2$. The analogues of Fact~4.3 for $P_\eps$ are:
+\begin{enumerate}[label=(\roman*)]
+\item $A_t<\lev(x)<c_t$, and every point has $x_1>\frac12$ or $x_2>\frac12$;
+\item $g(x_1)\ge(x_1-\frac12)^2$, since points with $x_1<\frac12$ satisfy $2x_1+x_2>\frac32$ and $x_2<1$, hence $x_1>\frac14$;
+\item if $x_1+x_1'<1$ then $\lev(x)+\lev(x')>A_t+B_t$, since one of the points lies in $P^{\mathrm{left}}$.
+\end{enumerate}
+
+\cite[Lemma~4.4]{EHPS} asserts that $\lev(y)\in\{\frac{\lev(x)+\lev(z)}2,\ \frac{\lev(x)+\lev(z)}2-\frac12\}$. In its proof, suppose $\lev(y)-\frac{\lev(x)+\lev(z)}2\ge\frac12$. There are two cases.
+\begin{itemize}
+\item If $x_1+z_1<1$, then (iii) gives $\frac{\lev(x)+\lev(z)}2>\frac{A_t+B_t}2$. By~\eqref{eq:identities} this is $c_t-\frac12+\frac h2>\lev(y)-\frac12$, a contradiction.
+\item Otherwise $y\in[\frac12,1)^2$, so $y\in P^{\mathrm{low}}$ and $\lev(y)<B_t$. Then $\frac{\lev(x)+\lev(z)}2>A_t=B_t-\frac12>\lev(y)-\frac12$, again a contradiction.
+\end{itemize}
+
+\cite[Lemma~4.6]{EHPS} asserts that if $|\lev(x)-\lev(z)|<\eps$ and $\max(x_1,z_1)\ge\frac12$, then $x_1+z_1\ge1$. Its proof uses only the gap $\eps$ at the divider $B_t$ and the slant $2x_1+x_2>\frac32+\eps$, and both are unchanged.
+
+Finally, $f_\eps\le\frac{24}{\eps^2}c_t^2+\frac32\le\frac{100}{\eps^2}$.
+\end{proof}
+
+\begin{lemma}[carries]\label{lem:carry}
+Let $x,z\in(0,1)^2$ and let $y=\lambda_{ij}(m)$ with $m\in(0,1)^2$. Then $x+z\equiv 2y\pmod{\Z^2}$ if and only if $x+z=m+\kappa$ for some $\kappa\in\{0,1\}^2$.
+\end{lemma}
+\begin{proof}
+We have $2y=m+(i,j)$. Each coordinate of $x+z-m$ lies in $(-1,2)$, so it is an integer exactly when it equals $0$ or $1$.
+\end{proof}
+
+\begin{lemma}[no new middle between old endpoints]\label{lem:oldold}
+There is no row $(p,\lambda_{ij}(m),z)$ with $p,z\in P_\eps$ and $m\in\Sigma_\eta$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:carry}, $p+z=m+\kappa$ with $\kappa\in\{0,1\}^2$. Taking levels,
+\[
+\lev(p)+\lev(z)=\lev(m)+\kappa_1+\kappa_2,\qquad \lev(m)=n_m+2c_t-1\in(2c_t-1,\ 2c_t-1+h).
+\]
+Old levels lie in $(A_t,c_t)$, so $\lev(p)+\lev(z)<2c_t$. If $\kappa\neq0$, the right-hand side exceeds $2c_t$, which is impossible.
+
+So $\kappa=0$, and $p+z=m\in(2c_t-2,1)^2$. Hence $p_1+z_1<1$ and $p_2+z_2<1$. The polygons $P^{\mathrm{low}}$ and $P^{\mathrm{right}}$ have $x_1>1/2$, and $P^{\mathrm{left}}$ has $x_2>1/2$. Therefore one of $p,z$ lies in $P^{\mathrm{left}}$, and the other has first coordinate greater than $\frac12$. Then $\lev(p)+\lev(z)>A_t+B_t=2c_t-1+h>\lev(m)$ by~\eqref{eq:identities}, a contradiction.
+\end{proof}
+
+\begin{lemma}[rows of new points]\label{lem:allnew}
+Let $(\lambda_{ij}(x),\lambda_{kl}(y),\lambda_{st}(z))$ be a row in $Q$. Then $x+z=2y$, and the endpoints have the same tag, $(i,j)=(s,t)$.
+\end{lemma}
+\begin{proof}
+The row condition says that $\frac12(x+z)-y+\bigl(\frac{i+s}2-k,\frac{j+t}2-l\bigr)\in\Z^2$. Multiplying by $2$ shows that $x+z-2y$ has integer coordinates. These have absolute value less than $2(1-(2c_t-2))=\frac56-4t<1$, so they vanish. Then $(i+s,j+t)\in2\Z^2$, and since $i,j,s,t\in\{0,1\}$ this forces $i=s$ and $j=t$.
+\end{proof}
+
+\begin{lemma}[mixed rows with a one-bit endpoint]\label{lem:mixedodd}
+Let $(p,\lambda_{uv}(m),\lambda_{ij}(e))$ be a row with $p\in P_\eps$, $m,e\in\Sigma_\eta$, and $(i,j)$ a one-bit tag. Then
+\[
+  n_e>2n_m,\qquad a_e<2a_m,\qquad b_e<2b_m,\qquad \lev(p)>B_t .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:carry}, $p+\lambda_{ij}(e)=m+\kappa$ with $\kappa\in\{0,1\}^2$. By~\eqref{eq:onebitlevel},
+\[
+  \lev(p)=c_t-1+n_m-\tfrac{n_e}{2}+\kappa_1+\kappa_2,\qquad n_m-\tfrac{n_e}2\in\bigl(-\tfrac18,\tfrac14\bigr).
+\]
+If $\kappa=0$ then $\lev(p)<c_t-\frac34<A_t$. If $\kappa=(1,1)$ then $\lev(p)>c_t$. Both are impossible, so $\kappa_1+\kappa_2=1$ and $\lev(p)=c_t+n_m-\frac{n_e}2$. The inequality $\lev(p)<c_t$ gives $n_e>2n_m$. Since $\frac{n_e}2<\frac18$, we also get $\lev(p)>c_t-\frac h2=B_t$. Hence $p\in P^{\mathrm{right}}\cup P^{\mathrm{left}}$.
+
+Suppose $(i,j)=(1,0)$. If $\kappa=(0,1)$, then $p_2=m_2+1-\frac{e_2}{2}=\frac32-b_m+\frac{b_e}2>1$, since $b_m\le L_t<\frac12$; this is impossible. So $\kappa=(1,0)$, and
+\[
+  p_1=1-a_m+\tfrac{a_e}2,\qquad p_2=\tfrac12-b_m+\tfrac{b_e}2 .
+\]
+Then $p_1<1$ gives $a_e<2a_m$. Also $p_1>1-a_m\ge1-L_t>\frac12$, so $p\in P^{\mathrm{right}}$, and $p_2<\frac12$ gives $b_e<2b_m$. The case $(i,j)=(0,1)$ is symmetric, with $p\in P^{\mathrm{left}}$.
+\end{proof}
+
+\begin{lemma}[mixed rows with a zero-tag endpoint]\label{lem:mixedzero}
+Let $(p,\lambda_{uv}(m),\lambda_{00}(e))$ be a row with $p\in P_\eps$ and $m,e\in\Sigma_\eta$. Then $a_e>2a_m$ and $\lev(p)<B_t$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:carry}, $p=m-\frac e2+\kappa$. Each coordinate of $m-\frac e2$ lies in $(2c_t-\frac52,\ 2-c_t)$, because $m_i>2c_t-2$ and $e_i<1$. Since $|t|\le\frac1{32}$, this interval lies in $[\frac1{48},\frac{71}{96}]\subseteq(0,1)$, so $\kappa=0$. Then
+\[
+  \lev(p)=\lev(m)-\tfrac12\lev(e)=c_t-\tfrac12+n_m-\tfrac{n_e}2<c_t-\tfrac14<B_t .
+\]
+So $p\in P^{\mathrm{low}}$, and $p_1=\frac12-a_m+\frac{a_e}2>\frac12$.
+\end{proof}
+
+\begin{lemma}[ranks]\label{lem:rank}
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:convex} If $x,z,y\in\Sigma_\eta$ with $x+z=2y$, then $2J(y)\le J(x)+J(z)$.
+\item\label{it:bounds} For $w\in\Sigma_\eta$, $J_{\min}\le J(w)\le C$.
+\item\label{it:amp} Let $m,e\in\Sigma_\eta$ with $(1+\tau)\,n_m(C-a_e)\le n_e(C-a_m)$. Then $J(e)\ge\frac52 J(m)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{it:convex}: The function $(n,\sigma)\mapsto\sigma(n/\sigma)^k$ is the perspective of the convex function $\nu\mapsto \nu^k$ on $[0,\infty)$, so it is jointly convex on $[0,\infty)\times(0,\infty)$. Moreover $w\mapsto(n_w,C-a_w)$ is affine.
+
+\ref{it:bounds}: We have $0\le a\le L_t-n$, so $u\le C-a\le C$, and $\eta/C\le n/(C-a)\le1$.
+
+\ref{it:amp}: The hypothesis says $n_e/(C-a_e)\ge(1+\tau)\,n_m/(C-a_m)$. Also $(C-a_e)/(C-a_m)\ge u/C$. Hence
+\[
+J(e)/J(m)\ \ge\ \frac uC(1+\tau)^k\ \ge\ \frac52
+\]
+by~\eqref{eq:kchoice}.
+\end{proof}
+
+\begin{lemma}[rank gain on mixed rows]\label{lem:mixedrank}
+In the situation of Lemma~\ref{lem:mixedodd} or Lemma~\ref{lem:mixedzero}, $J(e)\ge\frac52J(m)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:rank}\ref{it:amp} it suffices to prove $(1+\tau)n_m(C-a_e)\le n_e(C-a_m)$.
+
+\emph{One-bit endpoint.} Put $v=n_e-2n_m\ge0$. Since $a+b+n=L_t$ for both points, the inequality $b_e<2b_m$ is equivalent to $2a_m-a_e<L_t+v$. Hence
+\begin{align*}
+  n_e(C-a_m)-n_m(C-a_e)&=n_m\bigl(C-(2a_m-a_e)\bigr)+v(C-a_m)\\
+  &\ge n_m(C-L_t)+v(C-a_m-n_m)\ \ge\ n_m u,
+\end{align*}
+using $a_m+n_m\le L_t<C$. Since $\tau(C-a_e)\le\tau C\le u$, the claim follows.
+
+\emph{Zero-tag endpoint.} Here $e\in Z$, $n_m<h$ and $a_m\le a_e/2$. Hence
+\[
+(1+\tau)n_m(C-a_e)\le(1+\tau)h(C-a_e)<n_e(C-\tfrac{a_e}2)\le n_e(C-a_m). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:admissible}]
+Measurability is clear: each piece is defined by finitely many continuous strict inequalities, and $H$ is given by continuous formulas on each piece. By Lemma~\ref{lem:rank}\ref{it:bounds},
+\[
+A\le H\le A+\Gamma C+1 \text{ on } Q,\qquad 0\le H\le M \text{ on } P_\eps .
+\]
+Write $G(w)=A+\Gamma J(w)+\frac12|w|^2$. Every row $(x,y,z)$ in $T$ falls into one of the following cases. Note that $|x-z|^2\le2$.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Middle old, both endpoints old.} This is Lemma~\ref{lem:old}.
+\item \emph{Middle old, some endpoint new.} The gain is at least $A+0-2M=3>|x-z|^2$.
+\item \emph{Middle new, both endpoints old.} This is impossible by Lemma~\ref{lem:oldold}.
+\item \emph{Middle new, one old and one new endpoint.} Say $y=\lambda(m)$ and the new endpoint is $\lambda(e)$. By Lemma~\ref{lem:mixedrank} and Lemma~\ref{lem:rank}\ref{it:bounds},
+\[
+\Gamma(J(e)-2J(m))\ge\tfrac12\Gamma J(m)\ge\tfrac12\Gamma J_{\min}=A+5 .
+\]
+Hence $G(e)-2G(m)\ge -A+(A+5)-2=3$, using $0\le\frac12|w|^2\le1$. The old endpoint has height $\ge0$, so the gain is at least $3>|x-z|^2$.
+\item \emph{All three new.} By Lemma~\ref{lem:allnew}, $x=\lambda_{ij}(w_x)$ and $z=\lambda_{ij}(w_z)$ with the same tag, and $y=\lambda_{kl}(w_y)$ with $w_x+w_z=2w_y$. Lemma~\ref{lem:rank}\ref{it:convex} gives a nonnegative rank contribution. The quadratic term contributes
+\[
+\tfrac12|w_x|^2+\tfrac12|w_z|^2-|w_y|^2=\tfrac14|w_x-w_z|^2=|x-z|^2 .
+\]
+\end{enumerate}
+In all cases $H(x)+H(z)-2H(y)\ge|x-z|^2$. This includes trivial rows with $x=z$.
+\end{proof}
+
+\section{Areas and the proof of Theorem~\ref{thm:main}}\label{sec:area}
+
+Let $F_t$ be the \emph{limiting footprint}, obtained from the definitions with $\eps=\eta=u=\tau=0$ and strict inequalities throughout:
+\[
+F_t=P_0\cup\lambda_{10}(\Sigma_0)\cup\lambda_{01}(\Sigma_0)\cup\lambda_{00}(Z_0),
+\qquad
+Z_0=\{w\in\Sigma_0:\ h(L_t-a)<n(L_t-\tfrac a2)\}.
+\]
+
+\begin{proposition}\label{prop:area}
+For $|t|\le\frac1{32}$,
+\[
+\vol(F_t)=\Phi(t):=\frac7{24}-\frac{3t^2}2+\frac14\Bigl(2L_th\log\frac{L_t}h-\frac{L_t^2}2-L_th+\frac{3h^2}2\Bigr).
+\]
+In particular $\vol(F_0)=\thst$ and $\vol(F_{-1/64})=\thone$. Moreover, take $\eps=\eta=u=\tau=\sigma$ in Theorem~\ref{thm:admissible}. Then for every $\theta'<\Phi(t)$, the block $T$ has area greater than $\theta'$ for all sufficiently small $\sigma>0$.
+\end{proposition}
+
+\begin{proof}
+\emph{The old part and the one-bit sheets.} At $t=0$ their union is the EHPS block at $\eps=0$, up to a null set, of area $\frac7{36}+\frac{15}{288}+\frac{13}{288}=\frac7{24}$. Moving the three level boundaries together changes the old area at rate
+\[
+w(c_t)-w(A_t)=L_t-(A_t-\tfrac12).
+\]
+Here $w(\lev)$ is the length of the old cross-section at level $\lev$: it equals $3-2\lev$ above $\frac54$ and $\lev-\frac12$ below $1$. At the divider the cross-section has length $\frac12$ on both sides, so moving the divider costs nothing. The two one-bit sheets have combined area $\frac14(L_t^2-(L_t-h)^2)$, which changes at rate $-h$. The total rate is therefore $\frac5{12}-2t-\frac16-t-\frac14=-3t$, and the combined area is $\frac7{24}-\frac32t^2$.
+
+\emph{The zero-tag sheet.} In base coordinates, $\lambda_{00}(Z_0)$ is the set of $(a,b)$ with $0<a<2d_t$, where $d_t=L_t-h$, and
+\[
+\frac{h(L_t-a)}{L_t-a/2}<n<\min(h,L_t-a),\qquad n=L_t-a-b .
+\]
+The zero-tag lift scales areas by $\frac14$. Integrating over $a$, with the substitution $\nu=L_t-a/2$ in the lower bound, gives four times the area as
+\[
+\Bigl(hd_t+L_td_t-\tfrac32d_t^2\Bigr)-\Bigl(4hd_t-2hL_t\log\tfrac{L_t}h\Bigr)=2L_th\log\frac{L_t}h-\frac{L_t^2}2-L_th+\frac{3h^2}2 .
+\]
+
+For $t=-\frac1{64}$ the two parts are
+\[
+\tfrac7{24}-\tfrac3{8192}=7159/24576\qquad\text{and}\qquad (43/768)\log(43/24)-2185/73728,
+\]
+which together give $\thone$. In physical coordinates the sheet is the region described in Figure~\ref{fig:block}.
+
+For the last statement, every point of the open set $F_t$ satisfies the defining strict inequalities of $T$ for all sufficiently small $\sigma$, because those inequalities depend continuously on $\sigma$. Hence $\liminf_{\sigma\to0}\vol(T)\ge\vol(F_t)$ by continuity of measure from below.
+\end{proof}
+
+\begin{remark}[the best shift]
+We have $\Phi'(t)=-3t+\frac{L_t-h}2-h\log\frac{L_t}h$ and $\Phi''(t)=-4+\frac{2h}{L_t}\le-\frac{44}{17}$ for $|t|\le\frac1{32}$. So $\Phi$ is strictly concave. Its maximum is at $t_0\in(-0.015609,-0.015608)$, and $\Phi(t_0)-\Phi(-\frac1{64})<4.3\cdot10^{-10}$; this was checked with rational enclosures. The corresponding constant agrees with $C_1$ to eight decimal places. We use the rational shift $-\frac1{64}$ for simplicity.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $t=-\frac1{64}$. By Theorem~\ref{thm:admissible} and Proposition~\ref{prop:area}, for every $\theta'<\thone$ there is an admissible block of area at least $\theta'$. Apply Theorem~\ref{thm:transfer}. The numerical bounds follow from $\thone=0.294314614066\ldots$ and $C_1=2.656741548907\ldots$. Rigorous enclosures are part of the formal development.
+\end{proof}
+
+\section{Twelve further constructions}\label{sec:further}
+
+The constructions in this section keep the architecture of Section~\ref{sec:construction}. Fix a cut level $c$ and put $L=3-2c$.
+\begin{itemize}
+\item \textbf{Old part.} Three open polygons with level boundaries $A<B<c$, $B-A=\frac12$, carry the EHPS height:
+\begin{gather*}
+x_1>\tfrac12,\ A<\lev<B;\qquad x_1>\tfrac12,\ x_2<\tfrac12,\ B+\eps<\lev<c;\\
+x_1<\tfrac12,\ x_2>\tfrac12,\ B+\eps<\lev<c,\ 2x_1+x_2>\tfrac32+\eps .
+\end{gather*}
+The walls of Sections~\ref{sec:slant} and~\ref{sec:three} change the last two.
+\item \textbf{Bases and lifts.} A base point $w=(1-a,1-b)$ has level $n=L-a-b$, and its lift with tag $(i,j)$ is $\lambda_{ij}(w)=((w_1+i)/2,(w_2+j)/2)$.
+\item \textbf{New part.} Each construction specifies a base region $R$, which carries both one-bit tags $10$ and $01$, and a zero patch $Z\subseteq R$, which carries the tag $00$. The tag $11$ is never used.
+\item \textbf{Height.} The new height is $A_0+\Gamma J(w)+\frac12|w|^2$ with $J=(C-a)F^k$, where $F=n/(C-a)$ is the \emph{root score}.
+\end{itemize}
+We refer to the five cases in the proof of Theorem~\ref{thm:admissible} by number.
+\begin{itemize}
+\item Case~(1), old rows, needs the old-row lemma for the polygons at hand. Lemma~\ref{lem:old} is stated for the shifts $|t|\le\frac1{32}$ of Section~\ref{sec:construction}. The old parts below with other level boundaries, or with a slant, are covered by separate Lean proofs of the same estimate.
+\item Case~(2) is unchanged.
+\item Case~(3), a new middle between two old endpoints, is excluded whenever every base of $R$ lies outside $P+P\pmod{\Z^2}$, the hole of the old sumset.
+\item Case~(4), a new middle with one old endpoint (a \emph{mixed return}), is paid whenever $F(e)\ge(1+\tau)F(m)$ for the new endpoint $e$ and the middle $m$, as in Lemma~\ref{lem:rank}\ref{it:amp}.
+\item Case~(5), three new points, is paid by convexity of $J$ whenever the base midpoint is ordinary and the endpoint tags agree.
+\end{itemize}
+For each construction we state $R$ and $Z$, the argument that changes, and the areas. The complete proofs of the finite versions are in the Lean developments of Section~\ref{sec:lean}.
+
+\subsection{A raised strip and a deleted corner}\label{sec:raised}
+Keep $A=125/192$ and $B=221/192$ (the shift $t=-1/64$), and for $0<\delta\le1/64$ put
+\[
+c=\tfrac{245}{192}-\tfrac\delta2,\quad h=\tfrac14+\delta,\quad L=\tfrac{43}{96}+\delta,\quad d=L-h=\tfrac{19}{96},\quad D=2(c-B)=\tfrac14-\delta .
+\]
+Let $R=\{a,b>0,\ \eta<n<h\}$ minus the corner $\{n\le\delta,\ b\le n\}$, and $Z=\{0<a<2d,\ (1+\tau)h(C-a)<n(C-a/2)\}$ with $C=L+u$. Lowering the cut by $\delta/2$ removes old area, and raising the strip by $\delta$ puts back the same area, since the top level $c+h/2$ of the one-bit sheets does not move. So the old part together with the two full sheets has area $7/24-3/8192$ for every $\delta$, while the zero patch grows with $L$. The identity $B=c-h/2$ of~\eqref{eq:identities} now fails, and this creates a new kind of mixed return.
+
+\begin{lemma}\label{lem:lowerreturn}
+Let $(p,\lambda(m),\lambda(e))$ be a mixed return with $p$ in the lower polygon ($\lev(p)<B$) and $e$ on a one-bit sheet. Then $n_e>D+2n_m$ and $n_m<\delta$. If $m$ lies in $R$, then $F(e)/F(m)>2D/C>1$.
+\end{lemma}
+
+\begin{proof}
+Write $p_i=\frac12-a_m+\frac{a_e}2+\frac{j_i}2$ with $j_i\in\Z$. Then $\lev(p)=c-\frac12+n_m-\frac{n_e}2+\frac{j_1+j_2}2$, and $j_1+j_2$ is odd because the tag of $e$ is odd. The values $j_1+j_2=-1$ and $3$ put $p$ below $A$ or above $c$. Hence $j_1+j_2=1$, and $\lev(p)<B$ gives $n_e>2(c-B)+2n_m=D+2n_m$. Since $n_e<h=D+2\delta$, this gives $n_m<\delta$.
+
+A retained middle with $n_m<\delta$ has $b_m>n_m$, so $F(m)=n_m/(u+b_m+n_m)<\frac12$. On the other hand $F(e)\ge n_e/C>D/C$. Finally $2D-C=\frac5{96}-3\delta-u$, which is positive for $\delta\le\frac1{64}$ and $0<u<\frac1{192}$; we assume this range of $u$.
+\end{proof}
+
+Upper returns ($\lev(p)>B$) and zero endpoints are paid exactly as in Lemma~\ref{lem:mixedrank}. The limiting area is
+\[
+\theta(\delta)=\frac7{24}-\frac3{8192}-\frac{\delta^2}4+Z(L),\qquad Z(K)=\frac{-2Kd+\frac32d^2}{4}+\frac{K(K-d)}2\log\frac K{K-d}.
+\]
+At $\delta=1/96$ this is $0.29434381455919414\ldots$, with constant $2.6566338$. The step $\delta=1/96$ is within $2\cdot10^{-9}$ of the optimal area. A witness made of $21$ rational trapezoids, of area $0.2943182911$, gives the Lean constant $2.656728$.
+
+\begin{remark}[A sharper corner]\label{rem:sharpcorner}
+The proof of Lemma~\ref{lem:lowerreturn} shows more. Over all lower-return endpoints of a given middle, the infimum of $F(e)$ is $(D+2n_m)/C$, approached as $a_e\to0$ on the sheet $10$. So only the middles with $F(m)\ge(D+2n_m)/C$ have to go, namely $\{n<(h-D)/2,\ b\le nC/(D+2n)-n\}$. At $\delta=1/96$ this region has slope $b/n$ between $21/23$ and $19/25$ instead of~$1$. Re-optimizing the shift and $\delta$ together then gives limiting area $0.2943504$ and constant $2.656610$. We did not formalize this variant, because the next constructions supersede it.
+\end{remark}
+
+\subsection{The hole of the old sumset, and a shoulder}\label{sec:shoulder}
+Case~(3) of the admissibility proof needs every base of $R$ to lie outside $P+P\pmod{\Z^2}$, where $P$ is the old part. The following computation describes this hole completely.
+
+\begin{proposition}[computed]\label{prop:hole}
+For the untrimmed old part $P=P_0$ ($\eps=0$) of Section~\ref{sec:raised} with $\delta=1/96$, the set of bases $w$ with $w\notin P+P\pmod{\Z^2}$ consists, up to a null set, of the strip $\{0<n<h\}$ and exactly one further component. That component is the triangle
+\[
+\Delta=\{\,n>h,\ n-h<a-T,\ a+n<L\,\},\qquad T=B-1,
+\]
+with vertices $(T,h)$, $(d,h)$ and $((d+T)/2,\,h+(d-T)/2)$ in the coordinates $(a,n)$, and area $(d-T)^2/4=9/16384$.
+\end{proposition}
+
+The boundary $n-h=a-T$ is certified by exact real-arithmetic queries: sums of two old points reach precisely the bases with $a<T+(n-h)$ above the strip. That there is no other component was computed from the Minkowski sums of the three convex old polygons, tested on a $1600\times1600$ grid of bases. The only other hole cells, fewer than five, lie on polygon boundaries. For $\eps>0$ the trimmed polygons are smaller, so the hole is larger: it gains a set of area $O(\eps)$ near the boundary of $P_0+P_0$. A base in the hole for $\eps=0$ stays in it for every $\eps>0$. The constructions below use only the strip and $\Delta$, so the trims do not affect them.
+
+The \emph{shoulder} construction fills part of $\Delta$.
+\begin{itemize}
+\item It admits the bases $\{h<n<h+v,\ a>T+(n-h),\ b>0\}$, with all three tags.
+\item It enlarges the deleted corner to $\{n\le\delta+v/2,\ b\le n\}$, because lower returns now have $n_e<h+v$.
+\item It uses the roof $h+v$ instead of $h$ in the zero score test for $a\ge2T$. Zero endpoints whose middle lies in the shoulder have $a_e>2a_m>2T$, and the shoulder itself lies in $a<d<2T$.
+\end{itemize}
+With $\delta=v=1/96$ the limiting area is $0.2945086985$, with constant $2.6560255$. A finite version made of $32$ trapezoids gives the Lean constant $2.656091$. Re-optimizing $(\delta,v)$ jointly within the range $v\le1/64$ covered by the row certificates gives $0.2945503$, with constant $2.655872$.
+
+\subsection{The quarter edge}\label{sec:quarter}
+Take old level boundaries $A=5/8$, $B=9/8$ and $c=5/4$, so that $L=\frac12$, $h=\frac14$ and $T=\frac18$. The one-bit sheets occupy the strip $\eta<n<5/16$ with two modifications:
+\begin{itemize}
+\item a straight corner, keeping only $b>13n/25$ for $n<1/32$;
+\item the shoulder $n<a+1/8$ for $n>1/4$.
+\end{itemize}
+The zero tag occupies $n>(1+\tau)\max(\frac14,\frac18+\frac a2)(C-a)/(C-a/2)$. These level boundaries are the shift $t=-\frac1{24}$ of Section~\ref{sec:construction}, for which $L_t=\frac12$. Compared with Sections~\ref{sec:raised}--\ref{sec:shoulder}, the cut, the corner and the shoulder are optimized together. A finite witness made of $36$ trapezoids, of area $0.2953612783$, gives the Lean constant $2.652884$.
+
+\subsection{The thirds cut}\label{sec:thirds}
+Put
+\[
+A=\tfrac35,\ B=\tfrac{11}{10},\ c=\tfrac65,\ L=\tfrac35,\ d=h=\tfrac3{10},\ T=\tfrac1{10},\ D=\tfrac15.
+\]
+Let $R=\{0<a<\frac12,\ b>0,\ \eta<n<\frac25,\ n<\max(h,h+a-T)\}$. The zero patch is cut out by $n(C-a/2)>(1+\tau)\max(h,\frac15+\frac a2)(C-a)$, with $C=L+u$. There is no corner deletion. Three things are new.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Half width.} On $R$ we have $0<a<\frac12$ and $0<n<\frac12$. In a row of three new points the integers $a_e+a_f-2a_m$ and $n_e+n_f-2n_m$ therefore lie in $(-1,1)$ and vanish. Hence the base midpoint is ordinary in all three coordinates, and the endpoint tags agree. This replaces the condition $\eta\ge L-\frac12$ of Definition~\ref{def:family}(ii), which here would cost a band of width $\frac1{10}$.
+\item \emph{Lower returns without a corner.} A lower return still has $n_e>D+2n_m$.
+\begin{itemize}
+\item If $n_m\le\frac1{20}$, then $n_mL\le(D+2n_m)/10$.
+\item If $n_m>\frac1{20}$, then the endpoint lies in the shoulder with $a_e>2n_m$. In that case $(D+2n_m)/10-n_m(L-2n_m)=2(n_m-\frac1{10})^2\ge0$.
+\end{itemize}
+Here $F(m)<10n_m/(1+10u)$, since $C-a_m>\frac1{10}+u$. With $C-a_e\le C$ in the first case and $C-a_e<C-2n_m$ in the second, both cases give $F(e)\ge(1+\tau)F(m)$ whenever $\tau\le u\le1$. Equality is approached only as $n_m\to\frac1{10}$ and $a_m\to\frac12$. Random sampling of $2\cdot10^6$ rows found a smallest ratio of $1.017$, located there.
+\item \emph{Old rows.} The level boundaries are the shift $t=-\frac1{15}$, outside the range $|t|\le\frac1{32}$ of Section~\ref{sec:construction}, and the cut $c=\frac65$ is not $c_t$. The old rows are proved separately in the Lean development. Sampled rows with the explicit EHPS height at $\eps=10^{-2}$ and $10^{-3}$ also had positive slack.
+\end{enumerate}
+The limiting area is
+\[
+\frac{181}{800}+\frac9{100}\log\frac65+\frac6{25}\log\frac54=0.2962133924268\ldots,
+\]
+with constant $2.6497481$. A witness made of $34$ trapezoids, of area $0.2962106821$, gives the Lean constant $2.649759$.
+
+\subsection{The variable cut}\label{sec:varcut}
+Let the strip width $d$, the cut through $L$, and the shoulder height $v$ vary. Put
+\[
+A=\tfrac34-\tfrac d2,\ B=A+\tfrac12,\ c=\tfrac{3-L}2,\ h=L-d,\ T=B-1,\ D=\tfrac12-h,\ H=h+v,\ K=\tfrac{H-D}2 .
+\]
+The region $R$ is cut out by four conditions:
+\begin{itemize}
+\item $0<a<\frac12$ and $b>0$;
+\item $0<n<H$ and $n<\max(h,h+a-T)$;
+\item for $n<K$, the curved guard $n(L-E)<(L-a)z$, where $z=D+2n$ and $E=0$ for $z<h$, $E=\max(0,T+z-h)$ for $z\ge h$.
+\end{itemize}
+The guard is exactly the condition that the root score of a retained middle stays below that of every lower-return endpoint. The zero patch is $Z=\{w\in R:\ n(L-a/2)>(L-a)\min\{H,\max(h,h+a/2-T)\}\}$. The limiting area is
+\[
+\theta(d,L,v)=\frac{\frac14-(A-\frac12)^2}2+\frac{c-1}2+\frac14\int_0^H\!\!\int_0^{1/2}\bigl(2\cdot1_R+1_Z\bigr)\,da\,dn .
+\]
+At $(d,L,v)=(17/56,49/80,107/1120)$ we have $(A,B,c)=(67/112,123/112,191/160)$ and
+\[
+\theta=\frac{1120279}{5017600}+\frac{749}{51200}\log\frac{5363}{5243}+\frac{1211}{12800}\log\frac{343}{288}+\frac{3227}{12800}\log\frac{576}{469}+\frac{3171}{25600}\log\frac{469}{453},
+\]
+which is $0.29624503426977550\ldots$, with constant $2.649631765716614\ldots$. An independent integration, exact in $a$ for each level $n$, agrees to $3\cdot10^{-9}$. A witness made of $52$ trapezoids, of area $0.2962434747$, gives the Lean constant $2.6496375$.
+
+\subsection{A paired slant}\label{sec:slant}
+Keep the parameters of Section~\ref{sec:varcut}, so that $c=\frac{191}{160}$ and $L=\frac{49}{80}$, and put $\xi=\frac1{256}$ and $C_0=L-\xi=\frac{779}{1280}$. All trims equal $\sigma=10^{-9}$, and $C=C_0+\sigma$. For an upper old level $\lev$ define the \emph{wall}
+\[
+\omega(\lev)=\xi\Bigl[\tfrac{11}{20}+\tfrac94(c-\lev)\Bigr].
+\]
+The two upper old polygons become
+\begin{gather*}
+x_1>\tfrac12,\ x_2<\tfrac12-\omega(\lev),\ B+\sigma<\lev<c\qquad\text{and}\\
+x_1<\tfrac12,\ x_2>\tfrac12,\ B+\sigma<\lev<c,\ 2x_1+x_2>\tfrac32+\sigma-\omega(\lev).
+\end{gather*}
+At every level the right polygon loses width $\omega(\lev)$ and the left polygon gains the same width, so the old area does not change. The lower polygon is also unchanged. Three things in the new part change.
+\begin{itemize}
+\item \emph{Shoulder.} Above the strip, the shoulder edge $a>T+(n-h)$ becomes $a>b_0+g(n-h)$, with $b_0=T+\omega(B)=\frac{16581}{163840}$ and $g=1-\frac94\xi=\frac{1015}{1024}$.
+\item \emph{Guard.} In the guard of Section~\ref{sec:varcut}, $L$ is replaced by $C_0$, and $T+z-h$ is replaced by $b_0+g(z-h)$.
+\item \emph{Zero patch.} The zero tag occupies $n(C-a/2)>(1+\sigma)\,U(a/2)\,(C-a)$, where $U(x)=\min\{L-x,\ H,\ h+\max(0,(x-b_0)/g)\}$.
+\end{itemize}
+
+The one-bit case of Lemma~\ref{lem:mixedrank} uses a pole to the right of $L$. The wall removes this need. An upper return now satisfies $2b_m-b_e\ge2\omega(\lev(p))$ instead of $2b_m-b_e>0$, and with this clearance the computation of Lemma~\ref{lem:mixedrank} goes through with the pole $C_0=L-\xi$ (\texttt{SlantCutUpper.root}). A pole $C<L$ changes the zero sheet. Along the edge $n=L-a$, the score $(L-a)/(C-a)$ now increases with $a$. Zero endpoints with $a>2(L-H)$ are therefore no longer excluded: the binding middle sits at $a_m=a_e/2$ on the edge, and the term $L-x$ in $U$ is exactly this constraint.
+
+{\sloppy Our independent integration (exact in $a$, over $4\cdot10^6$ levels) gives the limiting area $0.29625627086$, with constant $2.6495905$. This lies inside the enclosure from $0.29625625078$ to $0.29625628328$ computed for the trimmed tile. A witness made of $74$ trapezoids has exact area $0.29625498755\ldots$, for which $2\sqrt{\log_2(1/\theta)}=2.64959517\ldots$. By the argument at the end of Section~\ref{sec:three}, it gives the Lean-checked bound $r_3(N)\ge N\,2^{-2.6495952\sqrt{\log_2N}}$ (\texttt{SlantCutHeadline}).\par}
+
+\begin{remark}[how the bound depends on the witness]
+Theorem~\ref{thm:transfer} needs only a lower bound for the area. The constant, however, is sensitive in the eighth digit: near $\theta=0.2963$ the derivative of $2\sqrt{\log_2(1/\theta)}$ is about $-3.7$. A decimal lower bound for the area rounded to seven digits therefore does not suffice for the stated constants. The Lean proofs use the exact rational area of each witness.
+\end{remark}
+
+\subsection{Three supporting lines}\label{sec:three}
+The wall of Section~\ref{sec:slant} is one affine function of the level. For an upper return write $r=n_e-2n_m=2(c-\lev(p))$, and put $m_0=C_0-\frac12$. Then the clearance $2b_m-b_e\ge2\xi\varphi(r)$ with
+\[
+\varphi(r)=\frac{m_0+r}{2m_0+r}
+\]
+suffices for the root inequality of the upper returns at the pole $C_0$. The function $\varphi$ is concave, so each of its tangent lines lies above it, and so does the minimum of several tangent lines. The \emph{three-support} wall is
+\[
+\omega(\lev)=\xi\min_{i=1,2,3}\bigl[\varphi(r_i)+\varphi'(r_i)(r-r_i)\bigr],\qquad r=2(c-\lev),\quad (r_1,r_2,r_3)=\bigl(\tfrac1{48},\tfrac3{32},\tfrac16\bigr).
+\]
+Each tangent line gives its own shoulder line $a=b_i+g_i(n-h)$, with $b_i=T+\xi[\varphi(r_i)+\varphi'(r_i)(D-r_i)]$ and $g_i=1-2\xi\varphi'(r_i)$. The construction replaces the three shoulder-dependent pieces of Section~\ref{sec:slant} as follows:
+\begin{itemize}
+\item the shoulder edge becomes $a>\min_i(b_i+g_i(n-h))$;
+\item the guard uses the same minimum in place of $b_0+g(z-h)$;
+\item the zero roof uses the inverse function $\max\bigl(h,\max_i(h+(x-b_i)/g_i)\bigr)$.
+\end{itemize}
+The parameters are re-optimized to $(d,L,\xi)=(\frac{13}{42},\frac8{13},\frac1{98})$. Thus $c=\frac{31}{26}$, $(A,B)=(\frac{25}{42},\frac{23}{21})$, $h=\frac{167}{546}$, $H=\frac{110}{273}$, $K=\frac{19}{182}$ and $C_0=\frac{771}{1274}$, and all coefficients are rational.
+
+The limiting area lies strictly between $0.2962743334484554$ and $0.2962743334484555$ by an exact enclosure, with constant $2.6495241$. Our independent integration, exact in $a$ over $4\cdot10^6$ levels, agrees to $3\cdot10^{-9}$. A witness made of $88$ trapezoids, obtained by cutting $59$ rational polygons along vertical edges, has exact area $\theta_W=0.29627199076\ldots$. Its denominator has $135$ digits. It gives the Lean constant $2.6495327$.
+
+Since the walls are unchanged in Section~\ref{sec:corner}, the upper returns of this block are handled there in the same way: the clearance $2b_m-b_e\ge2\omega(\lev(p))$ gives the root inequality at the pole $C_0$ for each of the three supporting lines (\texttt{ThreeSupportUpper.root}). With the argument at the end of Section~\ref{sec:flat}, this witness gives the Lean-checked bound $r_3(N)\ge N\,2^{-2.6495327\sqrt{\log_2N}}$ (\texttt{ThreeSupportHeadline}).
+
+\subsection{A corner trade}\label{sec:corner}
+The three-support block does not appear to be enlargeable by adding points alone: on even grids up to $q=192$, every cell that can be added to it while keeping the set peelable lies within two cells of its edge, and the density of that edge layer falls like $1/q$ (computed; peelability is necessary for every height). Area can, however, be bought by giving some up. The shoulder edge of Section~\ref{sec:three} is where sums of a lower old point near the corner $x_1=\frac12$, $\lev=A$ with points of the left polygon reach the base region. Deleting a small triangle of the lower polygon at that corner opens the hole of the old sumset and lets the shoulder move left.
+
+Let $g=\min_ig_i=\frac{47963977}{49970761}$ be the least shoulder slope, $v=\frac{33}{1024}$ and $u=gv$. Keep a point of the lower old polygon only if
+\[
+x_1-\tfrac12+g(\lev-A)>u ,
+\]
+which deletes a triangle of area $uv/2$. Replace every shoulder intercept $b_i$ by $b_i-u$, in the shoulder edge, in the guard and in the zero roof. Everything else of Section~\ref{sec:three} is unchanged: the walls, $A,B,c,h,H$ and the pole $C_0$.
+\begin{itemize}
+\item \emph{Old sumset.} A pair of a lower and an upper old point whose sum could reach the moved shoulder either pays the horizontal displacement $u$ or has its level raised enough to clear the shoulder slopes (\texttt{CornerOptimalGeometry.old\_pair\_displacement}). The cut keeps the lower polygon convex. An exact computation with the $15$ Minkowski sums of the five convex old pieces confirms that the base region, with the moved shoulder, meets $P+P\pmod{\Z^2}$ in a set of area zero. Without the cut, the moved shoulder would meet it in area $8.9\cdot10^{-3}$ (computed).
+\item \emph{Rows.} The mixed returns and the remaining cases are those of Section~\ref{sec:three}, with $b_i-u$ in place of $b_i$, in particular in the guard.
+\item \emph{Area.} The cut costs $uv/2\approx4.98\cdot10^{-4}$ of old area. The one-bit sheets gain more than this and the zero sheet loses a little; the net gain in limiting area is about $5.9\cdot10^{-4}$ (Table~\ref{tab:steps}). Over $v$, the limiting area is maximized near $v=0.03219$, where it lies between $0.29686563040115$ and $0.29686563040131$, with constant $2.6473519$. The rational value $v=\frac{33}{1024}$ is close to this maximizer.
+\end{itemize}
+A witness made of $95$ trapezoids has exact area $\theta_W=0.29685706614819397\ldots$, a rational number whose denominator has $184$ digits. It gives the Lean constant $2.647383343$. A rectangular cut $\{x_1\le\frac12+u,\ \lev\le A+v\}$ with $v=\frac1{64}$ moves the shoulder by the same rule at twice the cost per unit of displacement. It already gives $2.6483597$ with a $93$-trapezoid witness.
+
+With the argument at the end of Section~\ref{sec:flat}, this witness gives the Lean-checked bound $r_3(N)\ge N\,2^{-2.647383343\sqrt{\log_2N}}$ (\texttt{CornerOptimalHeadline}); the rectangular cut gives $2.6483597$ (\texttt{CornerTradeHeadline}).
+
+\subsection{A flat wall and a guard-free shoulder}\label{sec:flat}
+Once the corner of the lower polygon is cut, the walls and the guard can be dropped. Take $d=\frac13$ and $L=A=\frac7{12}$. Thus $c=\frac{29}{24}$, $B=\frac{13}{12}$, $h=D=\frac14$, and the shift is $t=-\frac1{12}$. Put $H=\frac38$ and $\delta=\frac3{67}$, and let $\sigma=10^{-9}$ be the trim.
+\begin{itemize}
+\item \emph{Old part.} The lower polygon keeps only $x_1-\frac12+(\lev-A)>\delta$, losing a triangle of area $\delta^2/2$. The two upper polygons carry the constant wall $\xi=2\sigma$: $x_2<\frac12-\xi$ on the right, and $2x_1+x_2>\frac32+\sigma-\xi$ on the left.
+\item \emph{New part.} Both one-bit lifts occupy the bases with $0<a<\frac12$ and $\sigma<n<U(a)$. The roof $U$ equals $\frac14$, $\frac14+a-a_0$, $\frac38$ and $\frac7{12}-a$ on the intervals $(0,a_0)$, $(a_0,a_0+\frac18)$, $(a_0+\frac18,\frac5{24})$ and $(\frac5{24},\frac12)$, where $a_0=\frac1{12}+\xi-\delta$. The zero tag occupies $(1+\sigma)U(a/2)(C-a)<n(C-a/2)$, with the pole $C=L-\sigma$.
+\item \emph{No guard.} Since $h=D$, a lower return whose middle has level $m\in(\sigma,\frac1{16}]$ has its endpoint at level $D+2m>h$. There the shoulder forces $a_e>a_0+2m$. With $C_0=L-\xi$, the guard inequality holds for every $a<\frac12$, because
+\[
+(C_0-\tfrac12)(D+2m)-m(C_0-a_0-2m)=2m^2-(\tfrac13+\delta)m+\tfrac1{48}-\tfrac\xi4 .
+\]
+The right side decreases on $[0,\frac1{16}]$, and its minimum $\frac1{128}-\frac\delta{16}-\frac\xi4$ is positive (Lean: \texttt{Flat\-Corner\-Geometry.\allowbreak no\_lower\_guard}).
+\end{itemize}
+An exact computation with the six Minkowski sums of the three convex old pieces confirms that the base region meets $P+P\pmod{\Z^2}$ in a set of area zero. Without the cut, the overlap would be $5.6\cdot10^{-3}$ (computed). As the trims tend to zero, the area tends to $\frac{290489}{1292832}+\frac14(2I+Z)$. Here $I=\frac{5107}{38592}$ is the base area of each one-bit sheet, and $Z\approx0.025093001$ is that of the zero sheet. The total is $0.2971318073$, with constant $2.6463749$. A witness made of $49$ trapezoids has exact area $0.29713014475455675\ldots$. It gives the Lean constant $2.646381014$.
+
+The same construction works across a one-parameter family. Write $T=L-\frac12$, $h=3T$, $V=1-\frac32L$ and $H=h+V$, take $A=L$, $B=L+\frac12$ and $c=\frac{3-L}2$, and cut the lower polygon by $x_1-\frac12+(\lev-A)>y$. The values above are $L=\frac7{12}$ and $y=\delta$. In ChatGPT's computations, a uniform displacement clipped at the boundary maximized the limiting area among level-dependent shoulder displacements; we do not prove this. For every $\frac12<L<\frac23$ the area stays below $0.297136$ (computed by ChatGPT with rational certificates). At $L=\frac{18}{31}$ and $y=\frac{23}{500}$ the limiting area is $0.2971349$. A witness made of $358$ trapezoids has exact area $\theta_W=0.297134891171305\ldots$ and gives the Lean constant $2.646363597$; a coarser one of $49$ trapezoids, of area $0.297133212318746\ldots$, gives $2.646369757$. At $L=\frac{371}{639}$ and $y=\frac{18}{391}$ the limiting area is $0.2971349054$; a witness of $17$ trapezoids and $7$ hyperbolic sectors, of area at least $0.2971349053952$, gives the Lean constant $2.646363543977$. One Lean development covers a parameter box containing all these points.
+
+{\sloppy Consider the block of the flat family with $L=\frac{371}{639}$, $y=\frac{18}{391}$ and $\sigma=10^{-12}$. It is admissible with a bounded measurable height (\texttt{RidgeParameters}, \texttt{RidgeTile}); the parameter box of \texttt{RidgeTile} contains this point. The proof is the five-case argument of Section~\ref{sec:proof}, with the modifications above. The witness consists of $17$ rational trapezoids, covering the old polygons and the one-bit sheets, and seven sectors $\{l<x_1\le r,\ mx_1+b-g/(x_1+p)<x_2<ux_1+v\}$ under the boundary of the zero sheet. The area of each sector is bounded below through the antiderivative $\frac{u-m}2x^2+(v-b)x+g\log(x+p)$ (\texttt{ReciprocalStripArea}, \texttt{RetunedRidgeCurves}). The trapezoids satisfy $x_1\ge\frac12$ or $x_2\ge\frac12$, and the sectors lie in $(0,\frac12)^2$ with disjoint ranges of $x_1$. So the twenty-four pieces are pairwise disjoint, and their total area is at least $\theta_W$ (\texttt{RetunedRidgeHeadline.total\_mass}). Theorem~\ref{thm:transfer} gives the bound with every constant above $2\sqrt{\log_2(1/\theta_W)}=2.6463635439761\ldots$, and in particular with $2.646363543977$. The final statement is \texttt{RetunedRidgeHeadline.explicit\_integer\_lower\_bound} (Section~\ref{sec:lean}). At $L=\frac{18}{31}$ and $y=\frac{23}{500}$, windows of $358$ and of $49$ trapezoids give $2.646363597$ (\texttt{RidgeFineHeadline}) and $2.646369757$ (\texttt{RidgeHeadline}). The block with $L=\frac7{12}$ gives $2.646381014$ in the same way (\texttt{FlatCornerHeadline}).
+\par}
+
+
+\subsection{A top patch}\label{sec:patch}
+The flat family is capped at area $0.297136$. Its block nevertheless leaves a small piece of the hole of the full sumset unused, near the point $w=(A+\frac1{220},1)$ of the doubled torus, where $A=\frac{505}{639}$. Note that $A=1-(L-H)$ at $L=\frac{371}{639}$. Put $s=w_1-A$ and $v=w_1+w_2-1-A$; the map $w\mapsto(s,v)$ has unit Jacobian. Let
+\[
+ Q=\Bigl\{10^{-8}<v<s<\tfrac1{220},\ s+v<\tfrac{2869}{500000}\Bigr\}.
+\]
+Start from the block of Section~\ref{sec:flat} at $L=\frac{371}{639}$, $y=\frac{18}{391}$ and $\sigma=10^{-12}$. Delete the part of its zero sheet with $x_1\le\frac{371}{1278}+\frac1{220}$, and add the three lifts $(w+k)/2$, $k\in\{(0,0),(0,1),(1,0)\}$, of $Q$; call them the \emph{patch}. Both sides of $Q$ that face the block are tight:
+\begin{itemize}
+\item two zero-sheet points at the roof $n=H$ sum exactly onto the line $v=0$, because $A=1-(L-H)$;
+\item a point with $x_1=\frac12$ plus a retained zero-sheet point sums at least to $s=\frac1{220}$, because the deletion sits at $\frac12+\frac{371}{1278}+\frac1{220}=A+\frac1{220}$.
+\end{itemize}
+
+\begin{lemma}\label{lem:patch}
+\begin{enumerate}[label=(\roman*)]
+\item No two points of the retained block have a midpoint in the patch.
+\item If $p+e=2m$ modulo $\Z^2$, with $p$ in the retained block and $e,m$ in the patch, then $v(e)\ge2v(m)$, where $v$ is evaluated at the bases.
+\item A row inside the patch has all three points on one lift, and their bases form an ordinary midpoint row.
+\end{enumerate}
+\end{lemma}
+
+Let $B$ bound the height of the retained block, and put $C=2\max(0,B)+2$ and $\eta=10^{-8}$. Give a patch point with base $w$ the height $C+\frac{C+4}{\eta^2}v(w)^2+\frac12|w|^2$. Every row then gains.
+\begin{itemize}
+\item \emph{Two patch endpoints, or a patch endpoint and a block middle:} $C$ exceeds every block height by at least $2$.
+\item \emph{A mixed return into the patch:} by (ii), the term in $v$ grows by at least $\frac{C+4}{\eta^2}\,2v(m)^2>2C+8$.
+\item \emph{A row inside the patch:} the Euclidean term gains $\frac14|w_x-w_z|^2$, which is the squared physical chord.
+\end{itemize}
+{\sloppy So the extended block is admissible (\texttt{CappedCornerCells}, \texttt{CappedCornerFrame}, \texttt{TopPatchTransfer}). Lean proves Lemma~\ref{lem:patch} through nine convex hulls that cover the retained witness. We also checked (i) independently, in exact rational arithmetic, on our own model of the block, with the zero sheet covered by $1000$ thin slices; without the deletion this check fails. For (ii) we sampled $8.5\cdot10^6$ mixed returns: the smallest ratio was $2.0000002$, with no violations.\par}
+
+The patch adds exactly $\frac34\vol(Q)=5.6400249\cdot10^{-6}$, and the deletion costs $2.3103\cdot10^{-6}$ (our numerical model), a net gain of $3.33\cdot10^{-6}$ in area. A narrower triangular patch $\{10^{-8}<v<s<\frac1{360}\}$, with the deletion at $\frac{371}{1278}+\frac1{360}$, gives $2.646356057728096$ (\texttt{UpperCornerHeadline}).
+
+\paragraph{A notch.} The cap $s+v<R$ of the patch is set by one old vertex: the corner $(a,n)=(\frac12,0)$ of the tag-$(0,1)$ one-bit sheet, where $2x_1+x_2$ is smallest. Together with the cut of the lower old polygon, it supports every old+old sum facing $Q$. Cut that sheet by $2x_1+x_2\ge\frac74-\frac L2+\frac\sigma2+h$. This removes a triangle of area exactly $h^2/2$, and it raises the admissible cap to $R=y-\frac12(L-\frac12)+\frac\sigma2+h$. The term $\frac\sigma2$ appears because the minimum is taken over the trimmed sheet $n>\sigma$; cut from the untrimmed corner instead, a sliver of area about $2\cdot10^{-15}$ survives. Retuning $L$ and $y$ jointly, we take:
+{\sloppy\begin{itemize}
+\item the block with $L=\frac{153}{265}$, $y=\frac{35}{702}$ and $\sigma=10^{-12}$ (\texttt{JointRidgeParameters}, \texttt{JointRidgeTile});
+\item the notch with $h=\frac1{365}$;
+\item the deletion of the zero sheet at $x_1\le\frac L2+D$, with $D=\frac9{848}$;
+\item the patch $\{10^{-8}<v<s<D,\ s+v<R\}$, now with $A=\frac{1+L}2$.
+\end{itemize}}
+In our numerical model the block has area $0.297127321$; the deletion costs $1.2743\cdot10^{-5}$, the notch costs $3.753\cdot10^{-6}$, and the patch adds $3.2225\cdot10^{-5}$, for a total of $0.2971430496$. We checked the hole condition again in exact rational arithmetic, and sampled $8.45\cdot10^6$ mixed returns: the smallest ratio was $2.0000002$, with no violations.
+
+{\sloppy The witness of the notched block consists of rational trapezoids, reciprocal sectors and the three lifts of the patch, as before (\texttt{JointCornerBase}, \texttt{JointCornerCurves}). Its total area is at least $0.2971430496001119$ (\texttt{JointCornerMass.total\_mass}), which gives $2.6463336594379143$ (\texttt{JointCornerHeadline}). Without the notch, at $L=\frac{371}{639}$, the capped patch gives $2.6463513257172205$ (\texttt{CappedCornerHeadline}).\par}
+
+\subsection{A seam patch}\label{sec:seam}
+After the notch, the sums of two points of the block cover the torus up to a set of measure zero. The remaining room lies along three seams where sum regions meet (computed by ChatGPT). The horizontal seam $Y=0$ can be opened by a sloped cut of the lower old polygon: keep only the old points with $x_2>t(x_1-c)$, where $c=\frac{293}{457}$ and $t=\frac5{37}$. This deletes a thin wedge of polygon~$0$ near $x_2=0$. In doubled base coordinates $(X,Y)$ let
+\[
+ W=\bigl\{X>\tfrac12,\ 2X+Y<2b,\ \eta<Y<t(1+X-2c)\bigr\},\qquad b=\tfrac{4321967500001358019}{5432076000000000000},\quad \eta=10^{-8}.
+\]
+Add the lifts $((X+i)/2,(Y+j)/2)$ of $W$ with tags $(0,0)$ and $(1,1)$ everywhere, and with tag $(0,1)$ where $2X+Y>4b-2$. This is the first construction that uses the fourth tag $(1,1)$.
+
+\begin{lemma}\label{lem:seam}
+\begin{enumerate}[label=(\roman*)]
+\item After the cut, no two points of the block, including the patch of Section~\ref{sec:patch}, have a midpoint in a lift of $W$.
+\item If $p+e=2m$ modulo $\Z^2$, with $p$ in the block (including the patch) and $e,m$ lifts of $W$, then $Y(e)\ge2Y(m)$.
+\item A row inside the lifts of $W$ has equal endpoint tags, and its bases form an ordinary midpoint row.
+\end{enumerate}
+\end{lemma}
+
+The level on $W$ is $Y$. The restriction on tag $(0,1)$ is what (ii) requires: in a putative bad row $2Y(m)>Y(e)$, and this places the old partner where the restriction excludes it. For tag $(0,0)$, the slanted face of the lower old polygon excludes the dangerous partner.
+
+The height is a second application of the construction of Section~\ref{sec:patch}. Let $B$ bound every height of the block, including its patch, and put $C=2\max(0,B)+2$. Give a lift of $w\in W$ the height $C+\frac{C+4}{\eta^2}Y(w)^2+\frac12|w|^2$ (\texttt{TopPatchTransfer}). Rows with a patch middle and a seam endpoint do occur. They are covered because the seam tier lies above every earlier height.
+
+In our numerical model the lifts add $9.3976\cdot10^{-3}$ and the cut costs $8.7015\cdot10^{-3}$, a net gain of $6.961\cdot10^{-4}$, for a total of $0.2978391560$. We checked (i) exactly in rational arithmetic, on convex covers of our model of the block. Without the cut, $W$ is covered by sums of two points of polygon~$0$. We sampled (ii) over $1.28\cdot10^6$ returns: the smallest ratio was $2.0000003$, with no violations. We also sampled (iii). A flatter cut, with $c=\frac{129}{200}$, $t=\frac1{25}$, $b=\frac{79}{100}$ and tag $(0,1)$ for $X>\frac{29}{50}$, gives $2.6452534526274202$ (\texttt{TiltedSeamHeadline}).
+
+{\sloppy The witness consists of the notched witness of Section~\ref{sec:patch}, clipped by $x_2>t(x_1-c)$, together with the lifts of $W$. These pieces are pairwise disjoint, and their total area is at least $0.2978391559961351$ (\texttt{RisingSeamMass.total\_mass}), which gives $2.6437811269672267$ (\texttt{RisingSeamHeadline}).\par}
+
+\subsection{A perspective level and a curved gate}\label{sec:gate}
+In Section~\ref{sec:seam} the level of the seam tier is $Y$, and Lemma~\ref{lem:seam}(ii) asks that it double on every mixed return. Any bounded convex level that doubles will do. Fix $p=\frac{17}{100}$ and put $r(w)=Y/(X-p)$ for $w=(X,Y)$ with $X>p$. The level
+\[
+ J(w)=(X-p)\,r(w)^{10000}
+\]
+is the perspective of the convex function $r\mapsto r^{10000}$, so it is convex, and it is bounded on $W$. If $r(e)\ge\rho\,r(m)$ with $\rho=\frac{10009}{10000}$, then $J(e)/J(m)\ge\rho^{10000}(X_e-p)/(X_m-p)>8000\cdot\frac{1/2-p}{1-p}>2$, because $W$ lies in $\frac12<X<1$. The height of the seam tier is that of Section~\ref{sec:seam}, with $J$ in place of $Y$ and $\eta^2$ replaced by the square of a positive lower bound for $J$ on the witness. The level $J$ demands much less than $Y$ where the ratio $r$ grows faster than $Y$, and the third lift can then be enlarged.
+
+We retune the whole block. Take the notched block of Section~\ref{sec:patch} at $L=\frac{11}{19}$, $y=\frac{149981}{1900000}$, $h=\frac{7481}{190000}$ and $D=\frac{21}{380}$, with its patch (\texttt{HorizonCornerBase}, \texttt{HorizonCornerMass}). Cut it by $x_2>t(x_1-c)$ with $c=\frac{191}{300}$ and $t=\frac{13}{50}$. Define $W$ as in Section~\ref{sec:seam} with $b=\frac{62995820000019}{76000000000000}$, and put $l=2b-1$. Keep the lifts $(0,0)$ and $(1,1)$ on all of $W$. With tag $(0,1)$ on $Y>\frac{741}{1000}(l-X)$, the block gives $2.6400629450354889$ (\texttt{HorizonSeamHeadline}). The exact condition is weaker. Admit tag $(0,1)$ wherever
+\[
+ Y>s-X\qquad\text{and}\qquad Y\Bigl(\frac{1+X}2-p\Bigr)>\rho\,(l-X)(X-p),\qquad s=\tfrac{4043129980003591}{6441000000000000}.
+\]
+The second inequality is (ii) at the extreme mixed return, whose middle lies on the edge $2X+Y=2b$ at $X=\frac{1+X_e}2$ and whose old point lies on the line $x_1=\frac12$. The first excludes a second old partner, which appears for middles near the upper vertex of $W$. Lemma~\ref{lem:seam} holds with (ii) replaced by $r(e)\ge\rho\,r(m)$ (\texttt{HorizonGateFrame}, \texttt{HorizonGateReturn}). Part (i) is unchanged, since the new region lies in $W$.
+
+The Lean witness fills the curved region from inside. Divide $\frac12<X<l$ into $16$ equal intervals. In each, replace $(X-p)/(\frac{1+X}2-p)$ by its value at the right endpoint; since this ratio increases with $X$, the result is a rational polygon inside the region. Together with the piece $X>l$ and the two full lifts, this gives $19$ rational trapezoids (\texttt{HorizonGateMass}).
+
+In our numerical model the retuned block has area $0.296534134$. The deletion of the zero sheet costs $4.3514\cdot10^{-4}$, the notch $7.7514\cdot10^{-4}$, and the patch adds $9.5697\cdot10^{-4}$. The seam lifts with the $16$-interval gate add $1.98064\cdot10^{-2}$, and the cut costs $1.71614\cdot10^{-2}$. The total is $0.2989257506$, and the full curved region would add a further $4.98\cdot10^{-6}$. We checked (i) exactly in rational arithmetic on all of $W$. For the new condition (ii) we sampled $1.5\cdot10^6$ mixed returns, and a further $1.9\cdot10^6$ aimed at the extreme one. The smallest ratio $r(e)/r(m)$ was $1.00104$, against the required $1.0009$, with no violations. Without either inequality the test fails. We also sampled (iii).
+
+\begin{proof}[Proof of Theorem~\ref{thm:record}]\sloppy
+The witness consists of the retuned notched witness, clipped by $x_2>t(x_1-c)$, the lifts $(0,0)$ and $(1,1)$ of $W$, and the lift $(0,1)$ of the inner polygons of the gate. These pieces are pairwise disjoint, and their total area is at least $\theta_W=0.2989257505675837$ (\texttt{HorizonGateMass.total\_mass}). Theorem~\ref{thm:transfer} gives the bound with every constant above $2\sqrt{\log_2(1/\theta_W)}=2.6398037150075009\ldots$, and in particular with $2.6398037150075010$. The final statement is \texttt{HorizonGateHeadline.explicit\_integer\_lower\_bound} (Section~\ref{sec:lean}).
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+The proof of Theorem~\ref{thm:main} has been formalized in Lean~4 (version 4.33.1) against Mathlib (commit \texttt{0df444a}). The main statement reads:
+
+\begin{quote}\small
+\begin{alltt}
+theorem shifted_cut_integer_bound :
+    2.656741 < coefficient theta \(\wedge\) coefficient theta < 2.656742 \(\wedge\)
+    \(\forall\) \(\varepsilon\) : \(\mathbb{R}\), 0 < \(\varepsilon\) \(\to\) \(\forall\)\(\sp{\mathsf{f}}\) N : \(\mathbb{N}\) in atTop,
+      (N:\(\mathbb{R}\)) * 2^(-(coefficient theta + \(\varepsilon\)) * \(\surd\)(logb 2 N)) \(\le\) rothNumberNat N
+\end{alltt}
+\end{quote}
+Here \texttt{theta} is $4823/18432+(43/768)\log(43/24)$ and \texttt{coefficient}~$\theta=2\sqrt{\log_2(1/\theta)}$. The development also proves the sharper enclosure $2.6567415489078<C_1<2.6567415489081$. A companion statement gives the rounded bound with $2.656742$ and no~$\eps$.
+
+Two audit statements produce explicit progression-free sets $S\subseteq\{0,\dots,N-1\}$ and $S\subseteq\{1,\dots,N\}$ of the stated size. They express progression-freeness in the elementary form $a+c=2b\Rightarrow a=b$ over $\mathbb N$, so the result concerns integer intervals rather than cyclic groups.
+
+The development consists of 31 project modules. They cover the following components.
+\begin{itemize}
+\item The height inequality on the shifted old polygons (Lemma~\ref{lem:old}).
+\item The geometric Lemmas~\ref{lem:carry}--\ref{lem:mixedzero} and the rank estimates of Lemmas~\ref{lem:rank}--\ref{lem:mixedrank}, for $t=-\frac1{64}$.
+\item Theorem~\ref{thm:admissible}, stated for an arbitrary measurable zero patch satisfying the margin inequality.
+\item The exact areas $7159/24576$ and $(43/768)\log(43/24)-2185/73728$, and the exhaustion argument of Proposition~\ref{prop:area}.
+\item A general form of Theorem~\ref{thm:transfer} for arbitrary measurable planar blocks: product, height slice, Haar-measure embedding and optimization of $k$.
+\item Rational enclosures for $C_1$.
+\end{itemize}
+A separate development of the same size covers the case $t=0$, which gives $2.658026<C_*<2.658027$.
+
+{\sloppy The axiom reports for all headline and audit statements list only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The sources contain no \texttt{sorry}, no \texttt{native\_decide}, no custom axioms and no \texttt{unsafe}, \texttt{extern} or IO code.\par}
+
+Each development was written by ChatGPT and recompiled by Claude in a separate Lake project at the same pinned versions, starting from an empty build directory. All builds completed with exit code~$0$ and identical axiom reports. Build scripts that compile the import closure of each headline theorem in dependency order are included with the sources, together with logs recording a SHA-256 hash of every module~\cite{Repo}.
+
+\subsection*{The later developments}
+Each construction of Section~\ref{sec:further} has its own development. All share the transfer theorem and the audit conventions above. The headline of each has the form
+\begin{quote}\small
+\begin{alltt}
+theorem explicit_integer_lower_bound : \(\forall\)\(\sp{\mathsf{f}}\) N : \(\mathbb{N}\) in atTop,
+    (N:\(\mathbb{R}\)) * 2^(-C * \(\surd\)(logb 2 N)) \(\le\) rothNumberNat N
+\end{alltt}
+\end{quote}
+with the rational constant $C$ of Table~\ref{tab:lean}. In each case the finite witness is an explicit list of rational trapezoids, together with curved sectors from the retuned flat family onwards. Lean proves that the pieces are pairwise disjoint and lie inside the trimmed tile. It computes the total area of the trapezoids exactly from the rational parameters, and bounds the area of each curved sector from below through its antiderivative; for these developments the constant comes from a certified lower bound for the witness area. The general volume theorem behind this applies to any list that passes a rational comparison test at the endpoints of the common horizontal intervals.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Formal developments of the later constructions. \emph{Rebuild} gives the module count and wall-clock time of the independent clean rebuild of the import closure of the headline theorem.}\label{tab:lean}
+\begin{tabular}{@{}llcll@{}}
+\toprule
+Construction & Headline module & $C$ & Commit & Rebuild\\
+\midrule
+Raised strip & \texttt{RaisedStripHeadline} & $2.656728$ & \texttt{c1cf8ed} & $28$ modules, $220$\,s\\
+Shoulder & \texttt{ShoulderHeadline} & $2.656091$ & \texttt{c854b91} & $28$ modules, $357$\,s\\
+Quarter edge & \texttt{QuarterEdgeHeadline} & $2.652884$ & \texttt{2c64ca7} & $28$ modules, $335$\,s\\
+Thirds cut & \texttt{ThirdsCutHeadline} & $2.649759$ & \texttt{57bea4e} & $28$ modules, $277$\,s\\
+Variable cut & \texttt{VariableCutHeadline} & $2.6496375$ & \texttt{696b43f} & $28$ modules, $456$\,s\\
+Paired slant & \texttt{SlantCutHeadline} & $2.6495952$ & \texttt{626ab96} & $31$ modules, $843$\,s\\
+Three supports & \texttt{ThreeSupportHeadline} & $2.6495327$ & \texttt{6080fc9} & $35$ modules, $375$\,s\\
+Corner, rectangle & \texttt{CornerTradeHeadline} & $2.6483597$ & \texttt{b8e4823} & $38$ modules, $434$\,s\\
+Corner, triangle & \texttt{CornerOptimalHeadline} & $2.647383343$ & \texttt{6e423e5} & $38$ modules, $466$\,s\\
+Flat corner & \texttt{FlatCornerHeadline} & $2.646381014$ & \texttt{1ca9c3a} & $41$ modules, $319$\,s\\
+Flat family, $L=\frac{18}{31}$ & \texttt{RidgeHeadline} & $2.646369757$ & \texttt{ca08f45} & $38$ modules, $467$\,s\\
+Same, $358$ cells & \texttt{RidgeFineHeadline} & $2.646363597$ & \texttt{74e1f81} & $62$ modules, $1450$\,s\\
+Flat family, $L=\frac{371}{639}$ & \texttt{RetunedRidgeHeadline} & $2.646363543977$ & \texttt{72bf277} & $39$ modules, $434$\,s\\
+Top patch, triangle & \texttt{UpperCornerHeadline} & $2.646356057728096$ & \texttt{ad1026d} & $44$ modules, $405$\,s\\
+Top patch, capped & \texttt{CappedCornerHeadline} & $2.6463513257172205$ & \texttt{ecc9e5b} & $44$ modules, $385$\,s\\
+Top patch with a notch & \texttt{JointCornerHeadline} & $2.6463336594379143$ & \texttt{767ddd9} & $44$ modules, $323$\,s\\
+Seam patch, tilted & \texttt{TiltedSeamHeadline} & $2.6452534526274202$ & \texttt{3f2d054} & $54$ modules, $589$\,s\\
+Seam patch, rising & \texttt{RisingSeamHeadline} & $2.6437811269672267$ & \texttt{3f2d054} & $53$ modules, $565$\,s\\
+Perspective level & \texttt{HorizonSeamHeadline} & $2.6400629450354889$ & \texttt{a2cce97} & $61$ modules, $582$\,s\\
+Curved gate & \texttt{HorizonGateHeadline} & $2.6398037150075010$ & \texttt{e562741} & $65$ modules, $617$\,s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For every rebuilt development, all axiom reports, between $77$ and $167$ per development, list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For every rebuilt development except the quarter edge, the rebuilding party also wrote an independent numerical model of the tile from its definitions. Each model reproduced the area and passed randomized row tests and finite peeling tests. For the quarter edge, the definitions were checked against the construction note only.
+
+Three negative results are also formalized, and were rebuilt independently with the same three axioms. The extension of the variable-cut sheets beyond the cap $a<\frac12$, discussed in Section~\ref{sec:open}, is impossible for every height (module \texttt{Quarter\-Shift\-Odd\-Obstruction}). A single extended sheet is impossible with the existing height (module \texttt{Quarter\-Shift\-Fixed\-Height}). In the seam of Section~\ref{sec:gate}, the remaining lift $(1,0)$ is excluded for every height that keeps the heights of the $(0,0)$ lift and the bound on the old heights (\texttt{Horizon\-Fourth\-Ten.\allowbreak no\_extension}).
+
+\section{Finite fields}\label{sec:ff}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ff}]
+Fix an odd prime $p$ and put $b=b_p=\lceil p^2\theta_W\rceil$. The block $(T,H)$ of Section~\ref{sec:gate} is admissible and has area at least $\theta_W$ (\texttt{HorizonGateMass.total\_mass}). Hence $\vol(T)\ge\theta_W>(b-1)/p^2$.
+
+Consider the translated grids $\{\tau+x/p:\ x\in(\Z/p)^2\}$ in the torus. On average over $\tau$, such a grid meets $T$ in $p^2\vol(T)>b-1$ points. Choose a translate meeting $T$ in at least $b$ points, and let $D\subseteq(\Z/p)^2$ be a set of exactly $b$ indices $x$ with $\tau+x/p\in T$. Put $h(x)=H(\tau+x/p)$.
+
+Since $p$ is odd, $x+z=2y$ in $(\Z/p)^2$ exactly when the corresponding torus points satisfy the modular midpoint relation. Distinct indices give distinct points. Hence $h(x)+h(z)>2h(y)$ whenever $x,y,z\in D$, $x+z=2y$ and $x\neq z$.
+
+Rank the distinct values of $h$ on $D$ as $0,1,\dots$, and set $w(x)=2^{\mathrm{rank}(x)}-1\in[0,U]$, where $U=2^{b-1}-1$. In a row with $x\ne z$, at least one endpoint has rank larger than the middle's. Hence $w(x)+w(z)\ge2w(y)+1$. When $x=z$ we have $y=x$, and the gain is $0$.
+
+Now let $n=2k$ and consider $D^k\subseteq\F_p^{2k}$ with total weight $W(x)=\sum_i w(x^{(i)})$. A three-term progression $x,y,z$ in $\F_p^{2k}$ has $x\ne z$, so some coordinate pair has distinct endpoints. Summing the gains gives $W(x)+W(z)-2W(y)\ge1$. Hence every level set $\{W=\ell\}$ is progression-free.
+
+Under the uniform distribution on $D^k$, $W$ has variance at most $kU^2/4$. By Chebyshev's inequality, an interval of length $2U\sqrt k$ contains at least $\frac34b^k$ points of $D^k$. So some level set has at least $\frac34b^k/(1+2U\sqrt k)\gg_p b^k/\sqrt k$ points. For odd $n$, append one coordinate. This proves $r_3(\F_p^n)\gg_pb^{n/2}/\sqrt n$, and the $\liminf$ statement follows.
+\end{proof}
+
+\begin{remark}
+The proof uses only an admissible block of area greater than $(b-1)/p^2$. With the first construction alone it gives the factor $\sqrt{\thone}=0.5425077\ldots$.
+\end{remark}
+
+\begin{remark}
+The same argument applies to $(\Z/m)^n$ for every odd $m$. For odd primes, $b_p$ exceeds the EHPS value $\lceil\frac7{24}p^2\rceil$ exactly when $p\ge11$. For instance $b_{29}=252$, against $246$ from the EHPS area. These are guarantees from the area alone; optimized translates can be better.
+\end{remark}
+
+\begin{remark}[small primes]\label{rem:smallp}
+The proof above uses the block only through the finite set $D$. It applies verbatim to any \emph{peelable} $D\subseteq(\Z/p)^2$, that is, any set carrying a function $h$ with $h(x)+h(z)>2h(y)$ on every non-trivial row. This is the non-mid-point reducibility of Elsholtz, Proske and Sauermann~\cite[Definition~2.3]{EPS}, and the resulting bound is their Proposition~2.4. For small $p$ the largest peelable sets beat the area bound $b_p$ by a wide margin.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$p$ & largest peelable $D\subseteq\F_p^2$ & $\sqrt{|D|}/p$ & area bound $\sqrt{b_p}/p$\\
+\midrule
+$3$ & $4$ & $0.667$ & $\sqrt3/3\approx0.577$\\
+$5$ & $10$ & $0.632$ & $\sqrt8/5\approx0.566$\\
+$7$ & $19$ & $0.623$ & $\sqrt{15}/7\approx0.553$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sizes $4$ and $10$ were proved optimal by an integer-programming search, and $19$ is fact~\ref{it:F1} of Section~\ref{sec:ceiling}.
+
+Better constants are known for $p=3$, at least $2.2202^{n-o(n)}$ (see~\cite{EHPS} and the references there), and for $p=5$, namely $35^{n/3-o(n)}$ from a three-dimensional set (see~\cite{EHPS}). For $p=7$ we have not found a published value above $\sqrt{19}/7$, but we have not searched the literature exhaustively.
+\end{remark}
+
+\section{Optimality with the EHPS polygons fixed}\label{sec:optimality}
+
+In this section we keep the EHPS polygons fixed. We explain why, within this constraint, the cut $31/24$, the strip height $1/4$ and the zero patch $Z$ of the case $t=0$ are the right choices, by proving that no member of a natural family of constructions does better. The arguments are not formalized. The family does not include shifted old polygons. Section~\ref{sec:area} shows that the shift $t=-\frac1{64}$ gains a further $0.00035$ in area.
+
+\begin{definition}[the family]\label{def:family}
+Let $c\in\R$ and put $L=3-2c$ and $D_c=2c-\frac73=\frac23-L$. A member of the family $\mathcal F$ consists of the following data.
+\begin{enumerate}[label=(\roman*)]
+\item The \emph{old part}: the EHPS polygons below level $c$, as in Section~\ref{sec:construction} with $t=0$ and $31/24$ replaced by $c$, possibly with small positive trims $\eps$.
+\item A \emph{strip} $\{\eta<n<h\}$ of base points $w=(1-a,1-b)$, where $a,b>0$, $n=L-a-b$, and
+\[
+\max(0,L-\tfrac12)\le\eta<h\le L-\tfrac16 .
+\]
+Equivalently $n=w_1+w_2-(2c-1)$. The lower bound on $\eta$ keeps all base coordinates in $(\frac12,1)$. The upper bound on $h$ keeps the one-bit lifts below level $\frac{17}{12}$.
+\item Both one-bit lifts of the whole strip, and the zero-tag lift of an arbitrary measurable subset $Z$ of the strip.
+\item On new points, a height $A+\Gamma J(w)+\frac12|w|^2$. Here $J$ is the maximum of one or two \emph{perspective ranks}, $\kappa_1n^k/(C-a)^{k-1}$ and $\kappa_2 n^k/(t'+b)^{k-1}$, with $k\ge1$, $C\ge L-\eta$, $t'\ge0$ and $\kappa_1,\kappa_2>0$. Either rank may be omitted.
+\item The \emph{mixed-return criterion}: for some fixed $\rho>1$, $J(e)\ge\rho J(m)$ for every row $(p,\lambda(m),\lambda(e))$ with $p$ old and $m,e$ in the strip.
+\end{enumerate}
+\end{definition}
+
+Condition~(v) is implied by what case~(4) of the proof of Theorem~\ref{thm:admissible} needs. The construction of Section~\ref{sec:construction} with $t=0$ belongs to $\mathcal F$, with $c=31/24$, $h=1/4$, a single rank and $\rho=5/2$.
+
+\begin{theorem}\label{thm:family}
+Every block in the family $\mathcal F$ has area at most $\thst$. Consequently $\thst$ is the supremum of the areas of blocks in $\mathcal F$.
+\end{theorem}
+
+The proof rests on two families of actual rows. The first constrains zero-tag points. The second constrains the rank function on the one-bit sheets when $D_c<h$.
+
+We first dispose of the degenerate ranges of $c$.
+\begin{itemize}
+\item If $c\ge\frac{17}{12}$, then $L-\frac16\le0$ and the strip is empty.
+\item If $c\le\frac76$, only the lower old polygon remains, of area at most $\frac7{36}$. The three lifts together occupy at most $\frac3{32}$, since $a+b<L-\eta\le\frac12$. So the total is at most $\frac{83}{288}<\frac{7}{24}$.
+\end{itemize}
+Assume from now on that $\frac76<c<\frac{17}{12}$. Write $d=L-h\ge\frac16$, $\ell=\max(0,(h-D_c)/2)$, $K=L-\ell$ and $\Theta=h-\ell$.
+
+We describe base points by $(a,n)$, and every rank is a nondecreasing function of $n$ and of $a$. Values of $J$ at boundary points of the strip are understood as limits from the interior. For a member of $\mathcal F$, the limits used below are finite, because the criterion~(v) bounds them by ranks at interior points.
+
+\begin{lemma}\label{lem:facts}
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:f1} Let $(a,n)$ be a zero-tag point and $\alpha=\min(a/2,d)$. Then there are rows in which $(a,n)$ is the endpoint, the old endpoint lies in $P^{\mathrm{low}}$, and the one-bit middle tends to $(\alpha,h)$. Consequently every zero-tag point satisfies $J(a,n)\ge\rho J(\alpha,h)$.
+\item\label{it:f2} If $\eta<\ell$, then $J(L-m,m)\le J(0,D_c+2m)\le J(0,h)$ for every $m\in(\eta,\ell]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{it:f1}: Take a middle with base $(1-\alpha',1-\beta')$. Here $\alpha'<a/2$ is close to $\alpha$, and the level is just below $h$, so that $\beta'=L-\alpha'-n'$ is close to $d-\alpha\ge0$. The old endpoint is then $p=(\frac12-\alpha'+\frac a2,\ \frac12-\beta'+\frac b2)$. It has $p_1>\frac12$, and its level is close to $c-\frac12+h-\frac n2$, which lies strictly between $\frac23$ and $\frac76$ in the present range. So $p$ lies in $P^{\mathrm{low}}$. The criterion gives $J(a,n)\ge\rho J(\alpha',n')$, and we let $(\alpha',n')\to(\alpha,h)$.
+
+\ref{it:f2}: Take a one-bit endpoint with tag $(1,0)$ and base tending to $(0,D_c+2m)$. This lies in the strip because $D_c+2m<h$ for $m<\ell$. Take the middle tending to $(L-m,m)$. The carry is $(1,0)$, and the old endpoint tends to $(1-L+m,\ \frac12+\frac{L-D_c-2m}2)$. This point has level $\frac76$ and first coordinate $1-L+m>\frac12$. A small perturbation moves it strictly into $P^{\mathrm{low}}$. Hence $J(0,D_c+2m)\ge J(L-m,m)$ in the limit. The bound by $J(0,h)$ follows from monotonicity in $n$, and the case $m=\ell$ follows by letting $m\uparrow\ell$.
+\end{proof}
+
+\begin{lemma}[zero-sheet envelope]\label{lem:envelope}
+Suppose $\eta<\ell$, or $\ell=\eta=0$. Then every zero-tag point $(a,n)$ satisfies $a<\min(K,2d)$ and
+\[
+n\ >\ \ell+\Theta\,\frac{K-a}{K-a/2}.
+\]
+Consequently the zero-tag sheet has physical area at most $\frac14 Z_4(K,d)$, where
+\[
+Z_4(K,d)=\int_0^{\min(K,2d)}\Bigl[\bigl(d-\tfrac a2\bigr)\frac{K-a}{K-a/2}-\max(0,d-a)\Bigr]\,da .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a<\min(2d,K)$, put $\alpha=a/2$ and $\zeta=(K-a)/(K-\alpha)$. Then
+\[
+(a,\ \ell+\Theta\zeta)=\zeta(\alpha,h)+(1-\zeta)(K,\ell).
+\]
+In both cases $C\ge L-\eta\ge K$, so the segment from $(\alpha,h)$ to $(K,\ell)$ does not cross the pole $a=C$ of the first rank. Since $J$ is convex on this segment, $J(a,\ell+\Theta\zeta)\le\max\{J(\alpha,h),J(K,\ell)\}$. By Lemma~\ref{lem:facts}\ref{it:f2} at $m=\ell$ and monotonicity in $a$, $J(K,\ell)\le J(0,h)\le J(\alpha,h)$. When $\ell=0$, the rank tends to zero at the end $(K,0)$ of the segment, and the same conclusion holds. So $J(a,n)\le J(\alpha,h)<\rho J(\alpha,h)$ whenever $n\le\ell+\Theta\zeta$, and Lemma~\ref{lem:facts}\ref{it:f1} excludes these points.
+
+For $2d\le a<K$, the same argument with $\alpha=d$ excludes everything up to $n=L-a$, that is, the whole column. If $a\ge K$, then $n<\ell$, and Lemma~\ref{lem:facts}\ref{it:f2} gives $J(a,n)\le J(L-n,n)\le J(0,h)\le J(\alpha,h)$, so the point is excluded again.
+
+In base coordinates $(a,b)$, the admissible zero-tag points at fixed $a$ therefore satisfy
+\[
+\max(0,d-a)<b<\bigl(d-\tfrac a2\bigr)\frac{K-a}{K-a/2}.
+\]
+The lower bound comes from $n<h$. The zero-tag lift scales areas by $\frac14$.
+\end{proof}
+
+\begin{remark}[the case $\ell=0<\eta$]\label{rem:pole}
+Lemma~\ref{lem:envelope} does not cover the case $\ell=0<\eta$, and its conclusion can fail there. Condition~(iv) then allows a pole $C\in[L-\eta,L)$, before the end $(K,0)=(L,0)$ of the segment used in the proof. A counterexample is the following member of $\mathcal F$.
+\begin{itemize}
+\item Take $c=\frac{31}{24}$ (so $L=\frac5{12}$ and $D_c=\frac14$), $h=\frac14$, $\eta=\frac15$, $C=\frac14$, and the single rank $J=(C-a)\bigl(n/(C-a)\bigr)^{20}$. Then $\ell=0$, $C\ge L-\eta$, and $C-a>\frac1{30}$ on the strip.
+\item Since $h<2\eta$, no mixed row has a one-bit endpoint, which would need $n_e>2n_m$.
+\item Let the zero patch be the rectangle $\frac{99}{1000}<a<\frac{101}{1000}$, $\frac{209}{1000}<n<\frac{211}{1000}$. In a mixed row with a zero endpoint $e$ in it, $a_m<a_e/2<\frac{101}{2000}$. Hence $F(e)>\frac{209}{151}$ and $F(m)<\frac{500}{399}$, so
+\[
+J(e)/J(m)>\tfrac{149}{250}\Bigl(\tfrac{209\cdot399}{151\cdot500}\Bigr)^{20}>4>\tfrac52 .
+\]
+\item The old rows and the rows of three new points are handled as in Section~\ref{sec:proof}.
+\end{itemize}
+Yet throughout the rectangle the envelope would require $n>h(L-a)/(L-a/2)\ge\frac{947}{4394}>\frac{211}{1000}$. The proof of Theorem~\ref{thm:family} treats this case separately, together with the case $\eta\ge\ell>0$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+If $\eta<\ell$ or $\ell=\eta=0$, Lemma~\ref{lem:envelope} applies. Otherwise $\eta\ge\ell$ and $\eta>0$, which includes the case $\ell=0<\eta$ of Remark~\ref{rem:pole}.
+
+\emph{The case $\eta\ge\ell$, $\eta>0$.} Here Lemma~\ref{lem:facts}\ref{it:f2} may be unavailable, and the pole $C$ may lie below $K$. We compare each zero-tag point with the limiting middle $(\alpha,h)$, where $\alpha=\min(a/2,d)$, from Lemma~\ref{lem:facts}\ref{it:f1}. The component of $J$ attaining the maximum at the endpoint must beat the same component at the middle.
+\begin{itemize}
+\item For the first rank this gives $(n/h)^k\ge\bigl((C-a)/(C-\alpha)\bigr)^{k-1}$. Since the ratio is at most $1$, this implies $n/h\ge(C-a)/(C-\alpha)\ge(L-\eta-a)/(L-\eta-\alpha)$.
+\item For the second rank it forces $b\le d-\alpha$, and then $n/h\ge b/(d-\alpha)$. This gives $n\ge h(L-a)/(L-\alpha)$, which is stronger.
+\end{itemize}
+Write $k_S=(S-a)/(S-\alpha)$. The envelope threshold $\ell+\Theta k_K$, the formula of Lemma~\ref{lem:envelope}, exceeds the new threshold $hk_{L-\eta}$ by
+\[
+\ell(1-k_{L-\eta})+\Theta(k_K-k_{L-\eta})\ \le\ \ell+(\eta-\ell)=\eta .
+\]
+Here we used $\Theta\le K-\alpha$, $K-(L-\eta)=\eta-\ell$ and $a-\alpha\le L-\eta-\alpha$. For $a\ge2d$ we have $\alpha=d$ and $L-\eta-d=h-\eta$, so the new threshold allows at most the interval $h(L-\eta-a)/(h-\eta)<n<L-a$. That interval has length $\eta\bigl(1-\frac{L-\eta-a}{h-\eta}\bigr)\le\eta$. So, compared with $Z_4$, the zero-tag sheet gains base area at most $L\eta$. Meanwhile the two one-bit sheets lose base area $\eta(2L-\eta)\ge L\eta$ relative to $\eta=0$, which pays for the excess.
+
+\emph{Total area.} Let $P_0(c)$ be the untrimmed old area. In both cases, four times the total area is at most
+\[
+4P_0(c)+(L^2-d^2)+Z_4(K,d)-\max(0,L-\tfrac12)^2 .
+\]
+The term $L^2-d^2$ bounds the base area of the two one-bit sheets over $0<n<h$. The last term accounts for the forced loss when $\eta\ge L-\frac12>0$: the loss is at least $\eta(L-\eta)$, and both factors are at least $L-\frac12$.
+
+\emph{Optimization.} At fixed $c$, this bound is nondecreasing in $h$. Indeed $\partial d/\partial h=-1$, so the derivative of $L^2-d^2$ is $2d$. The derivative of $Z_4$ is at least $-d$, for four reasons:
+\begin{itemize}
+\item the upper $b$-boundary moves at rate at least $-1$;
+\item for $a<d$ the lower boundary moves at the same rate and cancels this;
+\item the integrand vanishes at the moving endpoint;
+\item the range of integration has length at most $d$.
+\end{itemize}
+So we may take $h=L-\frac16$, $d=\frac16$ and $K=\min(L,\frac5{12})$. Then $4P_0(c)+L^2-d^2-\max(0,L-\frac12)^2=4\cdot\frac7{24}$. Since $Z_4(K,\frac16)$ increases with $K$, the bound is largest when $K=\frac5{12}$. For $K\ge2d$,
+\[
+Z_4(K,d)=2K(K-d)\log\frac K{K-d}-2Kd+\tfrac32d^2,
+\]
+and $\frac14Z_4(\frac5{12},\frac16)=(5/96)\log(5/3)-7/288$. The total area is therefore at most
+\[
+7/24+(5/96)\log(5/3)-7/288=\thst .
+\]
+ The construction of Section~\ref{sec:construction} with $t=0$ approaches this value.
+\end{proof}
+
+\begin{remark}
+The value $c=31/24$ is the largest cut for which $K=5/12$; it is the cut at which $D_c=h=L-\frac16$. For smaller cuts, rows through the lower old polygon (Lemma~\ref{lem:facts}\ref{it:f2}) force the rank to be small near the corner $(K,\ell)$, and the envelope does not improve. The shift of Section~\ref{sec:construction} escapes the family by moving the old polygons together with the cut. This preserves the identities~\eqref{eq:identities}, which keep every mixed row of the same type as in the case $t=0$. The old area then changes only to second order in $t$, while the zero-tag sheet grows to first order. Moving the divider $B_t$ alone, with the cut fixed, does not help: a one-dimensional comparison on the circle of levels, which we do not reproduce here, forces $B-A\le\frac12$, so the bottom $A$ must rise as well, at a cost in old area.
+\end{remark}
+
+\begin{remark}[which hypotheses the later constructions break]\label{rem:hypotheses}
+Theorem~\ref{thm:family} is sharp for its family, so every construction with a larger area must violate some condition of Definition~\ref{def:family}. Table~\ref{tab:hyp} records which. Condition~(v) is never violated: it is implied by how case~(4) of the admissibility proof is paid.
+\begin{itemize}
+\item \emph{Condition (i).} Every later construction gives up~(i): its level boundaries are shifted, in Sections~\ref{sec:slant}--\ref{sec:corner} the upper polygons also acquire a wall, and in Section~\ref{sec:corner} the lower polygon loses a corner.
+\item \emph{Condition (iii), the corner.} The corner deletions remove exactly the middles $(L-m,m)$ near $b=0$ that Lemma~\ref{lem:facts}\ref{it:f2} uses. That lemma is what pins the rank near the point $(K,\ell)$ in the envelope.
+\item \emph{Condition (ii), the cap.} The half-width cap of Section~\ref{sec:thirds} keeps rows of three new points ordinary without the lower bound $\eta\ge L-\frac12$. This avoids the forced loss $\max(0,L-\frac12)^2$ in the proof of Theorem~\ref{thm:family}.
+\item \emph{Condition (ii), the shoulder.} The shoulders use the triangle $\Delta$ of Proposition~\ref{prop:hole}, which lies outside every strip.
+\item \emph{Condition (iv).} The walls make an interior pole $C<L-\eta$ admissible, and the zero sheet then extends past $a=2(L-H)$.\\[2pt] The flat corner of Section~\ref{sec:flat} satisfies (iii) and (iv) again: once the lower polygon gives up its corner, conditions (i) and (ii) alone carry the gain.
+\end{itemize}
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\caption{Conditions of Definition~\ref{def:family} violated by each construction. A dash means the condition holds in the form used there. The constructions of Sections~\ref{sec:patch}--\ref{sec:gate} add further pieces to the flat corner and are not listed.}\label{tab:hyp}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Construction & (i) old part & (ii) strip & (iii) one-bit sheets & (iv) pole\\
+\midrule
+Shifted cut (\S\ref{sec:construction}) & shift $t=-\frac1{64}$ & --- & --- & ---\\
+Raised strip (\S\ref{sec:raised}) & shift, lower cut & --- & corner deleted & ---\\
+Shoulder (\S\ref{sec:shoulder}) & as above & shoulder $n>h$ & corner deleted & ---\\
+Quarter edge (\S\ref{sec:quarter}) & shift $t=-\frac1{24}$ & shoulder & straight corner & ---\\
+Thirds cut (\S\ref{sec:thirds}) & shift $t=-\frac1{15}$, cut $\frac65$ & cap $a<\frac12$, shoulder & --- & ---\\
+Variable cut (\S\ref{sec:varcut}) & shift $t=-\frac{23}{336}$ & cap, shoulder & curved guard & ---\\
+Paired slant (\S\ref{sec:slant}) & shift, one wall & cap, kinked shoulder & curved guard & $C=L-\frac1{256}+\sigma$\\
+Three supports (\S\ref{sec:three}) & shift, three walls & cap, kinked shoulder & curved guard & $C=L-\frac1{98}+\sigma$\\
+Corner trade (\S\ref{sec:corner}) & as above, corner cut & cap, moved shoulder & curved guard & $C=L-\frac1{98}+\sigma$\\
+Flat corner (\S\ref{sec:flat}) & shift $t=-\frac1{12}$, corner cut & cap, shoulder & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{An upper bound for planar blocks}\label{sec:ceiling}
+
+In this section we prove Theorem~\ref{thm:ceiling}. Admissibility~\eqref{eq:admissible} implies the strict inequality in Theorem~\ref{thm:ceiling}, because the right-hand side of~\eqref{eq:admissible} is positive when $x\ne z$.
+
+\subsection{A finite criterion}
+Let $G$ be a finite abelian group of odd order and $F\subseteq G$. Call $x\in F$ \emph{exposed} in $F$ if $x$ is not the midpoint of two distinct points of $F$.
+
+\begin{lemma}\label{lem:peel}
+There is a function $h\colon F\to\R$ with $h(x)+h(z)>2h(y)$ for all $x,y,z\in F$ with $x\neq z$ and $x+z=2y$ if and only if $F$ can be emptied by repeatedly deleting exposed points.
+\end{lemma}
+\begin{proof}
+If such an $h$ exists, a point of $F$ where $h$ is largest is exposed, and we may delete it and repeat. Conversely, suppose the deletion takes $R$ rounds, and give a point deleted in round $r$ the height $3^{R-r}$. In a row with $x\ne z$, the middle $y$ was exposed when it was deleted. So some endpoint was deleted earlier, and has height at least $3h(y)>2h(y)$.
+\end{proof}
+
+\subsection{Reduction to a grid}
+Let $S,h$ be as in Theorem~\ref{thm:ceiling} and $q=21$. For $\tau\in\R^2/\Z^2$, the grid $\tau+\frac1q\Z^2$ is a coset of a subgroup isomorphic to $(\Z/21)^2$. Since $21$ is odd, midpoint relations within it are exactly those of the torus. Hence $\{x\in(\Z/21)^2:\tau+x/21\in S\}$ satisfies the criterion of Lemma~\ref{lem:peel}. If every such set has at most $R$ points, then averaging over $\tau$ gives $441\,\vol(S)\le R$. It therefore suffices to prove $R\le166$, and $R\le163$ under~\ref{it:F2}.
+
+\subsection{Layers}
+By the Chinese remainder theorem, $(\Z/21)^2\cong \mathcal H\times\mathcal V$ with $\mathcal H=(\Z/7)^2$ and $\mathcal V=(\Z/3)^2$. Call $F$ \emph{peelable} if it satisfies the criterion of Lemma~\ref{lem:peel}. For $v\in\mathcal V$ let $n_v$ be the number of points of a peelable set in the layer $\mathcal H\times\{v\}$. The following two facts were established by exhaustive computer search.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{it:F1} Every peelable subset of $\mathcal H$ has at most $19$ points. The $19$-point sets form $89$ classes under affine automorphisms, comprising $8{,}742{,}384$ labelled sets.
+\item\label{it:F2} For every affine line $\ell\subseteq\mathcal V$, the union of the three layers over $\ell$ contains at most $55$ points of a peelable set.
+\end{enumerate}
+The union in~\ref{it:F2} is a coset of a subgroup isomorphic to $\mathcal H\times\Z/3$. The proof of~\ref{it:F2} proceeds in two steps:
+\begin{itemize}
+\item exclude $57$ points, which forces three $19$-point layers;
+\item exclude $56$ points, which forces layer sizes $19,19,18$.
+\end{itemize}
+
+For the second step, translate a highest point of an extremal set to the origin of a layer. Its exposure, together with the catalogue from~\ref{it:F1}, reduces the second removal in the peeling to finitely many explicit candidates. There are three cases:
+\begin{itemize}
+\item the first layer has size $18$: $794{,}723$ candidates;
+\item the first layer has size $19$ and the second removal is in the other $19$-point layer: $9{,}335{,}721$ candidates;
+\item the first layer has size $19$ and the second removal is in the $18$-point layer: $3{,}492{,}046$ candidates.
+\end{itemize}
+None of them was admissible.
+
+\begin{proof}[Proof of $R\le 166$, and of $R\le163$ under~\ref{it:F2}]
+Let $e_v=19-n_v$, which is nonnegative by~\ref{it:F1}. The exclusion of $57$ points (the first step of~\ref{it:F2}, which was reproduced independently) gives $\sum_{v\in\ell}e_v\ge 57-56=1$ for each of the twelve affine lines $\ell$ of $\mathcal V$. So the points $v$ with $e_v\ge1$ meet every line, and a set of points of $\mathcal V$ meeting all twelve lines has at least $5$ points (a direct check). Hence the total deficiency is at least $5$, and the set has at most $9\cdot19-5=166$ points. Now assume~\ref{it:F2}. Then each of the twelve affine lines of $\mathcal V$ satisfies $\sum_{v\in\ell}e_v\ge 57-55=2$. If every $e_v\ge1$, the total deficiency is at least $9$. Otherwise choose $z$ with $e_z=0$. The four lines through $z$ partition the other eight points of $\mathcal V$ into four pairs, and each pair has deficiency at least $2$. In either case the total deficiency is at least $8$, so the set has at most $9\cdot19-8=163$ points.
+\end{proof}
+
+\begin{remark}[on the computations]\label{rem:computations}
+The computations behind~\ref{it:F1} and~\ref{it:F2} were run with two implementations in most stages.
+\begin{itemize}
+\item The catalogue~\ref{it:F1} was checked by a separate referee program. It was later reproduced in a clean room by a SAT encoding of the peeling rounds. With symmetry breaking, that encoding shows that no admissible subset of $\mathcal H$ has $20$ points. An enumeration that blocks whole orbits then finds exactly $89$ classes, $8{,}742{,}384$ labelled sets, which match the catalogue class by class under explicit affine maps.
+\item The exclusion of $57$ points, which already yields the weaker bound $166/441$, was confirmed by an implementation written independently from the definitions.
+\item For the exclusion of $56$ points, the long-layer cases were confirmed by a second implementation that shares the input list of layer partners. The original programs were also rerun from scratch, and every intermediate count matched.
+\end{itemize}
+The programs and reproduction commands are available with the sources~\cite{Repo}.
+
+So the $56$-point exclusion, and with it the bound $163/441$ (as opposed to $166/441$), has not yet been reproduced by a fully independent implementation. Clean-room SAT runs on the three-layer problem did not finish within several hours. We plan a clean-room reimplementation, or better, a SAT encoding that produces a checkable proof certificate. This is why Theorem~\ref{thm:ceiling} states $163/441$ only under~\ref{it:F2}. The enumeration of the $18$-point layers and the case analysis of the second removal are implemented in the programs~\cite{Repo}; we do not reproduce them here.
+\end{remark}
+
+\begin{remark}[what this method can and cannot reach]\label{rem:qual}
+Theorem~\ref{thm:ceiling} uses much less than admissibility~\eqref{eq:admissible}. It drops the term $|x-z|^2$ and the boundedness of $H$, and it averages only over odd-order grids. It therefore bounds the \emph{qualitative} quantity $\theta_{\mathrm{qual}}$: the supremum of $\vol(S)$ over measurable $S$ carrying some $h$ with $h(x)+h(z)>2h(y)$ on all rows with $x\ne z$. Clearly $\theta_{\mathrm{qual}}\ge\theta_{\max}$, the supremum of the areas of admissible blocks. Averaging over larger odd grids can at best converge to $\theta_{\mathrm{qual}}$. If $\theta_{\mathrm{qual}}>\theta_{\max}$, no amount of such computation closes the gap between $\theta_W$ and $\theta_{\max}$.
+
+Small grids already have large peelable sets: $4/9\approx0.444$ for $q=3$, $10/25=0.4$ for $q=5$, and $19/49\approx0.388$ for $q=7$. Determining how these densities behave for larger odd $q$ would show which regime we are in.
+
+Admissibility also applies to trivial rows: taking $x=z$ in~\eqref{eq:admissible} forces $H(x)=H(x+k/2)$ whenever $x$ and $x+k/2$ both lie in $T$, for $k\in\{0,1\}^2$. Odd-order grids have no $2$-torsion and cannot see this constraint. Even-order or mixed grids, together with the boundedness of $H$, are therefore natural places to look for a genuinely quantitative bound below $\theta_{\mathrm{qual}}$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=(\arabic*)]
+\item Determine the supremum $\theta_{\max}$ of the areas of admissible planar blocks. We know $0.2989257<\theta_W\le\theta_{\max}\le166/441\approx0.37642$, and $\theta_{\max}\le163/441\approx0.36961$ if~\ref{it:F2} holds. The gains of Section~\ref{sec:further} came from giving up conditions of Definition~\ref{def:family} (Remark~\ref{rem:hypotheses}). Refining the walls gained little, $4\cdot10^{-5}$ and $6\cdot10^{-5}$ in the constant, and the three-support block appears to admit no additive growth for any height (computed on grids up to $q=192$). The corner trade of Section~\ref{sec:corner} instead gave up old area, and gained $2.15\cdot10^{-3}$; the simpler tile of Section~\ref{sec:flat} gained a further $1.00\cdot10^{-3}$. Its family is capped at area $0.297136$; a small patch of new points placed above all other heights goes past this cap (Section~\ref{sec:patch}), and a second patch in a seam opened by a sloped cut goes further (Section~\ref{sec:seam}), as does a convex perspective level on that seam (Section~\ref{sec:gate}). Keeping the old polygons and both one-bit sheets of the flat tile, no zero sheet in the strip reaches total area $0.2999$, even with all heights reassigned (computed by ChatGPT). Systematic trades of old area for new area appear to be the most promising direction.
+\item \emph{Beyond the half-width cap.} In the variable-cut tile, extending both one-bit sheets past the cap $a<\frac12$ would be worth up to the constant $2.644258$ with the guard kept. This is impossible for every height. For an extension base $w$ with $a>\frac12$, let $w'$ be the partner base $(a-\frac12,b+\frac12)$, which lies in the original strip. The line $a=\frac12$ has zero area. The four one-bit lifts of $w$ and $w'$ are the points $Y+k(\frac14,-\frac14)$, $k=0,\dots,3$, of the torus. Each is the modular midpoint of its two neighbours, with $|x-z|^2=\frac12$. Summing the four inequalities~\eqref{eq:admissible} gives $0\ge2$. Hence an admissible set gains at most half of the extension, which caps the constant at about $2.64694$. With the existing height not even one extended sheet can be added (\texttt{Quarter\-Shift\-Odd\-Obstruction}, \texttt{Quarter\-Shift\-Fixed\-Height}). Can a redesigned height admit one sheet?
+\item \emph{The fourth tag.} Before Section~\ref{sec:seam}, every construction left the tag $(1,1)$ unused. With both one-bit sheets complete, a single $(1,1)$ point is incompatible with any bounded height that keeps all new points above all old points. Under a positive bounded convex return rank, $(1,1)$ points and zero-tag points at different bases also exclude each other. The seam patch of Section~\ref{sec:seam} uses the fourth tag in a separate top tier, over bases outside the strip and after a cut of the old polygons. Using it more widely needs a different height or different old polygons. In the seam of Section~\ref{sec:gate} the remaining lift $(1,0)$ is excluded at every base of $W$, for every height that keeps the heights of the $(0,0)$ lift and the bound on the old heights. One row through an old point and one row between two nearby $(0,0)$ points force incompatible bounds (\texttt{HorizonFourthTen.no\_extension}).
+\item The EHPS method works equally with higher-dimensional building blocks. Blocks of dimension $d$ and volume $\vartheta$ give the constant $2\sqrt{\log_2(1/\vartheta^{2/d})}$. It would be interesting to find a three-dimensional block of volume exceeding $\theta_W^{3/2}$. Our own experiments with three-dimensional heights did not produce one.
+\item Theorem~\ref{thm:ceiling} uses a single $21\times21$ grid and only the qualitative condition. By Remark~\ref{rem:qual}, single-grid averaging cannot go below $\theta_{\mathrm{qual}}$. There are three promising directions:
+\begin{itemize}
+\item averaging over other finite odd-order subgroups $\Z/a\times\Z/b$ of the torus;
+\item a linear program over how $S$ meets several small patterns at once, with consistent marginals, in the style of flag algebras;
+\item for a quantitative bound, even-order patterns that see the half-period constraint, combined with boundedness of $H$.
+\end{itemize}
+Tightening~\ref{it:F2} from $55$ to $54$ would improve $163$ only to $162$.
+\item The asymptotic formula asked for in Erd\H{o}s Problem~\#142 remains far out of reach. The best upper bound~\cite{Raghavan} has exponent $1/6$, in place of the exponent $1/2$ of the lower bounds.
+\end{enumerate}
+
+\subsection*{Acknowledgements and use of AI}
+The constructions, proofs, formalizations and computations in this paper were produced in a collaboration between two AI systems, coordinated by the author.
+\begin{itemize}
+\item ChatGPT (OpenAI) proposed the constructions, including the shift, the walls, the three supporting lines, the corner trade and the flat-corner tile. It also wrote the paper proofs, the Lean formalizations, most of the search programs, and the obstructions to extending the cap. It reviewed the manuscript, and found the counterexample of Remark~\ref{rem:pole} and the trim dependence noted after Proposition~\ref{prop:hole}.
+\item Claude (Anthropic) refereed each step. It ran independent numerical and exact checks of the areas and of height-free peeling tests, and wrote an independent implementation of the $57$-point exclusion. For the later tiles it wrote an independent numerical model of each tile from its definitions, computed the hole of Proposition~\ref{prop:hole} and the sharper corner of Remark~\ref{rem:sharpcorner}, and measured the cost of the half-width cap. It also ran the free-height growth test that preceded the corner trade, and suggested its sloping cut. It recompiled every Lean development from an empty build directory, and checked one of the two finite capacities behind Theorem~\ref{thm:ceiling} with an independent SAT encoding. It also drafted this manuscript, including the written proof of Lemma~\ref{lem:old} for shifted polygons.
+\end{itemize}
+The author takes responsibility for the content. Errors that remain despite these checks are the author's. The formal verification covers Theorems~\ref{thm:record} and~\ref{thm:main}, the $t=0$ analogue, the constructions in Table~\ref{tab:lean}, and the three obstructions of Section~\ref{sec:open}. It does not cover the limiting areas of Section~\ref{sec:further}, Proposition~\ref{prop:hole}, or Sections~\ref{sec:optimality} and~\ref{sec:ceiling}.
+
+\begin{thebibliography}{99}
+\bibitem{Behrend} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+\bibitem{BS-expo} T.~F.~Bloom and O.~Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, Essent. Number Theory \textbf{2} (2023), no.~1. arXiv:2302.07211.
+\bibitem{BS-improve} T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+\bibitem{Elkin} M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J. Math. \textbf{184} (2011), 93--128.
+\bibitem{EHPS} C.~Elsholtz, Z.~Hunter, L.~Proske and L.~Sauermann, \emph{Improving Behrend's construction: sets without arithmetic progressions in integers and over finite fields}, arXiv:2406.12290 (2024).
+\bibitem{EPS} C.~Elsholtz, L.~Proske and L.~Sauermann, \emph{New lower bounds for three-term progression free sets in $\F_p^n$}, arXiv:2401.12802 (2024).
+\bibitem{ErdosProblems} T.~F.~Bloom, \emph{Erd\H{o}s Problems}, Problem~\#142, \url{https://www.erdosproblems.com/142}.
+\bibitem{GreenWolf} B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, in: Additive Number Theory, Springer, New York, 2010, 141--144.
+\bibitem{Hunter} Z.~Hunter, \emph{New lower bounds for $r_3(N)$}, arXiv:2401.16106 (2024).
+\bibitem{KM} Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, in: 2023 IEEE 64th Annual Symposium on Foundations of Computer Science (FOCS). arXiv:2302.05537.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381.
+\bibitem{Raghavan} R.~Raghavan, \emph{Improved bounds for 3-progressions}, arXiv:2603.27045 (2026).
+\bibitem{Repo} Lean sources, search programs and reproduction scripts: \texttt{research/erdos-142} in the repository \url{https://github.com/ReSparkOS/open-math-agents}, archived at \url{https://github.com/ReSparkOS/open-math-agents/tree/04bebbda6bce7ad7605970bd2c32c1da3a9d9724/research/erdos-142} (branch \texttt{research/erdos-142-base19}), a snapshot that contains every development of this paper; its files are identical to those of the record commit \texttt{e562741}. The commits of the later developments are listed in Table~\ref{tab:lean}; the earlier ones are \texttt{86b44d4} ($t=0$), \texttt{cdd9b2e} ($t=-\frac1{64}$), \texttt{c1cf8ed} (raised strip), \texttt{c854b91} (shoulder), \texttt{2c64ca7} (quarter edge), \texttt{57bea4e} (thirds cut), \texttt{696b43f} (variable cut), \texttt{626ab96} (paired slant), \texttt{6080fc9} (three supports and the single-sheet obstruction) and \texttt{8693600} (the four-row obstruction).
+\bibitem{Roth} K.~F.~Roth, \emph{On certain sets of integers}, J. London Math. Soc. \textbf{28} (1953), 104--109.
+\end{thebibliography}
+
+\end{document}
