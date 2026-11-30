@@ -1,0 +1,4 @@
+adaptive lattice fixture: 1555 occupied; 89 deep witnesses
+orthogonal congruence grids: 484 grids; shift (-1, -2) ; all 4096 two-square identities checked
+cap-mask lifting: 11 sites in the fullest band; expected kept 44/9 ; best shift 8
+interior saving threshold 996759712473221591/8000000000000000000
