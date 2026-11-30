@@ -1,0 +1,2 @@
+'JointCornerRestoration.vertical_zero_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerRestoration.odd_notch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
