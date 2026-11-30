@@ -1,0 +1,5 @@
+'HorizonTierOrbit.orbit_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonTierOrbit.orbit_has_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonTierOrbit.arbitrary_vertical_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonTierOrbit.no_halving_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonTierOrbit.alternating_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
