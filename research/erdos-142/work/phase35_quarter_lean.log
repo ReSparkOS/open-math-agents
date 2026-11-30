@@ -1,0 +1,5 @@
+'QuarterWeakRidge.scale_forces_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterWeakRidge.rank_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterWeakRidge.moved_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterWeakRidge.opposite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterWeakRidge.no_single_weak_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

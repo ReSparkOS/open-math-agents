@@ -1,0 +1,6 @@
+base area 6051030993229020866554770808174267/20808174267000000000000000000000000
+six cropped old sectors plus base, lower floor 37141574387899/125000000000000
+new capped-patch mass (all three tags) 54595441140363/9680000000000000000
+combined area, lower floor 297138235128103/1000000000000000
+verified target 297138235128103/1000000000000000
+solver 5.4.1 exact nonlinear UNSAT {'old+old -> new': 4, 'old/new disjoint': 3, 'one old -> new with bad rank': 27, 'all new, bad tags or nonordinary base': 27}

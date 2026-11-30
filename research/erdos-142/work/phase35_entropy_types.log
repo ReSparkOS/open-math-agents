@@ -1,0 +1,12 @@
+Flat-plus-quadratic circle at order 48: rows, curved-middle rows, proper flat-middle zero rows = (265, 121, 60)
+Flat-plus-quadratic circle at order 72: rows, curved-middle rows, proper flat-middle zero rows = (613, 289, 144)
+Flat-plus-quadratic circle at order 120: rows, curved-middle rows, proper flat-middle zero rows = (1741, 841, 420)
+Arbitrary word-family inequality: all 255 nonempty schedules pass at length 3.
+Tilted type of length 8: 6 curved sites; atom of the optimal law 5103/16384.
+Tilted type of length 16: 12 curved sites; atom of the optimal law 241805655/1073741824.
+Tilted type of length 32: 24 curved sites; atom of the optimal law 742669648392025575/4611686018427387904.
+Tilted type of length 64: 48 curved sites; atom of the optimal law 9742014029519299080776888047545817095/85070591730234615865843651857942052864.
+Top plateau at order 3: weak profiles, dense weak profiles = (39, 30)
+Top plateau at order 5: weak profiles, dense weak profiles = (283, 178)
+Top plateau at order 7: weak profiles, dense weak profiles = (1599, 675)
+Top plateau at order 8: weak profiles, dense weak profiles = (2729, 539)
