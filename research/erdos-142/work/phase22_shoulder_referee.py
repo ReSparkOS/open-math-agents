@@ -5,7 +5,6 @@ First prove which bases actually lie in the sum of two old polygons, then
 check the mixed/new rows on a slightly larger candidate than the true tile.
 """
 from fractions import Fraction as Q
-from itertools import product
 from pathlib import Path
 import sys
 
@@ -25,7 +24,7 @@ tags = ((0, 0), (0, 1), (1, 0))
 
 def check_geometry():
     v, eps = z3.Reals("v eps")
-    common = [0 < v, v <= Q(1, 64), 0 < eps, eps < Q(1, 120)]
+    common = [0 < v, v <= Q(3, 128), 0 < eps, eps < Q(1, 120)]
     totals = {}
 
     def exclude(name, *requirements):
@@ -99,6 +98,7 @@ def check_geometry():
             if et == (0, 0):
                 exclude("zero returns first coordinate", *cond, 2*m[0] >= e[0])
                 exclude("low-a zero endpoint sees old roof", *cond, e[0] <= 2*T, mn > h)
+                exclude("sloping zero roof", *cond, mn > h, mn-h >= e[0]/2-T)
             else:
                 exclude("upper old partner", *cond, sum(p) > B,
                         z3.Or(en <= 2*mn, e[1] >= 2*m[1]))
@@ -135,6 +135,45 @@ def check_area():
           "zero-tail cost at most", tail_cost, "certified net gain", gain)
 
 
+def sharper_gain(v, sloping, bins=96):
+    """Bracket the exact area difference, integrating a rational weight times a tent."""
+    assert 0<v<=(d-T)/2
+    points = sorted({2*T, 2*d, 2*T+2*v, 2*d-2*v})
+
+    def tent(a):
+        # The old sheet's physical roof is L-a for a>2T>d.
+        cap = min(v, d-a/2)
+        return min(cap,a/2-T) if sloping else cap
+
+    def weight(a):
+        return (L-a)/(L-a/2)
+
+    lower_loss,upper_loss = Q(0),Q(0)
+    for start,end in zip(points,points[1:]):
+        for i in range(bins):
+            l,r = start+(end-start)*Q(i,bins),start+(end-start)*Q(i+1,bins)
+            # The tent is affine here; the weight decreases on [l,r].
+            tent_area = (r-l)*(tent(l)+tent(r))/2
+            lower_loss += tent_area*weight(r)/4
+            upper_loss += tent_area*weight(l)/4
+    added = 3*((d-T)*v-v*v)/4
+    extra_corner = ((delta+v/2)**2-delta**2)/4
+    return added-extra_corner-upper_loss,added-extra_corner-lower_loss
+
+
 if __name__ == "__main__":
     check_geometry()
     check_area()
+    # Reference bounds are independently reported for the previous, unextended
+    # tile in phase21_mixed_corner_referee.py. The gain bounds above need none.
+    for v, sloping, claimed in [(Q(1,96),False,Q('0.2945085')),
+                                (Q(1,64),False,Q('0.2945309')),
+                                (Q(1,96),True,Q('0.2945218')),
+                                (Q(1,53),True,Q('0.2945672'))]:
+        lo,hi=sharper_gain(v,sloping)
+        low=Q('0.2943438145591940')+lo
+        high=Q('0.2943438145591944')+hi
+        assert low>claimed
+        print("v",v,"sloping roof",sloping,"limiting area between",
+              f"{float(low):.10f}", "and", f"{float(high):.10f}",
+              "(comparison with displayed threshold uses exact fractions)")
