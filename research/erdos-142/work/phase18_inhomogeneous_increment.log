@@ -1,0 +1,8 @@
+F3^3 product progression mass=1271/1440, cubic marginal signal=13103/108000
+dependent weight: 8 selectors; exact expected gain=7541617/7372800, best=4643/3840
+F3^2 dependent set: zero coordinate signal, normalized progression mass=3/4
+q=3, nonsquare=2: 9 points, 9 progressions; all 27 shift counts exact, nonzero Fourier magnitudes in {0,1/3}
+q=5, nonsquare=2: 25 points, 25 progressions; all 125 shift counts exact, nonzero Fourier magnitudes in {0,1/5}
+q=7, nonsquare=3: 49 points, 49 progressions; all 343 shift counts exact, nonzero Fourier magnitudes in {0,1/7}
+q=11, nonsquare=2: 121 points, 121 progressions; all 1331 shift counts exact, nonzero Fourier magnitudes in {0,1/11}
+q=17, nonsquare=3: 289 points, 289 progressions; all 4913 shift counts exact, nonzero Fourier magnitudes in {0,1/17}
