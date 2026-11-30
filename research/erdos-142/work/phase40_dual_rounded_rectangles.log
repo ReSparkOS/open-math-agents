@@ -1,0 +1,6 @@
+Cyclic labels with every nonzero difference once: [0, 1, 3, 8, 12, 18]
+Cap cardinality, even sites, odd sites, rounded edges: 22 8 14 11
+Board corner count: 0
+Core rectangle checks including empty right sides: 65280
+Nonempty full rectangles covered, including all choices of isolates: 4177665
+Largest squared discrepancy/bound numerator and denominator: (10000, 16200)

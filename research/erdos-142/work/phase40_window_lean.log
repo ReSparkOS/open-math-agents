@@ -1,0 +1,1 @@
+'RoundedMidpointAnchor.preserves_and_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]

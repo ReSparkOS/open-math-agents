@@ -1,0 +1,6 @@
+p=31, phases=257, rows=8, max offsets=4, minimum success=301/12336
+p=3533, phases=257, rows=8, max offsets=4, minimum success=1289/12336
+anchored dimension=1, largest absolute full minor=2
+anchored dimension=2, largest absolute full minor=4
+anchored dimension=3, largest absolute full minor=8
+all forced dyadic chains through 18 points checked
