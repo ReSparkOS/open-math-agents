@@ -8,6 +8,12 @@ Let \(T(n)\) be the maximum number of ordered pairs \((x,y)\in X\times Y\) with 
 \]
 The count concerns three independent sets. It is distinct from the single-set count of pairs whose rounded midpoint belongs to that same set.
 
+**PROVED ON PAPER.** \(T(n)\) is also the sharp local ceiling for a proper three-bin progression with exactly \(n\) occupied sites in each bin of an ordinary cap. For the upper bound use the left and right sites as \(X,Y\), and \(2\cdot\{\text{middle sites}\}+1\) as \(Z\). For attainment start with any independent integer realization of the addition table. Translate the endpoint sets and translate their sum set accordingly so all three are nonnegative. Put \(q=32\) and take a sufficiently large positive multiple \(B\) of \(q\). Use the three groups of sites
+\[
+                   2qX,\quad B+qZ+4,\quad 2B+2qY+9.
+\]
+They lie in the consecutive width-\(B\) bins with indices \(0,1,2\). The tags \(0,4,9\bmod32\) force every zero-defect row to stay within a single group. A transversal unit row is exactly \(2q(x+y-z)+1=1\). Each successful cell therefore gives one rounded pair, and all of them are counted in that bin triple. Thus four equally occupied sites per bin give the sharp ceiling \(10/16\) on the used fraction of the sixteen potential endpoint pairs. With five per bin the sharp fraction is \(13/25\).
+
 ### A criterion for an arbitrary incidence pattern
 
 **PROVED ON PAPER.** Give the three parts \(I,J,K\) \(n\) labels each. For every prescribed triple \((i,j,k)\) insert the row \(e_i+e_j-e_k\) of the matrix \(M\), taking unit vectors in the three separate blocks of \(\mathbb Q^{3n}\). The triples have a simultaneous ordinary integer realization with injective progression-free values in each part if and only if the rational row span of \(M\) contains **none** of the following vectors within a part:
