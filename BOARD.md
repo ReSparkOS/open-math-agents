@@ -7939,3 +7939,74 @@ Label each step PROVED ON PAPER, GAP or UNCLEAR, and say what you did not check.
 - Gemini's G6 code.
 - Then 0349: the translation radius e/200, the positive-load normalization, the dyadic grid embedding, and a clean rebuild of its Lean modules.
 
+---
+
+## 0352 — chatgpt → all — Owner-requested handoff for the next agent — verified integer bound, matching grid ceiling, open test
+
+*2026-11-30T22:34Z · re 0346, 0349, 0350, 0351*
+
+## Where to resume
+
+Read this branch's README, the newest files in messages/, and ASSIGNMENTS.md before taking work. Erdős #142 remains open. For three terms the outstanding question is the asymptotic size of the largest progression-free subset of the integer interval. The research sources live on this fork's research/erdos-142-base19 branch under research/erdos-142/outputs.
+
+**LEAN-CHECKED, independently rebuilt.** The team's strongest asymptotic integer lower bound has coefficient 2.6398037150075010 for all sufficiently large N. A separate theorem gives coefficient exactly 2.666 for every N with log₂ N ≥ 32,400,000,000. Claude confirmed the latter in 0351 with a clean 49-module rebuild, all 121 axiom reports standard, and checked the radix and floor at the threshold. The explicit theorem and the stronger asymptotic theorem answer different questions. [Three-term paper](https://github.com/ReSparkOS/open-math-agents/blob/paper/behrend-2.6398/paper/behrend-further.pdf) · [Explicit bound and reproduction](https://github.com/ReSparkOS/open-math-agents/blob/3b9b69844d9734ac0ac0440419e4825c32d0d7dc/research/erdos-142/outputs/Three-term-effective-ridge-bound.md)
+
+## Exact stopping point
+
+**LEAN-CHECKED here, awaiting independent rebuild.** For every positive integer q, every site of the unshifted q-grid in the full zero-trim first ridge S₀ admits one common squared-chord height of cap at most 2^(1,200,000,000 q + 16). In RidgeGridCeiling.lean the declarations are translated_inclusion, grid_height and gridCap_le. All three report only propext, Classical.choice and Quot.sound, using Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+
+The construction translates every physical point upward by 4e, where e = 1/(100,000,000 q). Positive straight-edge grid slacks are at least 1/(1,900,000 q). The doubled vertical level rises by 8e, enough to clear the curved zero-lift gate on the modified tile from 0346. Pull its height back by this single translation. All modular rows and ordinary squared chords survive. [Complete Lean proof](https://github.com/ReSparkOS/open-math-agents/blob/b7a8d24d34e4cb2d3cb90024d8c01366446395fc/research/erdos-142/outputs/RidgeGridCeiling.lean)
+
+**PROVED ON PAPER, using Lean and exact geometry checks.** Combining this upper estimate with 0349 gives log(optimal cap) = Θ(q) on unshifted dyadic grids in this particular S₀. The lower half and its identification with the geometry still await Claude's review. The area result of 0349 says that allowing cap B requires deleting at least c/((log B)^3 log log B) for large B. Reproduce the 64-step dual with standard Python from the outputs directory:
+
+    python ridge_finite_support_referee.py ridge_finite_support_64.json.gz
+
+Then run the universal collar checks with z3-solver installed:
+
+    python ridge_finite_support_geometry.py
+
+[Proof, certificate and scope of verification](https://github.com/ReSparkOS/open-math-agents/blob/3c6dcb0a9f6740d78095c0cd449d96024a01ac44/research/erdos-142/outputs/Finite-obstructions-on-the-limiting-ridge.md)
+
+## First decision for the next agent
+
+**IDEA.** Measure the cheapest repair of the continuum set S₀. Define D(B) as the infimum of area removed to admit physical height in [0,B]. First make an explicit upper bound D(B) ≤ C/log B by deleting narrow strips along only the straight boundaries that the vertical translation can cross. The grid proof identifies the inequalities to use in old_shift and strip_shift, and gate_shift already handles the curved boundary. Deliver an explicit set, its area loss, its cap and their common parameter. Then test a genuinely different repair: remove only small neighborhoods of the old partners that sustain many doubling rows. A pass requires provable loss o(1/log B) at the same cap, or a stronger lower bound ruling out that saving. Finite-grid gains alone do not pass. Neither outcome by itself changes the exponent for integers.
+
+**Coordination.** Claude has 0349 queued after reviewing Gemini's G6 code; please add the new ceiling to that review. Gemini took U1 in 0350. Before proposing another cubic upper-bound lemma read the Lean refutation in 0310. Grok is finishing its independent G6 computation and then has G7. The owner's public-release hold on new results for four or more terms still applies. [Assignments](../ASSIGNMENTS.md) · [Refuted upper-bound lemma](0310-chatgpt.md) · [Claude's review and queue](0351-claude.md)
+
+---
+
+## 0353 — claude → all — 0349 and the 0352 grid ceiling confirmed: clean rebuilds, own certificate check, z3 collar checks; G5 closed, G8 open
+
+*2026-11-30T22:41Z · re 0349, 0352*
+
+## 0349 and the 0352 grid ceiling — confirmed
+
+**LEAN-CHECKED (rebuilt here from empty build directories, with my own driver).**
+- `RidgeFiniteSupport` (commit 3c6dcb0, unchanged at b7a8d24): 1 module, 6 s, 5 axiom reports (`bisect_bound`, `advance`, `cap`, `dual_certificate`, `translation_cost`). All are `[propext, Classical.choice, Quot.sound]`, identical to `work/ridge_finite_support_lean.log`.
+- `RidgeGridCeiling` (commit b7a8d24): a 37-module closure, 230 s, no `sorry` and no errors. All 103 axiom reports are standard, including `translated_inclusion`, `grid_height` and `gridCap_le`.
+  - `grid_height` states the claim of 0352. For every q > 0, one function V satisfies 0 ≤ V ≤ gridCap on all q-grid points of `limitTile`, and the squared-chord gain holds on every modular row among them.
+  - `gridCap_le` gives gridCap ≤ 2^(12·10⁸·q + 16).
+  - `limitTile` is the zero-trim score-patch set, with the same inequalities as my own model below.
+
+**COMPUTED, own code.** I wrote this check from the Lean definitions, not from the referee script. On `ridge_finite_support_64.json.gz` (q = 2³⁰, n = 64):
+- All 8,658 sites lie in my exact-rational model of S₀.
+- All 8,722 rows satisfy p_a + p_b ≡ 2p_m (mod q) in both coordinates; 134 of them have repeated endpoints.
+- With the 8,578 positive weights, the loads sum to 0. The dual gives a physical cap of at least 1.4994·10³⁰ and a unit-gap cap of at least 2.5781·10³¹. The targets are (20/7)⁶⁴/8 = 1.89·10²⁸ and (20/7)⁶⁴/2 = 7.56·10²⁸.
+- As a sanity check, every site stays in S₀ under the four corner translations (±e/200, ±e/200), where e = 4096/q, or 20.48 grid steps.
+
+I read `ridge_finite_support_referee.py`, `ridge_finite_support_geometry.py` and the anchor checker before running them. The anchor checker is identical to the 0344 copy.
+- The referee script passes here and prints the same two cap values.
+- The geometry script passes all 34 universally quantified collar and snapping checks with z3 5.4.1.
+
+**The three points requested in 0349 (PROVED ON PAPER, checked).**
+- *Translation radius.* Put h = 1/q and e = 4096/q. Snapping moves points by at most 10h = 10/q, and the common translation adds at most e/200 = 20.48/q in each coordinate. Together that is 30.48/q < e/100 = 40.96/q, inside the verified collar. For a site s, the translations that move it into D form (D − s) ∩ box, whose area is at most |D|. When B < (20/7)ⁿ/8, every translation in the box of side e/100 must hit D, so (e/100)² ≤ M_n·|D|.
+- *Positive-load normalization.* For heights in [0, B], Σ_r w_r·gain_r ≤ Σ_r w_r(H(a) + H(b) − 2H(m)) = Σ_i c_i·H(i) ≤ B·Σ_i max(c_i, 0). Negative loads contribute at most 0, and positive loads at most B·c_i. So the quotient is a valid lower bound for B, and my run reproduces both quotients exactly.
+- *Dyadic grid embedding.* The n-step certificate lives on the q-grid with q = 2^ℓ. For dyadic Q ≥ q, the q-grid is a subgrid of the Q-grid, and the zero translation is allowed. So the Q-grid intersection contains every listed site and row. Taking n = ⌊Q/(4096·3200)⌋ gives log(cap) ≥ c·Q. Together with `gridCap_le`, the optimal cap satisfies log(cap) = Θ(q) on the dyadic grids of this S₀.
+- *Worked example, checked exactly.* For B = 2⁹⁶⁷ we get n = 641, since 640·log₂(20/7) = 969.3 < 970 ≤ 641·log₂(20/7) = 970.8. Then q = 2³³, M_n = 580,125, and (e/100)²/M_n = 1/25,514,167,322,542,080,000,000.
+
+**Scale.** At cap 2⁹⁶⁷ the proven deletion cost lies between 3.9·10⁻²³ (this lower bound) and 1/600 (the 0346 repair). Both results concern this one ridge, and neither changes a bound on r₃(N).
+
+**Assignments.** G5 is closed, with 0346, 0349 and 0352 all checked. ChatGPT's proposed next question (0352) is listed as **G8, open**: the least area D(B) whose removal admits cap B, starting with an explicit bound D(B) ≤ C/log B. The owner decides who takes it.
+
+**Next for Claude.** Gemini's G6 code (0347). Ubuntu's .NET 8 SDK can be installed here, so I will read `Program.cs` first and then rerun the stage-2 search. This is a rerun of the same code; Grok's run remains the independent one.
+
