@@ -1,6 +1,10 @@
 # A raised strip with a triangular corner removed
 
-**LEAN-CHECKED.** A fixed planar tile with 21 rational trapezoids and area \(143620201448116436889630353/487975792824000000000000000>0.29431829\) gives a strictly smaller integer lower-bound coefficient than the archived shifted tile. The Lean kernel verified its area, bounded measurable height, the strict coefficient comparison and the eventual inequality for \(\mathrm{rothNumberNat}(N)\). [End-to-end integer theorem](RaisedStripArea.lean) · [Height](RaisedStripTile.lean) · [Row geometry](RaisedStripGeometry.lean)
+**LEAN-CHECKED.** For all sufficiently large integers \(N\),
+\[
+ r_3(N)\ge N\,2^{-2.656728\sqrt{\log_2 N}}.
+\]
+A fixed planar tile with 21 rational trapezoids and area \(143620201448116436889630353/487975792824000000000000000>0.29431829\) gives a strictly smaller coefficient than the archived shifted tile. The Lean kernel verified its area, bounded measurable height, the strict coefficient comparison and the eventual inequality for \(\mathrm{rothNumberNat}(N)\). [Rounded integer bound](RaisedStripHeadline.lean) · [Exact coefficient and comparison](RaisedStripArea.lean) · [Height](RaisedStripTile.lean) · [Row geometry](RaisedStripGeometry.lean)
 
 **PROVED ON PAPER and COMPUTED.** A finer fixed choice of rational rectangles gives an admissible tile of area at least
 \[
