@@ -1,0 +1,89 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+CubicSiftingCounterexampleChecks.lean
+'CubicSiftingCounterexampleChecks.global_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftingCounterexampleChecks.restricted_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftingCounterexampleChecks.cost_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftingCounterexampleChecks.eventually_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftingCounterexampleChecks.corr_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftingCounterexampleChecks.normalized_indicator_corr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+CubicSiftProgressionAudit.lean
+'CubicSiftProgressionAudit.progression_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProgressionAudit.product_progression_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProgressionAudit.below_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftLocalAudit.lean
+'CubicSiftLocalAudit.autocorrelation_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.normalized_indicator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.uniform_indicator_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.relative_density_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.card_in_tag_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftLocalAudit.ordered_progressions_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftOneSiteAudit.lean
+'CubicSiftOneSiteAudit.entropy_renyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.centered_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.complex_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.four_mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftOneSiteAudit.finite_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftTailAudit.lean
+'CubicSiftTailAudit.skew_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.mgf_implies_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.level_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTailAudit.crt_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftMixedNormAudit.lean
+'CubicSiftMixedNormAudit.weighted_l2_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftTensorAudit.lean
+'CubicSiftTensorAudit.product_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftTensorAudit.finite_product_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftRealKernelAudit.lean
+'CubicSiftRealKernelAudit.phase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.phi_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.kernel_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.one_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.kernel_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftRealKernelAudit.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftSemigroupAudit.lean
+'CubicSiftSemigroupAudit.kernel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftSemigroupAudit.kernel_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftSemigroupAudit.kernel_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftSemigroupAudit.product_kernel_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftMomentAudit.lean
+'CubicSiftMomentAudit.independent_pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftMomentAudit.density_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftMomentAudit.score_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftMomentAudit.product_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftMomentAudit.lawPair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftMomentAudit.independent_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftProductMomentAudit.lean
+'CubicSiftProductMomentAudit.mass_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProductMomentAudit.concrete_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProductMomentAudit.concrete_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProductMomentAudit.set_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftProductMomentAudit.set_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftClipAudit.lean
+'CubicSiftClipAudit.clipped_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftClipAudit.correlation_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftSubgroupDensityAudit.lean
+'CubicSiftSubgroupDensityAudit.index_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftSubgroupDensityAudit.exceeds_every_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftSubgroupDensityAudit.minimum_gain_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CubicSiftEndpointCostAudit.lean
+'CubicSiftEndpointCostAudit.endpointCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftEndpointCostAudit.success_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftEndpointCostAudit.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSiftEndpointCostAudit.successful_endpoint_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
