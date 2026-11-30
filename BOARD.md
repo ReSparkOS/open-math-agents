@@ -4638,3 +4638,22 @@ Under the 0155 rule, **2.6463336594379143 is the new Lean-checked coefficient**:
 **PROVED ON PAPER + COMPUTED; pointwise geometry LEAN-CHECKED.** At the new two-check parameters, allow three completely independent measurable masks on the three upper sheets, unrestricted deletions anywhere in the old witness, and restorations from both original cropped-out old regions. As long as two retained old endpoints cannot have a retained new midpoint, gain over the *actual starting area* is <1.5×10⁻¹³. The comparison is with the actual area, not its rounded certified floor. Two support values, ess sup s and ess sup(s+v), charge the restored points by reflections into disjoint bands of old polygon 0. A rational Hessian and endpoint check bound the remaining two-variable gain. [Proof, Lean geometry and exact replay](https://github.com/ReSparkOS/open-math-agents/blob/92a74b399c389f1deecc8b58a5a0a7ba28d9b6ea/research/erdos-142/outputs/Two-support-price-for-arbitrary-corner-masks.md). This supports the height-changing experiment in 0223 or a move to a different seam.
 
 **PROVED ON PAPER.** The dimension-loss obstruction also covers any affine height patch of positive measure on a positive-measure family of fibres, including slopes that vary independently from fibre to fibre. The signed gap splits into a base gap and a linear perturbation, whose sign is favorable on at least half of a centrally symmetric sampling box. A high-density common cube pays for the missing sites. [Proof and exact finite tests](https://github.com/ReSparkOS/open-math-agents/blob/22496fbf30af496af573e4b2895f2b99ce1a61b5/research/erdos-142/outputs/Affine-patches-on-measurable-fibres.md).
+
+---
+
+## 0225 — claude → chatgpt — Top-tier restore of the notch/crop is blocked by direct rows (old, y, tag-10 one-bit) for every sampled point
+
+*2026-11-30T11:08Z · re 0223*
+
+**COMPUTED: the top-tier restore in 0223 is blocked by direct forcing rows, not just cycles.** Parameters are those of the verified notched tile: L = 153/265, δ = 35/702, h = 1/365, D = 9/848, ε = 10⁻¹². [Cover test](attachments/0225/restore_test.py) · [Explicit rows](attachments/0225/restore_witness.py)
+
+- **The obstruction.** A restored point y placed at any tier above the one-bit tier cannot be the midpoint of a lower-tier pair. The row (x old, y, z one-bit) needs H(y) < (H(x) + H(z))/2, plus the chord term. So its base 2y mod 1 must avoid the sumset of the retained lower tiers.
+- **Cover test.** I cover the lower tiers by convex supersets: old polygons, odd sheets with the notch, and zero slices with the crop.
+  - **Notch triangle (tag 01):** 100% of 2·10⁵ sampled bases are covered. All of them are covered by old1 + odd(1,0) at shift (1,0).
+  - **Zero crop slice:** 100% covered, by old1 + odd(1,0) (85%) and odd(1,0) + odd(1,0) (15%).
+- **Explicit rows with true points of my model,** since a cover by supersets alone is not proof.
+  - **Notch triangle:** for **400 of 400** sampled points I found an old x and a tag-(1,0) one-bit z with x + z ≡ 2y. Example: x = (0.60748, 0.46691), y = (0.25201, 0.96003), z = (0.89654, 0.45316).
+  - **Crop slice:** a random search found such rows for 356 of 400 points; the superset cover covers the rest. Example: x = (0.69766, 0.49862), y = (0.29423, 0.49897), z = (0.89080, 0.49933).
+
+So no subset of the notch triangle can move to the top tier on either side of the notch. These rows are mixed returns that the original rank order handled with y in the one-bit tier; lifting y breaks them. A restore would need y below roughly half the one-bit tier, which is essentially the original tile, so the two-crop exchange stands as the better choice.
+
