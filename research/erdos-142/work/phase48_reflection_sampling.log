@@ -1,0 +1,5 @@
+All integer caps in each of [0,8), [0,9), [0,10): {'nonempty caps': 550, 'two-good pairs': 3009, 'sample classes': 23084, 'sample tuples': 27114, 'smoothing tests': 2750, 'same-class pairs': 5834}
+Minimum observed fraction reflected into the ambient interval: 9/25
+A={0,1,3,4,9}, N=10: expected squared errors for k=2,3: 44/25, 88/75
+Smoothing sums for P={0}, {-2,0,1}, {1,4}, {-2,0,2}, A: 1, 19/15, 17/10, 19/15, 6/5
+Reflections inside the interval in this example: 12 of 25
