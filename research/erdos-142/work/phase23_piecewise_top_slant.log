@@ -1,0 +1,19 @@
+anchors 1/48 3/32 1/6 upper-height tangents 19/100 old gap factor 2
+upper section count 7
+Area interval 14813812083/50000000000 231465853/781250000 (0.29627624166, 0.29627629184)
+Coefficient bracket 26495168684/10000000000 26495170530/10000000000 perspective exponent 13384328246
+xi = 1/98 profile tangents = [(Fraction(25188265, 49970761), Fraction(98332416, 49970761)), (Fraction(21039761, 38427601), Fraction(43703296, 38427601)), (Fraction(1241125, 2076481), Fraction(1536444, 2076481)), (Fraction(588447253, 67581938), Fraction(-1439642519, 33790969))] old separator = 1/500000000
+old pairs never have new middles 9 UNSAT
+disjoint 27 UNSAT
+zero abscissa 9 UNSAT
+three new sites 81 UNSAT
+odd level doubling 18 UNSAT
+upper sum return root at C0 18 UNSAT
+lower sum margin on level and cap 18 UNSAT
+lower guard at C0 1 UNSAT
+positive-trim odd root ratio 1 UNSAT
+positive-trim zero root ratio 1 UNSAT
+zero points miss low guard 1 UNSAT
+old primary 3 UNSAT
+old secondary 24 UNSAT
+Total unsatisfiable counterexample queries: 211
