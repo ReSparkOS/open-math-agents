@@ -1,0 +1,3 @@
+'JointCornerTwin.twin_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerTwin.proper_old_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCornerTwin.forced_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]

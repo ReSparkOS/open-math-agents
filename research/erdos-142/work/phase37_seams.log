@@ -1,0 +1,9 @@
+after affine old cells 5 4.842789406123368e-05
+after top-layer additions 2 6.478771231622111e-14
+after inscribed zero sectors 0 0.0
+vertical exception y intervals [(Fraction(0, 1), Fraction(0, 1)), (Fraction(499999999999, 500000000000), Fraction(1, 1))]
+open polygon sums: 220
+residual x-interval(s) [(Fraction(1, 2), Fraction(4321967500001358019, 5432076000000000000))] [(0.5, 0.795638260584233)]
+residual x-interval(s) [(Fraction(4321967500001358019, 5432076000000000000), Fraction(2893912300001358019, 3621384000000000000))] [(0.795638260584233, 0.79911776823484)]
+uncovered base point off all three supporting lines: unsat
+actual-site sum on the three seams: 12 nonlinear cases UNSAT

@@ -1,0 +1,5 @@
+two-row cycle (0, 1) (1, 1) x coordinates 13/25 77/100 relative y 1/4 7/4
+two-row cycle (0, 1) (1, 0) x coordinates 13/25 77/100 relative y 7/4 1/4
+two-row cycle (1, 0) (1, 1) x coordinates 13/25 7/10 relative y 1/4 7/4
+whole t range 1/20000000 1/100 width necessary for gain exceeds 224/795
+all four choices of three fixed tags excluded by two-row cycles
