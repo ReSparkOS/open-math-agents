@@ -1,0 +1,5 @@
+D 1 limit 1/4 exact integral at alpha=1/64 1/4
+D 3 limit 1/8 exact integral at alpha=1/64 767/6144
+D 5 limit 7/96 exact integral at alpha=1/64 286081/3932160
+D 17 limit 511/46080 exact integral at alpha=1/64 2705256705771695376107/244603826417388654428160
+two independent rational expansions matched at 33 positive parameter pairs

@@ -1,0 +1,8 @@
+parameters L displacement notch depth 11/19 149981/1900000 7481/190000 21/380
+roof 2995820000019/38000000000000 affine sections 18 reciprocal sections 6
+certified area lower 2962808230370959/10000000000000000 0.2962808230370959 coefficient upper 26495002131810309/10000000000000000 2.649500213181031
+solver 5.4.1 exact nonlinear UNSAT {'old+old -> new': 4, 'old/new disjoint': 3, 'one old -> new with bad rank': 27, 'all new, bad tags or nonordinary base': 27}
+exact positive perspective gains 12368727540004693/12357213333346000 pole 17/100 power 10000
+second-layer exact pass: 11/19 149981/1900000 7481/190000 21/380 191/300 13/50 b 62995820000019/76000000000000 kappa 741/1000 first mass 2962808230370959/10000000000000000 second total 298854860472607/1000000000000000 coefficient 26400629450354889/10000000000000000
+direct final score ratio test: (True, 27) rho 10009/10000
+all 27 full nonlinear mixed cases UNSAT; resulting powered rank gain exceeds 2

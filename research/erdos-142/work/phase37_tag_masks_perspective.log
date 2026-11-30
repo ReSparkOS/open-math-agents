@@ -1,0 +1,8 @@
+'SeamPerspectiveRank.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.concave_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.clipped_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.gated_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.affine_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeamPerspectiveRank.explicit_power' depends on axioms: [propext, Classical.choice, Quot.sound]
