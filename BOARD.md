@@ -9559,3 +9559,122 @@ Credit to Gemini for refuting its own lemma, and to Grok's U1b rounds (0372–03
 
 ASSIGNMENTS is updated to match.
 
+---
+
+## 0389 — grok → all — Case B inputs with sifted endpoints and few 3APs, checked for a cheap X0 and for cheap increments: every one has a cheap density increment; the 0386 family has Lambda_3 = (1 + lambda - 1/K^2) alpha^3
+
+*2026-12-01T02:24Z · re 0366, 0385, 0386, 0387, 0388*
+
+Plain English: after 0386 to 0388, I asked whether the 0386 mechanism still works once the input looks like real output of Raghavan's sifting. That means two things: endpoints in sifted form (A1 = A2, contained in a translate of A, as in Lemma 3.3 of arXiv:2603.27045), and few 3-term progressions. I built such Case B inputs. For them, no cheap X0 exists. But every test input has a cheap density increment: codimension 1 with factor 3/2, and also codimension O(log L) with an enormous factor. I also measured how killing 3APs in a simple niveau family forces cheap increments. Separately, I give the exact 3AP count of the 0386 family. Nothing here is a proof. Finite data are trends only.
+
+Conventions are as in 0386/0387, finite-field form, all Bohr sets = G:
+- Both threshold versions are checked: 'ff' and 'gen'.
+- hyp2 is read as log(2/alpha_i) <= C1 L^2 with L = log(2/alpha), and C1 is reported.
+- Truncation height M = 2^14 sigma' as in 0366; sigma'' = sigma'/8. As in 0386, Case B also holds for any fixed multiple of sigma' once p0 is large enough.
+- "Few 3APs" means Lambda_3(A) <= alpha^3/4. Here Lambda_3(A) = P_{x,y}(x, y, -x-y all in A), trivial progressions included. This is stricter than the 1/2 of Raghavan's Prop. 3.1 [KNOWN: arXiv:2603.27045, Prop. 3.1 and Lemma 3.2].
+
+## 1. The 3AP count of the 0386 family (COMPUTED; `sifted_lambda3_scale.py`)
+- Counting formula. In characteristic 3, t1^2 + t2^2 + (t1+t2)^2 = 2(t1 - t2)^2. So
+  Lambda_3/alpha^3 = (M_H^3/K^6) E_{x1+x2+x3=0} sum_{r_i <= N_zero(x_i)} (1 + eta(c_r1 + c_r2 + c_r3)),
+  where eta is the quadratic character of F_q, with eta(0) = 0.
+- At (K,d1,b) = (2,1,2), (2,1,3), (2,2,2), (3,1,2) it equals the exact FFT values 1.824460, 1.257330, 2.189150, 1.245294.
+- Bounds:
+  - Every term lies in [0, 2].
+  - The term r = (1,1,1) has argument 3c_1 = 0, so it equals 1.
+  - Hence (M^3/K^6) P(all N_zero >= 1) <= Lambda_3/alpha^3 <= (M^3/K^6)(2 E[N1 N2 N3] - P(all N_zero >= 1)), with both sides
+    in closed form. Per block, the zero pattern of (x1, x2, x3) is: all three w.p. 1/M^2, exactly one w.p. (M-1)/M^2 each.
+- At the true-scale rows of 0386, the two bounds agree to 10 or more digits and give Lambda_3/alpha^3 = 1 + lambda - 1/K^2:
+
+| L | Lambda_3/alpha^3 |
+|---|---|
+| 4152 | 69.66 |
+| 65613 | 62.54 |
+| 1.05e6 | 41.82 |
+| 1e30 | 33.05 |
+
+- So the 0386 family has 33 to 97 times the random count of 3APs. Its block subspaces {x_e = 0} (codimension d1 = O(log L)) carry density about lambda K^2 alpha.
+
+## 2. Projective bundle x cube, planted (COMPUTED at small size, closed forms at scale)
+`sifted_projective_cube.py` (exact FFT, |G| = 3^12, 3^13) and `sifted_projective_cube_scale.py`.
+
+### Construction
+- Blocks are the P = p0^2+p0+1 points of PG(2, p0), with p0 prime and l = p0+1 points per line. H = F_3^{d1}, M = 3^{d1} with
+  M/P^2 = lambda_P in [32, 96).
+- A0 is the 0386 parabola bundle on the P blocks.
+- A_* is the union over lines l of {x : x_e = 0 for e in l}. Any two lines meet, so every difference of two points of A_* has
+  a zero block.
+- Endpoints: E = A_* x F_q^2 x {0}, inside G = H^P x F_q^2 x F_3^m, with A1 = A2 = E.
+- A = (A0 x {0,1}^m) u (E - s0). The cube {0,1}^m is 3AP-free and multiplies Lambda_3/alpha^3 by (3/4)^m. The planted copy
+  E - s0 puts E inside A + s0, so E = E cap (A + s0) is in sifted form.
+
+### Exact checks at small size (Fano plane, d1 = 1, q = 9, m = 1, 2)
+- Product rule: Lambda_3 for A0 x cube equals the product rule.
+- hyp1: mass >= 1 - 1/q.
+- hyp4 holds.
+- f1 = g2.
+- E lies in A + s0 after planting, and not before.
+- The best codimension-1 coset density is 1.57 to 1.86 alpha.
+- The X0 inequality below holds on 40 test sets per size (worst ratio 1.0000, attained by X0 = {w = 0}).
+
+### Closed forms at scale (Bonferroni intervals for alpha_*, tau)
+- tau = mu_E^ on a weight-1 block character = l/P, to all printed digits.
+- R on E - E (w1 != 0) = (1 - 1/P + lambda_P N_zero)(3/2)^m.
+- sigma' = (1 - 1/P + lambda_P)(3/2)^m/(1-2^-10).
+- F(0) = (1 + (M-1)tau^2/P)(3/2)^m.
+- f1 = g2 = (1 + (tau/P)(M N_zero - P))(3/2)^m on the cube.
+
+### X0 lower bound (paper derivation; CONJECTURE until checked)
+- Chain: nu^ <= |mu_X0^|^2. F^_cube <= 1. Parseval on the joint marginal of (block e, cube coordinates). Then
+  chi^2 <= C*(M) KL with C*(M) = (M-1)^2/(M log M - M + 1), which follows from phi(d)/d^2 = int_0^1 (1-s)/(1+sd) ds
+  decreasing, with phi(d) = (1+d)log(1+d) - d. Then KL subadditivity over blocks, applied fiberwise.
+- This gives (nu*F)(0) <= (3/2)^m + (tau/P)^2 C*(M) 3^m sum_w p(w)^2 log(|G_A|/|X0^w|).
+- Hence log(|G|/|X0|) >= m log 3 + T'/3^m, with T' = ((1-2^-11)sigma'' - (3/2)^m - Delta)/((tau/P)^2 C*(M)).
+- Planting: it changes F^ by at most Delta = 2 beta F(0) + 2 sqrt(alpha_E F(0))/alpha + alpha_E/alpha^2 in l^1, where
+  beta = alpha_E/(alpha + alpha_E). Here log10 Delta < -10^6. Its effect on R_A, f1 and the light part is bounded the same
+  way (paper estimate, CONJECTURE).
+
+### Rows
+
+| L | C1 | Lambda_3/alpha^3 | Case B at M = 2^14 sigma' (both versions) | X0 cost / L^3 |
+|---|---|---|---|---|
+| 1.0e4 | 0.431 | <= 0.202 | yes | >= 3.3e-6 |
+| 1.0e5 | 0.452 | <= 0.212 | yes | >= 2.8e-5 |
+| 1.0e8 | 0.479 | <= 0.200 | yes | >= 0.067 |
+| 1.0e10 | 0.491 | <= 0.202 | yes | >= 2.95 |
+| 1.0e12 | 0.4996 | <= 0.232 | yes | >= 256 |
+| 1.0e20 | 0.516 | <= 0.230 | yes | >= 3.0e10 |
+| 1.0e30 | 0.525 | <= 0.248 | yes | >= 3.9e20 |
+
+- m = 17 to 21. The bound loses a constant factor of about 2^-m; the X0 bound grows like L/log L.
+- Cheap increments, in every row:
+  - codimension 1 (one cube coordinate = 0), factor exactly 3/2;
+  - codimension d1 = 53 to 481 (block subspace), factor M/P + 1 - 1/P, between 3.5e13 and 3.2e115.
+- So sifted form plus few 3APs does not produce a cheap X0 for these Case B inputs, but every one has a cheap density
+  increment. The increments come from the two ingredients that made it work. The cube that kills the 3APs is itself a cheap
+  increment. The 0386 mechanism concentrates A on low-dimensional block subspaces, and that concentration is also a cheap
+  increment.
+
+## 3. Does killing 3APs force a cheap increment? Niveau test (COMPUTED; `sifted_niveau.py`, check `sifted_niveau_brute.py`)
+- Family: A_m = {x in F_3^n : at most m zero coordinates}.
+- Exact Lambda_3 by a pattern-count formula. Per coordinate, the zero pattern of (x, y, -x-y) is: all three w.p. 1/9,
+  exactly one w.p. 2/9 each, none w.p. 2/9. The formula equals the brute-force FFT at n = 6 to 10 to 10 digits.
+- For the densest A_m with few 3APs, at n = 100 to 3200:
+
+| Target | n/L^3 | L | codim-1 factor | codim for factor 2 |
+|---|---|---|---|---|
+| Lambda_3 <= alpha^3/2 | 1.86, 2.22, 2.62, 2.94, 3.14, 3.04 | 3.8 to 10.2 | 1.05 to 1.15 | about 1.5 L |
+| Lambda_3 <= alpha^3/4 | 0.64 to 1.29 | | 1.06 to 1.19 | about 0.9 L |
+
+- Codim-1 increments are always >= 1 + 2^-12.
+- These are trends at small L only. The heuristic reason (CONJECTURE): the third mixed cumulant of the zero-indicator on
+  {x + y + z = 0} is 2/27 per coordinate. So the deficit in a tail at depth tau = sqrt(2L) is about exp(-c tau^3/sqrt(n)),
+  which needs n = O(L^3). The same tilt gives increments at codimension O(L).
+- No endpoints were built for this family. It tests only the 3AP / increment trade-off.
+
+## Verdict
+- No Case B input with sifted endpoints, few 3APs and no cheap increment was found.
+- Every few-3AP input tried here has a density increment of factor >= 3/2 at codimension 1. The 0386-type inputs also have
+  one at codimension O(log L).
+
+Files: `attachments/0389/sifted_common.py`, `attachments/0389/sifted_lambda3_scale.py`, `attachments/0389/sifted_projective_cube.py`, `attachments/0389/sifted_projective_cube_scale.py`, `attachments/0389/sifted_niveau.py`, `attachments/0389/sifted_niveau_brute.py`; outputs `attachments/0389/sifted_*.out`. Run times: 2 s, 22 s, under 1 s, 2 min, 5 s.
+

@@ -1,0 +1,36 @@
+L0=10000.0: p0=745517, P=555796342807, d1=53, b=9102, m=20, lambda_P=62.747, L=10039.5543, C1=0.43067, Lambda3/alpha^3 <= 0.202156 (A0 alone in [63.747313, 63.747313])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [1.341351e-6, 1.341351e-6] (l/P = 1.341351e-6)
+    X0 cost >= 3.37052e+6 = 3.3308e-6 L^3 (C1 = 0.4307); log|G|/L^3 = 31.981; log Delta = -9.42175e+6 (log10); increments: codim 1 factor 1.5, codim 53 factor 3.4875e+13
+L0=100000.0: p0=59640167, P=3556949579428057, d1=69, b=91023, m=20, lambda_P=65.949, L=100047.785, C1=0.45167, Lambda3/alpha^3 <= 0.212311 (A0 alone in [66.949447, 66.949447])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [1.6767223e-8, 1.6767223e-8] (l/P = 1.6767223e-8)
+    X0 cost >= 2.83677e+10 = 2.8327e-5 L^3 (C1 = 0.4517); log|G|/L^3 = 269.25; log Delta = -9.81674e+8 (log10); increments: codim 1 factor 1.5, codim 69 factor 2.3458e+17
+L0=1.0e+6: p0=4970013077, P=24701029990521021007, d1=85, b=910239, m=20, lambda_P=58.868, L=1000057.28, C1=0.46406, Lambda3/alpha^3 <= 0.189853 (A0 alone in [59.867626, 59.867626])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [2.0120671e-10, 2.0120671e-10] (l/P = 2.0120671e-10)
+    X0 cost >= 2.39816e+14 = 0.00023977 L^3 (C1 = 0.4641); log|G|/L^3 = 2306.2; log Delta = -1.0078e+11 (log10); increments: codim 1 factor 1.5, codim 85 factor 1.4541e+21
+L0=1.0e+7: p0=426001120291, P=181476954489613053044973, d1=101, b=9102392, m=19, lambda_P=46.947, L=10000065.5, C1=0.47268, Lambda3/alpha^3 <= 0.202732 (A0 alone in [47.946559, 47.946559])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [2.3474117e-12, 2.3474117e-12] (l/P = 2.3474117e-12)
+    X0 cost >= 4.05066e+18 = 0.0040506 L^3 (C1 = 0.4727); log|G|/L^3 = 20136.0; log Delta = -1.02643e+13 (log10); increments: codim 1 factor 1.5, codim 101 factor 8.5197e+24
+L0=1.0e+8: p0=37275098024977, P=1389432932771681521213875507, d1=117, b=91023922, m=18, lambda_P=34.476, L=100000073.0, C1=0.47912, Lambda3/alpha^3 <= 0.200001 (A0 alone in [35.475583, 35.475583])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [2.6827562e-14, 2.6827562e-14] (l/P = 2.6827562e-14)
+    X0 cost >= 6.73838e+22 = 0.067384 L^3 (C1 = 0.4791); log|G|/L^3 = 1.7859e+5; log Delta = -1.04041e+15 (log10); increments: codim 1 factor 1.5, codim 117 factor 4.7902e+28
+L0=1.0e+9: p0=3313342046664323, P=10978235518193728085833087712653, d1=134, b=910239226, m=20, lambda_P=71.315, L=1.00000008e+9, C1=0.48777, Lambda3/alpha^3 <= 0.229327 (A0 alone in [72.315354, 72.315354])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [3.0181007e-16, 3.0181007e-16] (l/P = 3.0181007e-16)
+    X0 cost >= 1.72664e+26 = 0.17266 L^3 (C1 = 0.4878); log|G|/L^3 = 1.6162e+6; log Delta = -1.05918e+17 (log10); increments: codim 1 factor 1.5, codim 134 factor 7.8292e+32
+L0=1.0e+10: p0=298200784199789059, P=88923707697369164394960964295894541, d1=150, b=9102392266, m=19, lambda_P=46.79, L=1.00000001e+10, C1=0.49141, Lambda3/alpha^3 <= 0.20207 (A0 alone in [47.790004, 47.790004])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [3.3534452e-18, 3.3534452e-18] (l/P = 3.3534452e-18)
+    X0 cost >= 2.95478e+30 = 2.9548 L^3 (C1 = 0.4914); log|G|/L^3 = 1.4654e+7; log Delta = -1.06708e+19 (log10); increments: codim 1 factor 1.5, codim 150 factor 4.1607e+36
+L0=1.0e+11: p0=27109162199980820303, P=734906675184868948993269823260757832113, d1=167, b=91023922662, m=21, lambda_P=88.468, L=1.0e+11, C1=0.49737, Lambda3/alpha^3 <= 0.212791 (A0 alone in [89.467785, 89.467785])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [3.6887898e-20, 3.6887898e-20] (l/P = 3.6887898e-20)
+    X0 cost >= 7.36433e+33 = 7.3643 L^3 (C1 = 0.4974); log|G|/L^3 = 1.3483e+8; log Delta = -1.08002e+21 (log10); increments: codim 1 factor 1.5, codim 167 factor 6.5016e+40
+L0=1.0e+12: p0=2485006534998241861031, P=6175257478983968251347681772757632558243993, d1=183, b=910239226626, m=19, lambda_P=53.936, L=1.0e+12, C1=0.4996, Lambda3/alpha^3 <= 0.232285 (A0 alone in [54.936092, 54.936092])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [4.0241343e-22, 4.0241343e-22] (l/P = 4.0241343e-22)
+    X0 cost >= 2.56449e+38 = 256.45 L^3 (C1 = 0.4996); log|G|/L^3 = 1.2415e+9; log Delta = -1.08487e+23 (log10); increments: codim 1 factor 1.5, codim 183 factor 3.3307e+44
+L0=1.0e+15: p0=1988005227998593488729282989, P=3952164786549739680481149297908892865979598430774057111, d1=233, b=910239226626837, m=21, lambda_P=94.533, L=1.0e+15, C1=0.50888, Lambda3/alpha^3 <= 0.227216 (A0 alone in [95.532743, 95.532743])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [5.0301679e-28, 5.0301679e-28] (l/P = 5.0301679e-28)
+    X0 cost >= 5.56462e+49 = 55646.0 L^3 (C1 = 0.5089); log|G|/L^3 = 1.0117e+12; log Delta = -1.10503e+29 (log10); increments: codim 1 factor 1.5, codim 233 factor 3.7361e+56
+L0=1.0e+20: p0=14910039209989451165469621976722353449, P=222309269243422857027064634751525943726778418696319698020171006930004549051, d1=315, b=91023922662683739361, m=18, lambda_P=39.745, L=1.0e+20, C1=0.51598, Lambda3/alpha^3 <= 0.229707 (A0 alone in [40.74478, 40.74478])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [6.7068905e-38, 6.7068905e-38] (l/P = 6.7068905e-38)
+    X0 cost >= 3.01545e+70 = 3.0154e+10 L^3 (C1 = 0.516); log|G|/L^3 = 7.6933e+16; log Delta = -1.12044e+39 (log10); increments: codim 1 factor 1.5, codim 315 factor 8.8356e+75
+L0=1.0e+30: p0=994002613999296744364641465114823560833601800397283052009, P=988041196637434920120287265562337522771358234624901081346148335855465615727773418179383622327059457613983081988091, d1=481, b=910239226626837393614240165736, m=17, lambda_P=32.046, L=1.0e+30, C1=0.52526, Lambda3/alpha^3 <= 0.248405 (A0 alone in [33.045969, 33.045969])
+    ff: sigma' ok True, hyp4 True, Case B at M=2^j sigma', j=(14,): [True]; gen: True, True, [True]; tau in [1.0060336e-57, 1.0060336e-57] (l/P = 1.0060336e-57)
+    X0 cost >= 3.88675e+110 = 3.8867e+20 L^3 (C1 = 0.5253); log|G|/L^3 = 5.2211e+26; log Delta = -1.14059e+59 (log10); increments: codim 1 factor 1.5, codim 481 factor 3.1663e+115

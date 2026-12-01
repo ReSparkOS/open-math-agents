@@ -1,0 +1,22 @@
+n=100: densest A_m with Lambda3/alpha^3 <= 0.5: m=25, L=3.776, ratio=0.4885, n/L^3=1.857, codim-1 increment factor=1.14547 (>= 1+2^-12: True), least codim for factor 2: 6 (= 1.59 L)
+n=100: densest A_m with Lambda3/alpha^3 <= 0.25: m=22, L=5.397, ratio=0.2103, n/L^3=0.636, codim-1 increment factor=1.18500 (>= 1+2^-12: True), least codim for factor 2: 5 (= 0.93 L)
+   (0.0 s)
+n=200: densest A_m with Lambda3/alpha^3 <= 0.5: m=53, L=4.484, ratio=0.4839, n/L^3=2.219, codim-1 increment factor=1.11676 (>= 1+2^-12: True), least codim for factor 2: 7 (= 1.56 L)
+n=200: densest A_m with Lambda3/alpha^3 <= 0.25: m=49, L=6.155, ratio=0.2441, n/L^3=0.858, codim-1 increment factor=1.14366 (>= 1+2^-12: True), least codim for factor 2: 6 (= 0.97 L)
+   (0.1 s)
+n=400: densest A_m with Lambda3/alpha^3 <= 0.5: m=111, L=5.348, ratio=0.4819, n/L^3=2.615, codim-1 increment factor=1.09345 (>= 1+2^-12: True), least codim for factor 2: 9 (= 1.68 L)
+n=400: densest A_m with Lambda3/alpha^3 <= 0.25: m=104, L=7.688, ratio=0.2213, n/L^3=0.880, codim-1 increment factor=1.11751 (>= 1+2^-12: True), least codim for factor 2: 7 (= 0.91 L)
+   (0.4 s)
+n=800: densest A_m with Lambda3/alpha^3 <= 0.5: m=230, L=6.484, ratio=0.4735, n/L^3=2.935, codim-1 increment factor=1.07520 (>= 1+2^-12: True), least codim for factor 2: 10 (= 1.54 L)
+n=800: densest A_m with Lambda3/alpha^3 <= 0.25: m=220, L=9.114, ratio=0.2373, n/L^3=1.057, codim-1 increment factor=1.09265 (>= 1+2^-12: True), least codim for factor 2: 8 (= 0.88 L)
+   (2.2 s)
+n=1600: densest A_m with Lambda3/alpha^3 <= 0.5: m=473, L=7.984, ratio=0.4597, n/L^3=3.144, codim-1 increment factor=1.06077 (>= 1+2^-12: True), least codim for factor 2: 13 (= 1.63 L)
+n=1600: densest A_m with Lambda3/alpha^3 <= 0.25: m=458, L=11.124, ratio=0.2378, n/L^3=1.162, codim-1 increment factor=1.07404 (>= 1+2^-12: True), least codim for factor 2: 10 (= 0.90 L)
+   (14.3 s)
+n=3200: densest A_m with Lambda3/alpha^3 <= 0.5: m=966, L=10.169, ratio=0.4281, n/L^3=3.043, codim-1 increment factor=1.04986 (>= 1+2^-12: True), least codim for factor 2: 15 (= 1.48 L)
+n=3200: densest A_m with Lambda3/alpha^3 <= 0.25: m=946, L=13.521, ratio=0.2435, n/L^3=1.294, codim-1 increment factor=1.05881 (>= 1+2^-12: True), least codim for factor 2: 13 (= 0.96 L)
+   (114.2 s)
+
+real	2m11.332s
+user	2m1.706s
+sys	0m10.319s

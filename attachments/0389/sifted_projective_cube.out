@@ -1,0 +1,16 @@
+[m=1, unplanted] |G|=3^12: alpha=1.72840e-01, alpha_E=6.630e-02, Lambda3/alpha^3=1.087116, sigma'=1.37890, hyp1 mass=0.925926 (1-1/q=0.888889), hyp4 ||f1||^2=1.55512 vs 2 sigma'=2.7578, F(0)=1.55512, sifted (E in A+s0)=False
+      best codim-1 coset density / alpha = 1.56986; density on block subspace {x_e=0} (codim 1) / alpha = 1.28571
+[m=1, planted] |G|=3^12: alpha=2.28116e-01, alpha_E=6.630e-02, Lambda3/alpha^3=0.997794, sigma'=1.49851, hyp1 mass=0.926096 (1-1/q=0.888889), hyp4 ||f1||^2=1.63713 vs 2 sigma'=2.9970, F(0)=1.63713, sifted (E in A+s0)=True
+      best codim-1 coset density / alpha = 1.86347; density on block subspace {x_e=0} (codim 1) / alpha = 1.11715
+      product check: Lambda3(A0)/alpha0^3 * (3/4)^m = 1.087116 vs FFT for A' = 1.087116
+      tau = mu_E^(weight-1 block char) = 0.358621 (leading order l/P = 0.428571); X0 bound over 40 sets: max (nu*F)(0)/bound = 1.0000 (<= 1 ok)
+[m=2, unplanted] |G|=3^13: alpha=1.15226e-01, alpha_E=2.210e-02, Lambda3/alpha^3=0.815337, sigma'=2.06835, hyp1 mass=0.925926 (1-1/q=0.888889), hyp4 ||f1||^2=2.33268 vs 2 sigma'=4.1367, F(0)=2.33268, sifted (E in A+s0)=False
+      best codim-1 coset density / alpha = 1.56986; density on block subspace {x_e=0} (codim 1) / alpha = 1.28571
+[m=2, planted] |G|=3^13: alpha=1.32771e-01, alpha_E=2.210e-02, Lambda3/alpha^3=0.810260, sigma'=2.18509, hyp1 mass=0.925926 (1-1/q=0.888889), hyp4 ||f1||^2=2.45276 vs 2 sigma'=4.3702, F(0)=2.45276, sifted (E in A+s0)=True
+      best codim-1 coset density / alpha = 1.69821; density on block subspace {x_e=0} (codim 1) / alpha = 1.32474
+      product check: Lambda3(A0)/alpha0^3 * (3/4)^m = 0.815337 vs FFT for A' = 0.815337
+      tau = mu_E^(weight-1 block char) = 0.358621 (leading order l/P = 0.428571); X0 bound over 40 sets: max (nu*F)(0)/bound = 0.9656 (<= 1 ok)
+
+real	0m22.357s
+user	0m21.018s
+sys	0m1.874s

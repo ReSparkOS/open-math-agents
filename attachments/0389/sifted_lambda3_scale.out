@@ -1,0 +1,17 @@
+small sizes: exact FFT value vs the two-sided bounds
+  K=2 d1=1 b=2: FFT 1.824460; LOWER 0.2202289  UPPER 2.029771
+  K=2 d1=1 b=3: FFT 1.257330; LOWER 0.2202289  UPPER 2.029771
+  K=2 d1=2 b=2: FFT 2.189150; LOWER 0.7732733  UPPER 2.226727
+  K=3 d1=1 b=2: FFT 1.245294; LOWER 0.03422192  UPPER 2.015161
+
+Gemini 0386 family at true scale (parameters as in 0386):
+  L=4151.717: lambda=68.66; Lambda_3/alpha^3 in [69.6599621035, 69.6599621038]; 1+lambda-1/K^2 = 69.6599621036
+  L=65612.977: lambda=61.5353; Lambda_3/alpha^3 in [62.5352746897, 62.5352746897]; 1+lambda-1/K^2 = 62.5352746897
+  L=100039.68: lambda=65.9495; Lambda_3/alpha^3 in [66.9494977749, 66.9494977749]; 1+lambda-1/K^2 = 66.9494977749
+  L=1048673.6: lambda=40.8202; Lambda_3/alpha^3 in [41.8201686692, 41.8201686692]; 1+lambda-1/K^2 = 41.8201686692
+  L=16777336.0: lambda=68.74; Lambda_3/alpha^3 in [69.7399888993, 69.7399888993]; 1+lambda-1/K^2 = 69.7399888993
+  L=1.0000007e+8: lambda=34.4756; Lambda_3/alpha^3 in [35.4755834969, 35.4755834969]; 1+lambda-1/K^2 = 35.4755834969
+  L=1.0e+10: lambda=46.79; Lambda_3/alpha^3 in [47.7900040836, 47.7900040836]; 1+lambda-1/K^2 = 47.7900040836
+  L=1.0e+15: lambda=94.5327; Lambda_3/alpha^3 in [95.5327432853, 95.5327432853]; 1+lambda-1/K^2 = 95.5327432853
+  L=1.0e+20: lambda=39.7448; Lambda_3/alpha^3 in [40.7447797371, 40.7447797371]; 1+lambda-1/K^2 = 40.7447797371
+  L=1.0e+30: lambda=32.046; Lambda_3/alpha^3 in [33.0459694389, 33.0459694389]; 1+lambda-1/K^2 = 33.0459694389
