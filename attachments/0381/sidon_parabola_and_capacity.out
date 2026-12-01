@@ -1,0 +1,14 @@
+== S1 (parabola endpoints, Sidon heavy set in a line) ==
+q=11 C=[0, 1, 3]: closed forms exact: True; largest sigma' with hyp1 (gen, 1-2^-12) = 1.00000; 1/(1-2^-10) = 1.00098; needed >= 1+2^-7 = 1.00781
+q=13 C=[0, 1, 4, 6]: closed forms exact: True; largest sigma' with hyp1 (gen, 1-2^-12) = 1.00000; 1/(1-2^-10) = 1.00098; needed >= 1+2^-7 = 1.00781
+q=31 C=[0, 1, 3, 7, 12]: closed forms exact: True; largest sigma' with hyp1 (gen, 1-2^-12) = 1.00000; 1/(1-2^-10) = 1.00098; needed >= 1+2^-7 = 1.00781
+== Capacity test for endpoint shapes in Z/N (independent of A) ==
+   quadratic Bohr eta=0.015625        min R12 0.5344  capacity ff 0.90573 (need 0.99219): False;  gen 0.994877 (need 0.999756): False
+   quadratic Bohr (theta) eta=0.015625 min R12 0.4080  capacity ff 0.90585 (need 0.99219): False;  gen 0.994937 (need 0.999756): False
+   quadratic Bohr eta=0.125           min R12 0.9590  capacity ff 0.89132 (need 0.99219): False;  gen 0.993380 (need 0.999756): False
+   quadratic Bohr (theta) eta=0.125   min R12 0.9590  capacity ff 0.89132 (need 0.99219): False;  gen 0.993380 (need 0.999756): False
+   quadratic Bohr cap interval N/4    min R12 -0.0000  capacity ff 1.00000 (need 0.99219): True;  gen 1.000000 (need 0.999756): True
+   random density 1/64                min R12 0.7018  capacity ff 0.90150 (need 0.99219): False;  gen 0.994382 (need 0.999756): False
+   Sidon-ish random |B|=500           min R12 -0.0000  capacity ff 1.00000 (need 0.99219): True;  gen 1.000000 (need 0.999756): True
+   interval N/64 (control)            min R12 -0.0000  capacity ff 1.00000 (need 0.99219): True;  gen 1.000000 (need 0.999756): True
+   interval 0.49N (control)           min R12 -0.0000  capacity ff 0.99152 (need 0.99219): False;  gen 1.000000 (need 0.999756): True

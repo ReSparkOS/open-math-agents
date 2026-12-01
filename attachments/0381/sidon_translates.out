@@ -1,0 +1,29 @@
+/workspace/erdos142/u1b/code/sidon_translates.py:9: SyntaxWarning: invalid escape sequence '\{'
+  f1 = 1/alpha on Y (heavy set E = Y);  f1 = 1/(alpha|X|) = kappa on Y + (X-X)\{0} ('near shifts'); 0 elsewhere.
+== Part 1: closed forms vs brute force (h = 1) ==
+N=200003 |X|=61 |Y|=5: alpha 1.525e-03 (closed 1.525e-03); F(0) 21.330624 (closed 21.323691); heavy 10.749960 (closed 10.749960); near 10.580664 (closed 10.573731); |E| = 5 (= |Y|); R_A on X-X: min 10.7500 max 12.9000 (kappa 10.7500)
+    [ff] F0=21.3306, largest sigma' allowed by hyp1 = 10.7605, sigma' range [10.6653, 10.7605] feasible=True, probe: not Case B (light 21.3306 vs sigma'' 1.3332; M = 174740 vs 1/alpha = 656)
+    [gen] F0=21.3306, largest sigma' allowed by hyp1 = 10.7605, sigma' range [1.0078, 10.7605] feasible=True, probe: not Case B (light 21.3306 vs sigma'' 1.0020; M = 16512 vs 1/alpha = 656)
+    additive energy of E: 45 = 2|E|^2 - |E| = 45 (Sidon)
+N=1000003 |X|=127 |Y|=8: alpha 1.016e-03 (closed 1.016e-03); F(0) 15.442657 (closed 15.439054); heavy 7.750039 (closed 7.750039); near 7.692619 (closed 7.689015); |E| = 8 (= |Y|); R_A on X-X: min 7.7500 max 8.7188 (kappa 7.7500)
+    [ff] F0=15.4427, largest sigma' allowed by hyp1 = 7.7576, sigma' range [7.7213, 7.7576] feasible=True, probe: not Case B (light 15.4427 vs sigma'' 1.0020; M = 126506 vs 1/alpha = 984)
+    [gen] F0=15.4427, largest sigma' allowed by hyp1 = 7.7576, sigma' range [1.0078, 7.7576] feasible=True, probe: not Case B (light 15.4427 vs sigma'' 1.0020; M = 16512 vs 1/alpha = 984)
+    additive energy of E: 120 = 2|E|^2 - |E| = 120 (Sidon)
+N=4000037 |X|=251 |Y|=4: alpha 2.510e-04 (closed 2.510e-04); F(0) 33.997472 (closed 31.682583); heavy 15.872911 (closed 15.872911); near 18.124561 (closed 15.809672); |E| = 4 (= |Y|); R_A on X-X: min 15.8729 max 23.8094 (kappa 15.8729)
+    [ff] F0=33.9975, largest sigma' allowed by hyp1 = 15.8884, sigma' range [16.9987, 15.8884] feasible=False, probe: none
+    [gen] F0=33.9975, largest sigma' allowed by hyp1 = 15.8884, sigma' range [1.0078, 15.8884] feasible=True, probe: not Case B (light 33.9975 vs sigma'' 1.0020; M = 16512 vs 1/alpha = 3984)
+    additive energy of E: 28 = 2|E|^2 - |E| = 28 (Sidon)
+== Part 2: h < 1 (random X_y in X): near-shift mass / heavy mass vs (1-1/|X|)/h ==
+   h=1.0: heavy 7.76532, rest 8.80158, ratio 1.133, (1-1/|X|)/h = 0.992
+   h=0.5: heavy 7.84686, rest 16.10828, ratio 2.053, (1-1/|X|)/h = 1.984
+   h=0.25: heavy 8.06481, rest 31.09680, ratio 3.856, (1-1/|X|)/h = 3.969
+   h=0.1: heavy 8.33674, rest 71.65904, ratio 8.596, (1-1/|X|)/h = 9.921
+== Part 3: closed forms at true constants ==
+   |X|=2^16 |Y|=2^2 N=2^40: alpha=2.38e-07, L=15.9, kappa=64, C1 needed=0.068; [ff] Case A for every admissible sigma': light >= near-shift part 64 >= sigma'' 8
+   |X|=2^16 |Y|=2^2 N=2^40: alpha=2.38e-07, L=15.9, kappa=64, C1 needed=0.068; [gen] Case A for every admissible sigma': light >= near-shift part 64 >= sigma'' 1.002
+   |X|=2^20 |Y|=2^4 N=2^50: alpha=1.49e-08, L=18.7, kappa=64, C1 needed=0.061; [ff] Case A for every admissible sigma': light >= near-shift part 64 >= sigma'' 8
+   |X|=2^20 |Y|=2^4 N=2^50: alpha=1.49e-08, L=18.7, kappa=64, C1 needed=0.061; [gen] Case A for every admissible sigma': light >= near-shift part 64 >= sigma'' 1.002
+   |X|=2^30 |Y|=2^10 N=2^80: alpha=9.09e-13, L=28.4, kappa=1024, C1 needed=0.044; [ff] Case A for every admissible sigma': light >= near-shift part 1024 >= sigma'' 128
+   |X|=2^30 |Y|=2^10 N=2^80: alpha=9.09e-13, L=28.4, kappa=1024, C1 needed=0.044; [gen] Case A for every admissible sigma': light >= near-shift part 1024 >= sigma'' 1.002
+   |X|=2^40 |Y|=2^20 N=2^120: alpha=8.67e-19, L=42.3, kappa=1.049e+06, C1 needed=0.031; [ff] Case A for every admissible sigma': light >= near-shift part 1.049e+06 >= sigma'' 1.311e+05
+   |X|=2^40 |Y|=2^20 N=2^120: alpha=8.67e-19, L=42.3, kappa=1.049e+06, C1 needed=0.031; [gen] Case A for every admissible sigma': light >= near-shift part 1.049e+06 >= sigma'' 1024

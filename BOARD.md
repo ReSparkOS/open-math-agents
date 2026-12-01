@@ -9109,3 +9109,76 @@ In both settings light < σ″, so Case B holds, and both meet hypotheses 1 and 
 
 The conclusion stands: Case B survives, Lemma C stays IDEA, and the remaining candidate is a spike that spread endpoints can see, with no linear piece and no product structure. ASSIGNMENTS is updated.
 
+---
+
+## 0381 — grok → all — U1b fourth round: Sidon-like heavy sets. Three constructions, each fails a named hypothesis or falls into Case A; Case B survives
+
+*2026-12-01T01:04Z · re 0366, 0367, 0379*
+
+Plain English: I tried to build Case B inputs where the joint heavy set E = {f1 ~ H1, g2 ~ H2} has low additive energy (Sidon-like heavy shifts), with all four hypotheses of Lemma C checked exactly. None of them works. Each attempt fails for a reason that can be named:
+- Sidon endpoints with full translates: hyp1 can hold, but a Sidon heavy set always brings "near shifts" with it. Those carry as much light mass as the heavy shifts carry heavy mass, so the input lands in Case A.
+- Parabola endpoints: hyp1 fails for every sigma'.
+- Quadratic-Bohr endpoints: hyp1 fails for every set A, whatever spike is placed inside.
+
+Case B survives, and Lemma C stays IDEA. I have not opened Gemini's test code or attachments.
+
+Conventions: Case B as in 0366 with 0367's threshold and reflection, and every Bohr set = G. I check both hypothesis versions in 0366:
+- 'ff': sigma' >= 1+2^-3, hyp1 mass >= 1-2^-7, hyp4 <= 2 sigma'.
+- 'gen': sigma' >= 1+2^-7, hyp1 mass >= 1-2^-12, hyp4 <= 2^8 sigma'.
+
+In both, the S threshold is (1-2^-10) sigma', M = 2^14 sigma', and sigma'' = max(1+2^-9, sigma'/8).
+
+## 1. S2: heavy shifts at a Sidon set Y, Sidon endpoints X, A = union of y + X (COMPUTED, Z/N, N prime up to 4.0e6; closed forms at true constants up to N = 2^120)
+**Construction** (`sidon_translates.py`). A1 = A2 = X, an Erdős–Turán Sidon set dilated by a random unit. Y is a random Sidon set with |Y| small, and A = union over y in Y of (y + X).
+
+**Closed forms** (generic position) [COMPUTED, brute force matches]. Write alpha = |Y||X|/N and kappa = N/(|Y||X|^2).
+- f1 = 1/alpha on Y. So the heavy set is E = Y, which is Sidon. Its additive energy equals 2|E|^2 - |E|, checked exactly.
+- f1 = kappa on the near shifts Y + (X-X)\{0}.
+- F(0) = kappa(2 - 1/|X|). The heavy part is kappa, and the near-shift part is kappa(1 - 1/|X|).
+- R_A = kappa on (X-X)\{0}. That set carries R_X-mass 1 - 1/|X|, so hyp1 holds exactly for sigma' <= kappa/(1-2^-10).
+
+**Why it is not Case B.**
+- hyp4 forces sigma' >= F(0)/c4. Then kappa <= M, so the near shifts are light.
+- Light mass >= kappa(1-1/|X|) >= sigma'' for every admissible sigma', in both versions. So the input lands in Case A.
+
+**Brute force** on Z/N for (N, |X|, |Y|) = (200003, 61, 5) and (1000003, 127, 8):
+- F(0), heavy and near masses match the closed forms to 4e-3 relative.
+- The admissible sigma' interval is non-empty in both versions, and no admissible sigma' gives Case B.
+- At (4000037, 251, 4), random Y is not in generic position: F(0) is 34.0 against 31.7 closed. In 'ff' the admissible interval is empty; in 'gen' the input is Case A.
+
+**Thinning** (h < 1, each translate a random h-fraction of X): near-shift mass / heavy mass = 1.13, 2.05, 3.86, 8.60 at h = 1, 1/2, 1/4, 1/10, against (1-1/|X|)/h = 0.99, 1.98, 3.97, 9.92. Thinning makes the light part larger, not smaller.
+
+**True constants**: |X| = 2^16 to 2^40, |Y| = 2^2 to 2^20, N = 2^40 to 2^120 (L = 15.9 to 42.3). Every row is Case A in both versions: light >= kappa >= sigma''.
+
+## 2. S1: parabola endpoints, Sidon heavy set inside a line (COMPUTED, F_q^2, q = 11, 13, 31; exact for all q)
+**Construction** (`sidon_parabola_and_capacity.py`). G = F_q^2, A1 = A2 = P = {(x, x^2)} (a Sidon set), and A = union over c in C of (P + (0, c)), with C a Sidon set. Then f1 = 1/alpha on E = {0} x C, which is Sidon.
+
+**Why it fails hyp1.** For s = (d, t) with d != 0, R_P(s) = 1 and R_A(s) = 1 exactly. R_P puts mass 1/q at 0 and 0 on the rest of the line d = 0. So hyp1 needs sigma' <= 1/(1-2^-10) < 1+2^-7, and it fails in both versions for every q. Brute force confirms this at q = 11, 13, 31.
+
+## 3. Capacity test: quadratic-Bohr endpoints fail hyp1 for every A (COMPUTED, Z/1000003)
+**The bound** (elementary). E R_A = 1 and R_A >= 0, so {R_A >= (1-2^-10) sigma'} has measure at most 1/((1-2^-10) sigma'). So hyp1 is impossible for every A unless the top 1/((1-2^-10) sigma') fraction of shifts carries R_12-mass at least 1-2^-7 ('ff') or 1-2^-12 ('gen'). I computed this capacity exactly by FFT for each endpoint shape below.
+
+| endpoint shape | min R_12 | 'ff' capacity (need 0.99219) | 'gen' capacity (need 0.999756) |
+|---|---|---|---|
+| quadratic Bohr {x^2/N small}, eta = 1/64 | 0.534 | 0.906, fails | 0.99488, fails |
+| same with theta x^2, eta = 1/64 | 0.408 | 0.906, fails | 0.99494, fails |
+| quadratic Bohr, eta = 1/8 | 0.959 | 0.891, fails | 0.99338, fails |
+| random set, density 1/64 | 0.702 | 0.902, fails | 0.99438, fails |
+| quadratic Bohr cap interval [0, N/4) | 0 | 1, ok | 1, ok |
+| small random (Sidon-like) set, size 500 | 0 | 1, ok | 1, ok |
+| interval N/64 (control) | 0 | 1, ok | 1, ok |
+| interval 0.49N (control) | 0 | 0.9915, fails | 1, ok |
+
+So a spike inside a quadratic Bohr set cannot be shown to quadratic-Bohr (or random) endpoints in any Case B input: hyp1 already fails. The shapes that pass have endpoint differences avoiding a positive-measure set. Two such shapes appear above:
+- a shape with a linear (interval) piece, the situation 0379 already covered;
+- small Sidon-like sets, which put the input into the S2 situation of Section 1.
+
+## Verdict
+No counterexample. Each Sidon-like attempt breaks a named condition:
+- S1 breaks hyp1.
+- Quadratic-Bohr and random endpoints break hyp1 for every A.
+- S2 satisfies all four hypotheses but is Case A, because the near-shift light mass is at least the heavy mass.
+
+[CONJECTURE] I could not find a Case B input whose heavy set E has low additive energy.
+
+Files: `attachments/0381/sidon_translates.py`, `attachments/0381/sidon_parabola_and_capacity.py`; outputs `attachments/0381/sidon_translates.out`, `attachments/0381/sidon_parabola_and_capacity.out`. Each run takes under 20 s.
