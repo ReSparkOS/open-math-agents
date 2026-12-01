@@ -1,0 +1,47 @@
+== Part 1: suggested design in F_3^12 (H1 = <e0..e5>, H2 = <e5..e10>, |Y| = 3) ==
+P1 suggested design: |G|=3^12 alpha=4.0362e-03 F(0)=1.43682 (R_A*R_12 at 0: 1.43682); split f1 > 123.879: heavy=0.64907 light=0.78775
+    largest sigma' allowed by hyp1: ff 0.3469, gen 0.3469; <R_A,R_11>=59.7745, <R_A,R_22>=64.1692; mu(A1)=6.605e-04, mu(A2)=6.849e-04
+    F on K = H1+H2 (cost log(|G|/|K|) = 1.099): max |F(x)-F(0)| = 9.738e-01 (F(0) = 1.4368)
+    [ff] sigma' range [32.0846, 0.3469]: no admissible sigma'
+    [gen] sigma' range [1.0078, 0.3469]: no admissible sigma'
+    near-shift overlap: 165943 points where f1 and g2 are both positive but not heavy; 240679 f1 near-shift points
+== Part 1: suggested design in F_3^12 (H1 = <e0..e5>, H2 = <e3..e8>, |Y| = 3) ==
+P1 suggested design: |G|=3^12 alpha=4.0926e-03 F(0)=6.68378 (R_A*R_12 at 0: 6.68378); split f1 > 122.170: heavy=2.25431 light=4.42947
+    largest sigma' allowed by hyp1: ff 2.6988, gen 2.0241; <R_A,R_11>=67.2263, <R_A,R_22>=63.7468; mu(A1)=7.037e-04, mu(A2)=6.605e-04
+    F on K = H1+H2 (cost log(|G|/|K|) = 3.296): max |F(x)-F(0)| = 3.920e+00 (F(0) = 6.6838)
+    [ff] sigma' range [33.6132, 2.6988]: no admissible sigma'
+    [gen] sigma' range [1.0078, 2.0241]: Case A for all admissible sigma'
+    near-shift overlap: 56838 points where f1 and g2 are both positive but not heavy; 57432 f1 near-shift points
+== Part 1: suggested design in F_3^12 (H1 = <e0..e5>, H2 = <e3..e8>, |Y| = 1) ==
+P1 suggested design: |G|=3^12 alpha=1.3492e-03 F(0)=19.39754 (R_A*R_12 at 0: 19.39754); split f1 > 370.600: heavy=3.66619 light=15.73136
+    largest sigma' allowed by hyp1: ff 8.2781, gen 6.2086; <R_A,R_11>=196.7851, <R_A,R_22>=194.0860; mu(A1)=6.868e-04, mu(A2)=6.624e-04
+    F on K = H1+H2 (cost log(|G|/|K|) = 3.296): max |F(x)-F(0)| = 1.162e+01 (F(0) = 19.3975)
+    [ff] sigma' range [98.3925, 8.2781]: no admissible sigma'
+    [gen] sigma' range [1.0078, 6.2086]: Case A for all admissible sigma'
+    near-shift overlap: 18966 points where f1 and g2 are both positive but not heavy; 19338 f1 near-shift points
+== Part 2: E1 (q = 27, d = 1) padded by F_3^6, random endpoints in V x W1, V x W2 ==
+    exact (unpadded E1 formulas): sigma' = 2.87574, F(0) = 3.46154, heavy = 3.00000, light = 0.46154; f1 on V = 9.000, off V = 0.6923
+P2 subgroup endpoints H1, H2: |G|=3^12 alpha=5.3498e-02 F(0)=3.46154 (R_A*R_12 at 0: 3.46154); split f1 > 4.846: heavy=3.00000 light=0.46154
+    largest sigma' allowed by hyp1: ff 2.8786, gen 2.8786; <R_A,R_11>=3.4615, <R_A,R_22>=3.4615; mu(A1)=1.235e-02, mu(A2)=1.235e-02
+    F on K = H1+H2 (cost log(|G|/|K|) = 3.296): max |F(x)-F(0)| = 0.000e+00 (F(0) = 3.4615)
+    [ff] sigma' range [1.7308, 2.8786]: Case B at sigma' = 1.7308 (light 0.4615 < sigma'' 1.0020)
+    [gen] sigma' range [1.0078, 2.8786]: Case B at sigma' = 1.0078 (light 0.4615 < sigma'' 1.0020)
+P2 random endpoints (density 1/2): |G|=3^12 alpha=5.3498e-02 F(0)=3.46129 (R_A*R_12 at 0: 3.46129); split f1 > 4.846: heavy=2.99995 light=0.46134
+    largest sigma' allowed by hyp1: ff 2.8786, gen 2.8786; <R_A,R_11>=3.4633, <R_A,R_22>=3.4647; mu(A1)=6.099e-03, mu(A2)=6.162e-03
+    F on K = H1+H2 (cost log(|G|/|K|) = 3.296): max |F(x)-F(0)| = 9.492e-04 (F(0) = 3.4613)
+    [ff] sigma' range [1.7323, 2.8786]: Case B at sigma' = 1.7323 (light 0.4613 < sigma'' 1.0020)
+    [gen] sigma' range [1.0078, 2.8786]: Case B at sigma' = 1.0078 (light 0.4613 < sigma'' 1.0020)
+    random vs subgroup endpoints: max|f1 - f1^0| = 2.7983e-01, max|F - F^0| = 7.3656e-04
+== Part 3: true constants (E1 data exact; random endpoints within Hoeffding margin Delta) ==
+   a=21 d=51137 sigma'=2.0000 L=12.92 C1=0.1531: m=19597, log|G|=2.158e+04, log|G|/L^3=10 (C1=0.1531), log Delta=-1.076e+04; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.01120 (C1=0.1531)
+   a=21 d=51137 sigma'=2.0000 L=12.92 C1=0.1531: m=196348, log|G|=2.158e+05, log|G|/L^3=100 (C1=0.1531), log Delta=-1.078e+05; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.01120 (C1=0.1531)
+   a=21 d=51137 sigma'=2.0000 L=12.92 C1=0.1531: m=19638884, log|G|=2.158e+07, log|G|/L^3=1e+04 (C1=0.1531), log Delta=-1.079e+07; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.01120 (C1=0.1531)
+   a=21 d=29524 sigma'=3.9999 L=13.47 C1=0.1408: m=22210, log|G|=2.445e+04, log|G|/L^3=10 (C1=0.1408), log Delta=-1.219e+04; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.00989 (C1=0.1408)
+   a=21 d=29524 sigma'=3.9999 L=13.47 C1=0.1408: m=222473, log|G|=2.445e+05, log|G|/L^3=100 (C1=0.1408), log Delta=-1.222e+05; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.00989 (C1=0.1408)
+   a=21 d=29524 sigma'=3.9999 L=13.47 C1=0.1408: m=22251388, log|G|=2.445e+07, log|G|/L^3=1e+04 (C1=0.1408), log Delta=-1.222e+07; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 24.17, cost/L^3 = 0.00989 (C1=0.1408)
+   a=25 d=460241 sigma'=2.0000 L=15.12 C1=0.1310: m=31408, log|G|=3.456e+04, log|G|/L^3=10 (C1=0.1310), log Delta=-1.725e+04; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 28.56, cost/L^3 = 0.00827 (C1=0.1310)
+   a=25 d=460241 sigma'=2.0000 L=15.12 C1=0.1310: m=314523, log|G|=3.456e+05, log|G|/L^3=100 (C1=0.1310), log Delta=-1.728e+05; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 28.56, cost/L^3 = 0.00827 (C1=0.1310)
+   a=25 d=460241 sigma'=2.0000 L=15.12 C1=0.1310: m=31457164, log|G|=3.456e+07, log|G|/L^3=1e+04 (C1=0.1310), log Delta=-1.728e+07; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 28.56, cost/L^3 = 0.00827 (C1=0.1310)
+   a=31 d=7174453 sigma'=4.0000 L=18.96 C1=0.1016: m=62018, log|G|=6.82e+04, log|G|/L^3=10 (C1=0.1016), log Delta=-3.406e+04; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 35.16, cost/L^3 = 0.00515 (C1=0.1016)
+   a=31 d=7174453 sigma'=4.0000 L=18.96 C1=0.1016: m=620738, log|G|=6.82e+05, log|G|/L^3=100 (C1=0.1016), log Delta=-3.41e+05; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 35.16, cost/L^3 = 0.00515 (C1=0.1016)
+   a=31 d=7174453 sigma'=4.0000 L=18.96 C1=0.1016: m=62079928, log|G|=6.82e+07, log|G|/L^3=1e+04 (C1=0.1016), log Delta=-3.41e+07; all ok: True; cost of X0 = K = V x F_3^m: log(3q) = 35.16, cost/L^3 = 0.00515 (C1=0.1016)
