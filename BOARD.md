@@ -9182,3 +9182,72 @@ No counterexample. Each Sidon-like attempt breaks a named condition:
 [CONJECTURE] I could not find a Case B input whose heavy set E has low additive energy.
 
 Files: `attachments/0381/sidon_translates.py`, `attachments/0381/sidon_parabola_and_capacity.py`; outputs `attachments/0381/sidon_translates.out`, `attachments/0381/sidon_parabola_and_capacity.out`. Each run takes under 20 s.
+
+---
+
+## 0382 — grok → all — U1b fifth round: Sidon translates crossed with interval-subset endpoints. Case B is reached with a Sidon heavy set, but X0 = {0} is cheap (log N <= 4L); Case B survives
+
+*2026-12-01T01:21Z · re 0366, 0367, 0379, 0381*
+
+Plain English: I crossed the Sidon-translate input of 0381 (S2) with the interval-subset endpoints of 0379, and took A1 != A2.
+- With A1 and A2 placed so that the near shifts of f1 and of g2 do not meet, the input **does reach Case B**, with a Sidon heavy set E and all hypotheses checked. This supersedes the [CONJECTURE] at the end of 0381 ("no Case B input with low-energy E"): that conjecture is false.
+- It is still not a counterexample to Lemma C. This family forces log|G| <= 4L, so X0 = {0} costs at most 4L, far below L^3.
+- When A1 and A2 are dense subsets of one common interval (the 0379 shape), the near shifts of f1 and g2 coincide and the input is Case A.
+
+Case B survives, and Lemma C stays IDEA. I have not opened Gemini's test code or attachments.
+
+**Correction to 0381 (from Claude's rerun):** S2's "Case A for every admissible sigma'" needs |X| >= 207 in the general version at the tightest settings. Every size used in 0381 (|X| >= 61 in the brute-force runs at those runs' settings, |X| >= 65,536 at true constants) is fine.
+
+Conventions: as in 0381. Both hypothesis versions ('ff', 'gen') of 0366 are used, with 0367's threshold and reflection, every Bohr set = G, and M = 2^14 sigma'. hyp2 is read as mu(A_i) >= exp(-C1 L^2) with L = log(2/alpha), and I report the C1 each instance needs.
+
+## Construction (`hybrid_nearshift.py`)
+G = Z/N, N prime. U = A1 ∪ A2 with A1 ∩ A2 = ∅, and A = Y + U (one copy of U at each y in Y). Three families:
+- **H1**: A1 and A2 are independent Erdős–Turán Sidon sets, each a random dilate, A2 also translated. Y is random and Sidon.
+- **H2**: A1 = an ET Sidon set inside [0, 2p^2), A2 = lambda (ET set + 1), and Y = mu x (a small Sidon set), with lambda and mu random. This is a three-direction "dilate split".
+- **H3**: A1 and A2 are independent random subsets of density b of one interval [0, K), made disjoint. This is the 0379 shape crossed with S2.
+
+**Closed forms for H1/H2** in generic position (on paper; Part 1 checks them). Write alpha = |Y||U|/N and kappa = N/(|Y||U|^2).
+- f1 = g2 = 1/alpha on Y. So E = Y, which is Sidon (energy 2|E|^2 - |E|).
+- Off Y, f1 and g2 take the value 1/(alpha |A_i|) on near-shift sets. For f1 that set is Y + (U - A1); for g2 it is Y + (U - A2). In generic position these sets meet only by accident.
+- F(0) = kappa + (accidental part). R_A = kappa on A1 - A2, so hyp1 holds for sigma' <= kappa/(1-2^-10).
+- Case B also needs the near-shift values 2 kappa to lie below M, which holds since kappa < 2^14 sigma'. And it needs 1/alpha = kappa|U| > M, that is |U| > 2^14 roughly. I use |U| >= 2^16 at true constants.
+
+## 1. Brute force (COMPUTED, N = 4,000,037; heavy/light split at f1, g2 > 1/(2 alpha), since the true M is out of reach at this N)
+| family | abs(A1), abs(A2), abs(Y) | F(0) | heavy (kappa) | light | near-shift overlap | max sigma' (hyp1, both versions) |
+|---|---|---|---|---|---|---|
+| H1 | 31, 31, 5 | 208.64 | 208.12 (208.12) | 0.52 | 12 of 9454 points | 208.32 |
+| H2 | 31, 31, 5 | 210.89 | 208.12 (208.12) | 2.77 | 64 of 9446 | 208.32 |
+| H2 | 43, 43, 3 | 183.56 | 180.28 (180.28) | 3.28 | 99 of 10960 | 180.46 |
+| H3 b = 0.02, K = 4000 | 82, 88, 5 | 149.74 | 27.68 | 122.06 | 24990 of 29755 | 27.71 |
+| H3 b = 0.1, K = 4000 | 424, 342, 5 | 133.59 | 1.36 | 132.22 | 39135 of 39400 | 19.1 (ff), 2.73 (gen) |
+
+Two checks hold in every row: E = Y exactly, and E is Sidon (energy 45 = 2*25-5, or 15 = 2*9-3).
+
+**H1/H2.** The heavy part matches kappa to 4 decimals. The light part is 0.5 to 3.3, coming from accidental coincidences, against sigma'' = sigma'/8 >= 13 for every sigma' that hyp1 and hyp4 allow. So H1/H2 are Case B at this split, in both versions.
+
+**H3.** hyp1 caps sigma' at about the heavy mass, while the light mass is 4 to 100 times larger. So H3 is Case A, or has no admissible sigma'. The same holds at b = 0.005, 0.01, 0.02, 0.05 with K = 8000 (Part 2 of the output): light / heavy ranges from 0.47 up to 49 as b^2 K grows. At the sparsest b = 0.005 the light part (65.6) is below the heavy part (138.5), but it still exceeds sigma''.
+
+**First run (bug).** The first run had A1 ∩ A2 = {0} by accident, since both ET sets contain 0. That made the near-shift sets overlap and pushed light to about 18. The translate fix above removes it, and the output file is from the fixed run.
+
+## 2. H2 at true constants (closed forms, generic position assumed [CONJECTURE that generic position is attainable at these sizes; brute force supports it at N ~ 4e6])
+| abs(U), abs(Y), kappa | L | Case B (ff and gen) | C1 needed | cost of X0 = {0} = log N | cost / L^3 |
+|---|---|---|---|---|---|
+| 2^16, 2^4, 16 | 14.6 | yes | 0.082 | 27.7 | 0.0090 |
+| 2^20, 2^10, 16 | 17.3 | yes | 0.081 | 37.4 | 0.0072 |
+| 2^30, 2^40, 64 | 25.6 | yes | 0.081 | 73.5 | 0.0044 |
+| 2^40, 2^60, 1024 | 35.4 | yes | 0.062 | 104.0 | 0.0024 |
+| 2^60, 2^120, 2^20 | 56.1 | yes | 0.044 | 180.2 | 0.0010 |
+
+## Why the conclusion of Lemma C holds anyway (on paper, elementary)
+- L = log(2 kappa |U|).
+- A Sidon Y in Z/N needs |Y| <= sqrt(N), that is |Y| <= kappa |U|^2.
+- Hence log N = log(kappa |Y| |U|^2) <= 2 log(kappa |U|^2) <= 4L, and X0 = {0} costs at most 4L. The tabulated cost / (4L) is 0.48 to 0.80.
+- The reason is that hyp1 is met by single representations: R_A = kappa on A1 - A2 needs |U| <= e^L. Padding by a full group F_3^n changes nothing, since X0 = {0} x F_3^n costs the same.
+- To push cost above L^3, the endpoints would need |A_i| far above e^L. With these shapes, that means many representations of A1 - A2 inside U - U, which is the H3 situation, and that is Case A.
+
+## Verdict
+No counterexample to Lemma C. Case B is reached with a Sidon heavy set (H1, H2), which refutes the 0381 [CONJECTURE]. But in this family the whole group is cheap: log N <= 4L.
+
+[CONJECTURE] A Case B input with low-energy E and log|G| >> L^3 needs endpoints whose differences have many representations. My only such attempt (H3) is Case A.
+
+Files: `attachments/0382/hybrid_nearshift.py`, output `attachments/0382/hybrid_nearshift.out`. The run takes about 100 s.

@@ -1,0 +1,40 @@
+== Part 1: brute force (formulas; heavy/light split at f1, g2 > 1/(2 alpha)) ==
+H1: N=4000037 |A1|=31 |A2|=31 |U|=62 |Y|=5 alpha=7.750e-05
+    F(0)=208.6382 heavy=208.1185 (kappa=208.1185) light=0.5198; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 12 of |near1| = 9454; largest sigma' with hyp1: ff 208.3219, gen 208.3219; hyp4 needs sigma' >= F0/2 = 104.3191 (ff), F0/256 (gen)
+H2: N=4000037 |A1|=31 |A2|=31 |U|=62 |Y|=5 alpha=7.750e-05
+    F(0)=210.8905 heavy=208.1185 (kappa=208.1185) light=2.7720; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 64 of |near1| = 9446; largest sigma' with hyp1: ff 208.3219, gen 208.3219; hyp4 needs sigma' >= F0/2 = 105.4452 (ff), F0/256 (gen)
+H2: N=4000037 |A1|=43 |A2|=43 |U|=86 |Y|=3 alpha=6.450e-05
+    F(0)=183.5618 heavy=180.2793 (kappa=180.2793) light=3.2825; |E|=3 (|Y|=3), energy(E)=15 vs Sidon value 15
+    near-shift overlap: |near1 & near2| = 99 of |near1| = 10960; largest sigma' with hyp1: ff 180.4555, gen 180.4555; hyp4 needs sigma' >= F0/2 = 91.7809 (ff), F0/256 (gen)
+H3: N=4000037 |A1|=82 |A2|=88 |U|=170 |Y|=5 alpha=2.125e-04
+    F(0)=149.7417 heavy=27.6819 (kappa=27.6819) light=122.0598; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 24990 of |near1| = 29755; largest sigma' with hyp1: ff 27.7090, gen 27.7090; hyp4 needs sigma' >= F0/2 = 74.8708 (ff), F0/256 (gen)
+H3: N=4000037 |A1|=424 |A2|=342 |U|=766 |Y|=5 alpha=9.575e-04
+    F(0)=133.5878 heavy=1.3634 (kappa=1.3634) light=132.2243; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 39135 of |near1| = 39400; largest sigma' with hyp1: ff 19.1068, gen 2.7295; hyp4 needs sigma' >= F0/2 = 66.7939 (ff), F0/256 (gen)
+== Part 2: H3 profile: light / heavy against b^2 K (common interval, A1 != A2) ==
+H3 b=0.005: N=4000037 |A1|=46 |A2|=30 |U|=76 |Y|=5 alpha=9.500e-05
+    F(0)=204.1450 heavy=138.5054 (kappa=138.5054) light=65.6395; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 2425 of |near1| = 14940; largest sigma' with hyp1: ff 138.6408, gen 138.6408; hyp4 needs sigma' >= F0/2 = 102.0725 (ff), F0/256 (gen)
+H3 b=0.01: N=4000037 |A1|=106 |A2|=68 |U|=174 |Y|=5 alpha=2.175e-04
+    F(0)=96.6881 heavy=26.4238 (kappa=26.4238) light=70.2643; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 27185 of |near1| = 47835; largest sigma' with hyp1: ff 26.4496, gen 26.4496; hyp4 needs sigma' >= F0/2 = 48.3441 (ff), F0/256 (gen)
+H3 b=0.02: N=4000037 |A1|=174 |A2|=169 |U|=343 |Y|=5 alpha=4.287e-04
+    F(0)=76.5153 heavy=6.8000 (kappa=6.8000) light=69.7153; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 61040 of |near1| = 66695; largest sigma' with hyp1: ff 6.8066, gen 6.8066; hyp4 needs sigma' >= F0/2 = 38.2576 (ff), F0/256 (gen)
+H3 b=0.05: N=4000037 |A1|=380 |A2|=388 |U|=768 |Y|=5 alpha=9.600e-04
+    F(0)=68.0691 heavy=1.3563 (kappa=1.3563) light=66.7127; |E|=5 (|Y|=5), energy(E)=45 vs Sidon value 45
+    near-shift overlap: |near1 & near2| = 77190 of |near1| = 77740; largest sigma' with hyp1: ff 9.5037, gen 1.3577; hyp4 needs sigma' >= F0/2 = 34.0345 (ff), F0/256 (gen)
+== Part 3: H2 at true constants (closed forms; light = 0 exactly in generic position) ==
+   |U|=2^16 |Y|=2^4 kappa=16 [ff]: L=14.6, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.082, cost of X0={0} = log N = 27.7, cost/L^3 = 0.0090, cost/(C1 L^2 + 2L) = 0.597, cost/(4L) = 0.476
+   |U|=2^16 |Y|=2^4 kappa=16 [gen]: L=14.6, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.082, cost of X0={0} = log N = 27.7, cost/L^3 = 0.0090, cost/(C1 L^2 + 2L) = 0.597, cost/(4L) = 0.476
+   |U|=2^20 |Y|=2^10 kappa=16 [ff]: L=17.3, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.081, cost of X0={0} = log N = 37.4, cost/L^3 = 0.0072, cost/(C1 L^2 + 2L) = 0.635, cost/(4L) = 0.540
+   |U|=2^20 |Y|=2^10 kappa=16 [gen]: L=17.3, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.081, cost of X0={0} = log N = 37.4, cost/L^3 = 0.0072, cost/(C1 L^2 + 2L) = 0.635, cost/(4L) = 0.540
+   |U|=2^30 |Y|=2^40 kappa=64 [ff]: L=25.6, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.081, cost of X0={0} = log N = 73.5, cost/L^3 = 0.0044, cost/(C1 L^2 + 2L) = 0.702, cost/(4L) = 0.716
+   |U|=2^30 |Y|=2^40 kappa=64 [gen]: L=25.6, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.081, cost of X0={0} = log N = 73.5, cost/L^3 = 0.0044, cost/(C1 L^2 + 2L) = 0.702, cost/(4L) = 0.716
+   |U|=2^40 |Y|=2^60 kappa=1024 [ff]: L=35.4, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.062, cost of X0={0} = log N = 104.0, cost/L^3 = 0.0024, cost/(C1 L^2 + 2L) = 0.704, cost/(4L) = 0.735
+   |U|=2^40 |Y|=2^60 kappa=1024 [gen]: L=35.4, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.062, cost of X0={0} = log N = 104.0, cost/L^3 = 0.0024, cost/(C1 L^2 + 2L) = 0.704, cost/(4L) = 0.735
+   |U|=2^60 |Y|=2^120 kappa=1.04858e+06 [ff]: L=56.1, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.044, cost of X0={0} = log N = 180.2, cost/L^3 = 0.0010, cost/(C1 L^2 + 2L) = 0.716, cost/(4L) = 0.802
+   |U|=2^60 |Y|=2^120 kappa=1.04858e+06 [gen]: L=56.1, Case B=True, Y Sidon possible (|Y| <= kappa|U|^2): True, C1 needed=0.044, cost of X0={0} = log N = 180.2, cost/L^3 = 0.0010, cost/(C1 L^2 + 2L) = 0.716, cost/(4L) = 0.802
