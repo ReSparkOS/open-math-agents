@@ -58,6 +58,11 @@ def check_strip():
     assert l<X[0] and X[1]<r
     for x in X:
         assert m*x+b<line(x)-width-F(1,2) and line(x)+width-F(1,2)<M*x+B
+    l,r,m,b,M,B=outer[2]
+    assert l<X[0]+F(1,2) and X[1]+F(1,2)<r
+    for x in X:
+        xx=x+F(1,2)
+        assert m*xx+b<line(x)-width and line(x)+width<M*xx+B
     area=2*half*(right-left)
     print('strip area',area,'mixed chord floor',collar**2,'conditional area floor',
           F(29894431539,10**11)+area)

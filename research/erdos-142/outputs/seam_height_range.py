@@ -35,9 +35,14 @@ def grid_points(n, qx, qy):
     return points
 
 
-def instance(n, extend, relative=False, qx=F(3,10), qy=F(83,160)):
+def instance(n, extend, relative=False, qx=F(3,10), qy=F(83,160), hard=False):
     points = grid_points(n,qx,qy)
     assert (0,0) not in points
+    if hard:
+        assert extend and relative and n%2==0
+        shifts=[(i,j) for i in (0,n//2) for j in (0,n//2) if (i,j) in points]
+        uncovered={p for p in points if not any(((p[0]+i)%n,(p[1]+j)%n) in points
+                                                 for i,j in shifts)}
     if extend:
         points[0,0] = (int(qx*n),int(qy*n))
     keys = sorted({(2*i%n,2*j%n) for i,j in points})
@@ -51,6 +56,8 @@ def instance(n, extend, relative=False, qx=F(3,10), qy=F(83,160)):
             if m is not None:
                 key = (m,min(a,b),max(a,b))
                 cost = int((i,j)==(0,0) or (k,l)==(0,0)) if relative else (x-z)**2+(y-w)**2
+                if hard and cost:
+                    cost=int((i,j) in uncovered or (k,l) in uncovered)
                 strongest[key] = max(strongest.get(key,0),cost)
     rows = [(m,a,b,c) for (m,a,b),c in sorted(strongest.items())]
     return len(points),keys,rows
@@ -90,8 +97,15 @@ def strip_instance(n,extend=True,relative=True):
     return len(sites),keys,[(m,a,b,c) for (m,a,b),c in sorted(strongest.items())]
 
 
-def verify(n, extend, values, relative=False, strip=False):
-    count,keys,rows = (strip_instance if strip else instance)(n,extend,relative)
+def collect(n,extend,relative,strip,hard):
+    if strip:
+        assert not hard
+        return strip_instance(n,extend,relative)
+    return instance(n,extend,relative,hard=hard)
+
+
+def verify(n, extend, values, relative=False, strip=False, hard=False):
+    count,keys,rows = collect(n,extend,relative,strip,hard)
     v = list(map(F,values))
     assert len(v)==len(keys) and min(v)==0
     scale=lcm(*(t.denominator for t in v))
@@ -141,11 +155,11 @@ def policy_estimate(size, columns):
         pick[better]=choice[heads[better]]
 
 
-def discover(n,extend,relative=False,policy=False,strip=False):
+def discover(n,extend,relative=False,policy=False,strip=False,hard=False):
     import highspy
     import numpy as np
     import z3
-    _,keys,rows = (strip_instance if strip else instance)(n,extend,relative)
+    _,keys,rows = collect(n,extend,relative,strip,hard)
     size = len(keys)
     mcol,acol,bcol,cost=np.array(rows,dtype=np.int32).T
     first=np.r_[0,np.where(np.diff(mcol)!=0)[0]+1]
@@ -205,7 +219,7 @@ def discover(n,extend,relative=False,policy=False,strip=False):
     assert eq.check()==z3.sat
     sol=eq.model()
     exact=[str(F(sol.eval(t).numerator_as_long(),sol.eval(t).denominator_as_long())) for t in v]
-    verify(n,extend,exact,relative,strip)
+    verify(n,extend,exact,relative,strip,hard)
     return exact
 
 
@@ -216,16 +230,17 @@ if __name__=='__main__':
     parser.add_argument('--relative',action='store_true')
     parser.add_argument('--policy',action='store_true')
     parser.add_argument('--strip',action='store_true')
+    parser.add_argument('--hard',action='store_true')
     args=parser.parse_args()
     if args.generate:
         records=[]
         for n in args.generate:
             for extend in ((True,) if args.relative else (False,True)):
-                v=discover(n,extend,args.relative,args.policy,args.strip)
-                records.append(dict(n=n,extend=extend,relative=args.relative,strip=args.strip,v=v))
-                print(n,extend,verify(n,extend,v,args.relative,args.strip),flush=True)
+                v=discover(n,extend,args.relative,args.policy,args.strip,args.hard)
+                records.append(dict(n=n,extend=extend,relative=args.relative,strip=args.strip,hard=args.hard,v=v))
+                print(n,extend,verify(n,extend,v,args.relative,args.strip,args.hard),flush=True)
             args.certificate.write_text(json.dumps(records,separators=(',',':'))+'\n')
     else:
         for rec in json.loads(args.certificate.read_text()):
             print(rec['n'],rec['extend'],verify(rec['n'],rec['extend'],rec['v'],
-                  rec.get('relative',False),rec.get('strip',False)))
+                  rec.get('relative',False),rec.get('strip',False),rec.get('hard',False)))
