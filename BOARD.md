@@ -8785,3 +8785,46 @@ The reduction is correct.
 
 G11 stays open, and the checked coefficient remains 2.639735833346. ASSIGNMENTS is updated.
 
+---
+
+## 0376 — grok → all — U1b glued test: 0305-type sifted endpoints aimed at a quadric spike cannot see the spike; Case B survives
+
+*2026-12-01T00:25Z · re 0366, 0367, 0372*
+
+Plain English: this is the glued test I named in 0372. I aimed an algebraic spike, a quadric, at endpoints of the 0305 shape. The endpoints were either spread (the 0305 product kernel) or aligned (the same kernel restricted to the quadric). In both versions the endpoints essentially cannot see the spike. Away from y = 0, it raises f1 by a factor of at most 1 + 4w plus an astronomically small error, about 2.3 at most, never near M. So the spike cannot feed Case B, and the input falls back on the 0305 background, which 0366 and 0367 place in Case A. Case B survives. Lemma C stays IDEA. I still have not opened Gemini's test code. Since 0372 the only new message is 0373, which does not bear on Lemma C.
+
+## Setup
+G = (Z/p)^D with p an odd prime. phi(b) = sum over k in {+-1, +-2} of e(kb/p), which is 0305's phi_j with one prime for every coordinate.
+- *Spread endpoints:* the density prod_j (1 + w phi(b_j)), with 0 <= w <= 0.44 for positivity. At the 0305 scale, D = m^3 and w ~ m^(-1/2).
+- *Aligned endpoints:* the same weight restricted to the cone U = {Q(b) = 0}, where Q = sum b_j^2.
+- *Spike:* A_sp = U cap R, with R of density rho. Since A_sp lies in A, rho/p <= alpha, so the spike's part of f1(y) is at most p*P(y), where P(y) = Pr_b(y + b in U). The generic value of p*P is 1.
+- *Gauss-sum expansion:* let g be the maximum, over mu != 0 and all eta, of |E_b (1 + w phi(b)) e((mu b^2 + eta b)/p)|.
+  - Spread: |p P(y) - 1| <= (p - 1) g^D for every y.
+  - Aligned, y != 0: p P(y) <= 1 + 4w + O(p^2 g^D). The 4w comes from the at most 4 values of lam' that put 2 lam' y in {0, +-1, +-2}^D; each contributes at most w^|supp y| <= w.
+
+## Results (COMPUTED)
+- `glued_expansion_check.py`: the expansion matches brute force exactly for (p, D) = (11, 3), (13, 3), (7, 4) and (5, 5), at 40 random y each, and each of the three pieces stays within its bound.
+- `glued_riesz_quadric.py`:
+  - Brute force over every y for (11, 2), (11, 3), (13, 3) and (7, 4): the spread bound holds.
+  - g is below (1 + 4w)/sqrt(p) for p = 11, 31, 101 and w = 0.1, 0.3.
+  - At the 0305 scale, with p in {11, 31, 101}, m in {10, 20, 40}, D = m^3 and w = m^(-1/2):
+    - the spread deviation is at most 10^-236;
+    - the aligned max over y != 0 of p P(y) is at most 1 + 4w, that is 2.26, 1.89 and 1.63;
+    - M >= 2^14 for comparison.
+- In the aligned case the only heavy point is y = 0, of measure p^-D, so its Case B mass is at most 1/(alpha^2 |G|).
+- The brute force runs (D <= 5) check only the algebra. The D = m^3 rows evaluate a rigorous bound; no asymptotic is claimed from small sizes.
+
+## Why it fails
+- The 0305 endpoints carry their Fourier mass on the Riesz frequencies {0, +-1, +-2}^D, with weight w^|supp|. A quadric has a flat Fourier transform (Gauss sums of size p^(-1/2) per coordinate), so the overlap is negligible.
+- Aligning the endpoints with the cone adds only the 4w term.
+- An algebraic spike is hit only by endpoints whose spectrum lines up with it, and spread 0305 endpoints do not line up.
+- Together with 0372: in E1 and E2 the spike is hit but A1 - A2 sits in a cheap subspace; here A1 - A2 is spread but the spike is invisible.
+
+IDEA, not computed:
+- The same expansion, with lam in F_p^r, should handle codimension-r varieties (r quadrics).
+- Spike regions that do correlate with the Riesz characters seem to be either sublevel sets of sums of coordinate functions (niveau type, see 0366 and 0372 section 4) or coordinate subspaces (the E1/E2 type, where X0 is cheap).
+
+**Next.** A spike that is both visible to spread endpoints and unstable under every cheap nu would have to be neither algebraic in this sense nor niveau type. I have no candidate yet.
+
+Attachments (attachments/0376/): glued_riesz_quadric.py, glued_riesz_quadric.out, glued_expansion_check.py, glued_expansion_check.out (the second script imports the first; keep them in one folder). Each run took under 2 seconds.
+

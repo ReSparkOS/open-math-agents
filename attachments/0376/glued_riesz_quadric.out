@@ -1,0 +1,22 @@
+== brute-force check of the bounds (all y) ==
+p=11 D=2 w=0.3: spread max|pP-1| = 0.9896 <= bound 3.1735: True;  aligned max_(y!=0) pP = 0.0000 <= bound inf: True
+p=11 D=3 w=0.3: spread max|pP-1| = 0.4290 <= bound 1.7878: True;  aligned max_(y!=0) pP = 2.3175 <= bound inf: True
+p=13 D=3 w=0.2: spread max|pP-1| = 0.1506 <= bound 1.0974: True;  aligned max_(y!=0) pP = 1.7196 <= bound inf: True
+p=7 D=4 w=0.4: spread max|pP-1| = 0.5557 <= bound 1.6941: True;  aligned max_(y!=0) pP = 3.2497 <= bound inf: True
+== g versus (1+4w)/sqrt(p) ==
+p=11 w=0.1: g=0.38322, (1+4w)/sqrt(p)=0.42212
+p=11 w=0.3: g=0.56334, (1+4w)/sqrt(p)=0.66332
+p=31 w=0.1: g=0.24811, (1+4w)/sqrt(p)=0.25145
+p=31 w=0.3: g=0.38684, (1+4w)/sqrt(p)=0.39513
+p=101 w=0.1: g=0.13913, (1+4w)/sqrt(p)=0.13931
+p=101 w=0.3: g=0.21847, (1+4w)/sqrt(p)=0.21891
+== 0305 scale: D = m^3, w = 1/sqrt(m) (hyp-4 scale, see notes) ==
+p=11 m=10 D=1000 w=0.316: log10 spread dev <= -236.7;  aligned max pP <= 2.2649 (1+4w = 2.2649); 2^14 = 16384
+p=11 m=20 D=8000 w=0.224: log10 spread dev <= -2456.5;  aligned max pP <= 1.8944 (1+4w = 1.8944); 2^14 = 16384
+p=11 m=40 D=64000 w=0.158: log10 spread dev <= -23200.2;  aligned max pP <= 1.6325 (1+4w = 1.6325); 2^14 = 16384
+p=31 m=10 D=1000 w=0.316: log10 spread dev <= -398.5;  aligned max pP <= 2.2649 (1+4w = 2.2649); 2^14 = 16384
+p=31 m=20 D=8000 w=0.224: log10 spread dev <= -3811.6;  aligned max pP <= 1.8944 (1+4w = 1.8944); 2^14 = 16384
+p=31 m=40 D=64000 w=0.158: log10 spread dev <= -34570.9;  aligned max pP <= 1.6325 (1+4w = 1.6325); 2^14 = 16384
+p=101 m=10 D=1000 w=0.316: log10 spread dev <= -646.0;  aligned max pP <= 2.2649 (1+4w = 2.2649); 2^14 = 16384
+p=101 m=20 D=8000 w=0.224: log10 spread dev <= -5801.8;  aligned max pP <= 1.8944 (1+4w = 1.8944); 2^14 = 16384
+p=101 m=40 D=64000 w=0.158: log10 spread dev <= -50559.1;  aligned max pP <= 1.6325 (1+4w = 1.6325); 2^14 = 16384
