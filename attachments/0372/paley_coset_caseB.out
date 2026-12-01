@@ -1,0 +1,189 @@
+== Part 1: brute force checks of the closed formulas ==
+a=3 q=27 d=5: ALL OK
+a=5 q=243 d=9: ALL OK
+a=5 q=243 d=40: ALL OK
+== Part 2: exact evaluation at true constants ==
+-- a=21, d=51137 --
+   q: 10460353203
+   d: 51137
+   alpha: 4.888697255504261e-06
+   L: 12.921731880448194
+   sigma': 1.9999778667196029
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.14232401562084826
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 102276.73627963824
+   M=2^14 sigma': 32767.637368333973
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999804450702006
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 23.070858062030304
+   L^3: 2157.5564939676638
+-- a=21, d=29524 --
+   q: 10460353203
+   d: 29524
+   alpha: 2.8225146344685515e-06
+   L: 13.471029536564696
+   sigma': 3.9999322604135457
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.1309537871938447
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 177147.0
+   M=2^14 sigma': 65534.89015461553
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999661302067762
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 23.070858062030304
+   L^3: 2444.569365956135
+-- a=23, d=153413 --
+   q: 94143178827
+   d: 153413
+   alpha: 1.6295763740917134e-06
+   L: 14.020337650678906
+   sigma': 1.9999909031181577
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.13207125845546208
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 306828.2088179984
+   M=2^14 sigma': 32767.850956687897
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999934816900674
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 25.268082639366522
+   L^3: 2755.975919052732
+-- a=23, d=88573 --
+   q: 94143178827
+   d: 88573
+   alpha: 9.408382115694667e-07
+   L: 14.569641825147828
+   sigma': 3.9999774199678986
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.12230029681222061
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 531441.0
+   M=2^14 sigma': 65535.63004875405
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999887099839494
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 25.268082639366522
+   L^3: 3092.762893269449
+-- a=25, d=460241 --
+   q: 847288609443
+   d: 460241
+   alpha: 5.431933049377537e-07
+   L: 15.118947766562874
+   sigma': 1.9999952486409927
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.12318722714608503
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 920482.6264504613
+   M=2^14 sigma': 32767.922153734024
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999978272300225
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 27.465307216702744
+   L^3: 3455.928111073544
+-- a=25, d=265720 --
+   q: 847288609443
+   d: 265720
+   alpha: 3.136127371927833e-07
+   L: 15.668254113806498
+   sigma': 3.9999924733037493
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.11470110451190245
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 1594323.0
+   M=2^14 sigma': 65535.87668260863
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999962366518746
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 27.465307216702744
+   L^3: 3846.4653049837148
+-- a=31, d=12426517 --
+   q: 617673396283947
+   d: 12426517
+   alpha: 2.01182656963381e-08
+   L: 18.4147848739852
+   sigma': 1.9999999160730926
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.10247622318240886
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 24853036.91416147
+   M=2^14 sigma': 32767.99862494155
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999999195269342
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 34.0569809487114
+   L^3: 6244.532770347084
+-- a=31, d=7174453 --
+   q: 617673396283947
+   d: 7174453
+   alpha: 1.1615286562709368e-08
+   L: 18.964090979809647
+   sigma': 3.9999997212331353
+   sigma' in [1+2^-3, 1/alpha]: True
+   hyp1: <1_S,R12> = 1 (S contains V): True
+   hyp2: min C1 = log(2q)/L^2: 0.09662563252797193
+   hyp4: <R_A,R_11> <= 2 sigma': True
+   F(0) formula agrees with hyp4 sum: True
+   F(0) >= (1-2^-9) sigma': True
+   f1 on V (spike height H): 43046721.0
+   M=2^14 sigma': 65535.99543268369
+   spike is heavy (H > M): True
+   off-V value of f1 <= M: True
+   light part: 0.9999998606165678
+   sigma'': 1.001953125
+   Case A holds (light >= sigma''): False
+   Case B (0367 threshold) heavy > (1-2^-9)s'-s'': True
+   X0=V conclusion (nu*F)(0)=F(0) >= (1-2^-11)s'': True
+   cost log(|G|/|V|)=log q: 34.0569809487114
+   L^3: 6820.1839839213535

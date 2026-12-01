@@ -1,0 +1,121 @@
+== Part 1: brute force (formulas) ==
+b=2 m=2 d=2: ALL OK
+b=2 m=3 d=4: ALL OK
+b=3 m=2 d=2: ALL OK
+b=3 m=5 d=7: ALL OK
+== Part 2: true constants ==
+-- b=11 m=2 d=2 --
+   q : 177147
+   m : 2
+   d : 2
+   alpha : 6.373307067748625e-11
+   L : 24.169464705716944
+   sigma' : 1.4999830651511865
+   sigma' in [1+2^-3,1/alpha] : True
+   hyp1 (S has all of V except t1=0 part; mass) : 0.9999943549707305
+   hyp1 >= 1-2^-7 : True
+   hyp2 min C1 : 0.04256109425441896
+   hyp4 <= 2 sigma' : True
+   F(0)>=(1-2^-9)sigma' : True
+   H = f1 on V : 177146.00001128996
+   M : 24575.72253943704
+   H > M : True
+   f1 off V <= M : True
+   log H / log(1/alpha) : 0.5147625694454787
+   Case A holds : False
+   Case B (0367 threshold) : True
+   X0=V gives (nu*F)(0)=F(0) >= (1-2^-11)s'' : True
+   cost log Q : 24.169470350698415
+   L^3 : 14118.907594841676
+-- b=13 m=2 d=2 --
+   q : 1594323
+   m : 2
+   d : 2
+   alpha : 7.868240849537463e-13
+   L : 28.56391887814597
+   sigma' : 1.4999981183265274
+   sigma' in [1+2^-3,1/alpha] : True
+   hyp1 (S has all of V except t1=0 part; mass) : 0.9999993727745257
+   hyp1 >= 1-2^-7 : True
+   hyp2 min C1 : 0.03585875439026955
+   hyp4 <= 2 sigma' : True
+   F(0)>=(1-2^-9)sigma' : True
+   H = f1 on V : 1594322.0000012545
+   M : 24575.969170661825
+   H > M : True
+   f1 off V <= M : True
+   log H / log(1/alpha) : 0.5124350082741895
+   Case A holds : False
+   Case B (0367 threshold) : True
+   X0=V gives (nu*F)(0)=F(0) >= (1-2^-11)s'' : True
+   cost log Q : 28.56391950537085
+   L^3 : 23305.228908235713
+-- b=13 m=50 d=50 --
+   q : 1594323
+   m : 50
+   d : 50
+   alpha : 1.967060212384366e-11
+   L : 25.345043053277767
+   sigma' : 1.9799975161910162
+   sigma' in [1+2^-3,1/alpha] : True
+   hyp1 (S has all of V except t1=0 part; mass) : 0.9999993727745257
+   hyp1 >= 1-2^-7 : True
+   hyp2 min C1 : 0.0455454203895614
+   hyp4 <= 2 sigma' : True
+   F(0)>=(1-2^-9)sigma' : True
+   H = f1 on V : 1594322.0000012545
+   M : 32440.27930527361
+   H > M : True
+   f1 off V <= M : True
+   log H / log(1/alpha) : 0.5793452641208964
+   Case A holds : False
+   Case B (0367 threshold) : True
+   X0=V gives (nu*F)(0)=F(0) >= (1-2^-11)s'' : True
+   cost log Q : 28.56391950537085
+   L^3 : 16280.925907042123
+-- b=17 m=2 d=2 --
+   q : 129140163
+   m : 2
+   d : 2
+   alpha : 1.1992434042539905e-16
+   L : 37.352817806972205
+   sigma' : 1.4999999767694274
+   sigma' in [1+2^-3,1/alpha] : True
+   hyp1 (S has all of V except t1=0 part; mass) : 0.9999999922564756
+   hyp1 >= 1-2^-7 : True
+   hyp2 min C1 : 0.02726853869319109
+   hyp4 <= 2 sigma' : True
+   F(0)>=(1-2^-9)sigma' : True
+   H = f1 on V : 129140162.00000001
+   M : 24575.9996193903
+   H > M : True
+   f1 off V <= M : True
+   log H / log(1/alpha) : 0.5094538106995025
+   Case A holds : False
+   Case B (0367 threshold) : True
+   X0=V gives (nu*F)(0)=F(0) >= (1-2^-11)s'' : True
+   cost log Q : 37.35281781471573
+   L^3 : 52115.88397708407
+-- b=17 m=1000 d=1000 --
+   q : 129140163
+   m : 1000
+   d : 1000
+   alpha : 5.996217021269952e-14
+   L : 31.138209708550015
+   sigma' : 1.9989999690413902
+   sigma' in [1+2^-3,1/alpha] : True
+   hyp1 (S has all of V except t1=0 part; mass) : 0.9999999922564756
+   hyp1 >= 1-2^-7 : True
+   hyp2 min C1 : 0.0392393067159772
+   hyp4 <= 2 sigma' : True
+   F(0)>=(1-2^-9)sigma' : True
+   H = f1 on V : 129140162.00000001
+   M : 32751.615492774137
+   H > M : True
+   f1 off V <= M : True
+   log H / log(1/alpha) : 0.6134462322895194
+   Case A holds : False
+   Case B (0367 threshold) : True
+   X0=V gives (nu*F)(0)=F(0) >= (1-2^-11)s'' : True
+   cost log Q : 37.35281781471573
+   L^3 : 30191.237708709963

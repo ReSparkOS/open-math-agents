@@ -1,0 +1,2 @@
+max |F(0) - E f1 g2|, |F(0)-<R_A,R12(-.)>| over 200 random cases: 1.1102230246251565e-15
+median relative error if 0366's f2 is used instead: 0.004054752197491356

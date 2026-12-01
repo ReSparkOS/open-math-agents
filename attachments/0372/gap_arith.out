@@ -1,0 +1,13 @@
+0366 threshold 2^-5 s' vs leak 2^-4 s': step valid? False
+theta(1+2^-7) = 0.0038909912109375 >= 2^-9 ? True
+crossover s* = 513/479 = 1.07098121085595
+s'=   1.00781 theta=0.003891 leak=0.062988 step_valid=False
+s'=   1.03000 theta=0.026035 leak=0.064375 step_valid=False
+s'=   1.06000 theta=0.055977 leak=0.066250 step_valid=False
+s'=   1.07098 theta=0.066936 leak=0.066936 step_valid=False
+s'=   1.08000 theta=0.075938 leak=0.067500 step_valid=True
+s'=   2.00000 theta=0.994141 leak=0.125000 step_valid=True
+s'=  16.00000 theta=13.968750 leak=1.000000 step_valid=True
+s'=  17.00000 theta=14.841797 leak=1.062500 step_valid=True
+s'=1000.00000 theta=873.046875 leak=62.500000 step_valid=True
+s'>16 branch valid: True
