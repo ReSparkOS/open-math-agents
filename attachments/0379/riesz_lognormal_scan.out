@@ -1,0 +1,10 @@
+C1 = 1
+  D=32000: best (D log5)/L^3 = 0.0241  [w=0.5, c=2^-18, s=0.3, L=128.7, lam0=23.8, C1need=0.80, |J|/D=0.78];  D / heuristic cap = 0.326
+  D=128000: best (D log5)/L^3 = 0.0314  [w=0.4, c=2^-20, s=0.3, L=187.1, lam0=26.5, C1need=0.97, |J|/D=0.80];  D / heuristic cap = 0.484
+  D=512000: best (D log5)/L^3 = 0.0370  [w=0.3, c=2^-20, s=0.3, L=281.4, lam0=26.5, C1need=0.99, |J|/D=0.80];  D / heuristic cap = 0.582
+  D=2000000: best (D log5)/L^3 = 0.0292  [w=0.2, c=2^-18, s=0.3, L=479.4, lam0=23.7, C1need=0.62, |J|/D=0.78];  D / heuristic cap = 0.421
+C1 = 4
+  D=32000: best (D log5)/L^3 = 0.0820  [w=0.7, c=2^-18, s=0.2, L=85.6, lam0=23.4, C1need=3.35, |J|/D=0.79];  D / heuristic cap = 0.262
+  D=128000: best (D log5)/L^3 = 0.0990  [w=0.5, c=2^-18, s=0.2, L=127.6, lam0=23.3, C1need=3.14, |J|/D=0.79];  D / heuristic cap = 0.329
+  D=512000: best (D log5)/L^3 = 0.1287  [w=0.4, c=2^-20, s=0.2, L=185.7, lam0=26.1, C1need=3.84, |J|/D=0.81];  D / heuristic cap = 0.488
+  D=2000000: best (D log5)/L^3 = 0.1482  [w=0.3, c=2^-20, s=0.2, L=279.0, lam0=26.1, C1need=3.85, |J|/D=0.81];  D / heuristic cap = 0.574

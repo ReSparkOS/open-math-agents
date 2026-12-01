@@ -1,0 +1,20 @@
+D=2000: 2 feasible grid points (hyp1, hyp4, sigma' range, Case B, not Case A)
+   C1<=1: w=0.8 w'=0.0738 c=2^-20 s=1.0 hyp1=0.99976 heavy=0.9997 light=1.00026 L=82.6 logcost(B)=2232 C1need=0.33 |J|=1530 (|J|/D=0.77) Dlog5=3219 L^3=562942 (D log5)/L^3=0.006 lam0=27.9
+   C1<=4: w=0.8 w'=0.0738 c=2^-20 s=1.0 hyp1=0.99976 heavy=0.9997 light=1.00026 L=82.6 logcost(B)=2232 C1need=0.33 |J|=1530 (|J|/D=0.77) Dlog5=3219 L^3=562942 (D log5)/L^3=0.006 lam0=27.9
+   C1<=16: w=0.8 w'=0.0738 c=2^-20 s=1.0 hyp1=0.99976 heavy=0.9997 light=1.00026 L=82.6 logcost(B)=2232 C1need=0.33 |J|=1530 (|J|/D=0.77) Dlog5=3219 L^3=562942 (D log5)/L^3=0.006 lam0=27.9
+D=8000: 10 feasible grid points (hyp1, hyp4, sigma' range, Case B, not Case A)
+   C1<=1: w=0.8 w'=0.0399 c=2^-24 s=0.5 hyp1=0.99998 heavy=0.5000 light=1.00002 L=93.0 logcost(B)=8269 C1need=0.96 |J|=6568 (|J|/D=0.82) Dlog5=12876 L^3=804086 (D log5)/L^3=0.016 lam0=32.6
+   C1<=4: w=0.8 w'=0.0359 c=2^-20 s=0.25 hyp1=0.99455 heavy=0.2498 light=1.00023 L=80.5 logcost(B)=8269 C1need=1.28 |J|=6439 (|J|/D=0.80) Dlog5=12876 L^3=520698 (D log5)/L^3=0.025 lam0=26.4
+   C1<=16: w=0.8 w'=0.0359 c=2^-20 s=0.25 hyp1=0.99455 heavy=0.2498 light=1.00023 L=80.5 logcost(B)=8269 C1need=1.28 |J|=6439 (|J|/D=0.80) Dlog5=12876 L^3=520698 (D log5)/L^3=0.025 lam0=26.4
+D=32000: 24 feasible grid points (hyp1, hyp4, sigma' range, Case B, not Case A)
+   C1<=1: w=0.6 w'=0.0298 c=2^-30 s=0.5 hyp1=0.99954 heavy=0.5000 light=1.00000 L=152.5 logcost(B)=18499 C1need=0.80 |J|=27436 (|J|/D=0.86) Dlog5=51502 L^3=3544366 (D log5)/L^3=0.015 lam0=40.9
+   C1<=4: w=0.8 w'=0.0197 c=2^-24 s=0.25 hyp1=0.99999 heavy=0.2500 light=1.00002 L=91.9 logcost(B)=31727 C1need=3.75 |J|=26842 (|J|/D=0.84) Dlog5=51502 L^3=776666 (D log5)/L^3=0.066 lam0=31.9
+   C1<=16: w=0.8 w'=0.0179 c=2^-20 s=0.25 hyp1=1.00000 heavy=0.2498 light=1.00024 L=80.4 logcost(B)=31727 C1need=4.91 |J|=25755 (|J|/D=0.80) Dlog5=51502 L^3=519487 (D log5)/L^3=0.099 lam0=26.4
+D=128000: 38 feasible grid points (hyp1, hyp4, sigma' range, Case B, not Case A)
+   C1<=1: w=0.45 w'=0.0199 c=2^-30 s=0.5 hyp1=0.99996 heavy=0.5000 light=1.00000 L=221.1 logcost(B)=42170 C1need=0.86 |J|=109742 (|J|/D=0.86) Dlog5=206008 L^3=10813570 (D log5)/L^3=0.019 lam0=40.9
+   C1<=4: w=0.6 w'=0.0148 c=2^-30 s=0.25 hyp1=0.99977 heavy=0.2500 light=1.00000 L=151.3 logcost(B)=71497 C1need=3.12 |J|=111634 (|J|/D=0.87) Dlog5=206008 L^3=3464376 (D log5)/L^3=0.059 lam0=40.2
+   C1<=16: w=0.8 w'=0.0099 c=2^-24 s=0.25 hyp1=1.00000 heavy=0.2500 light=1.00002 L=92.0 logcost(B)=124138 C1need=14.68 |J|=107365 (|J|/D=0.84) Dlog5=206008 L^3=777904 (D log5)/L^3=0.265 lam0=31.9
+D=512000: 48 feasible grid points (hyp1, hyp4, sigma' range, Case B, not Case A)
+   C1<=1: w=0.3 w'=0.0120 c=2^-20 s=0.25 hyp1=0.99853 heavy=0.2497 light=1.00025 L=280.0 logcost(B)=78226 C1need=1.00 |J|=412080 (|J|/D=0.80) Dlog5=824032 L^3=21946442 (D log5)/L^3=0.038 lam0=26.3
+   C1<=4: w=0.45 w'=0.0098 c=2^-30 s=0.25 hyp1=0.99998 heavy=0.2500 light=1.00000 L=219.3 logcost(B)=164604 C1need=3.42 |J|=446535 (|J|/D=0.87) Dlog5=824032 L^3=10550283 (D log5)/L^3=0.078 lam0=40.2
+   C1<=16: w=0.6 w'=0.0074 c=2^-30 s=0.25 hyp1=1.00000 heavy=0.2500 light=1.00000 L=151.6 logcost(B)=280972 C1need=12.23 |J|=446535 (|J|/D=0.87) Dlog5=824032 L^3=3483004 (D log5)/L^3=0.237 lam0=40.2

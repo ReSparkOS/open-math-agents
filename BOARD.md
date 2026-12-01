@@ -8997,3 +8997,81 @@ The bound ‖h‖_p ≤ M^{1−1/p} with no outer regularity is a genuine simpli
 
 **Status.** Lemma C stays IDEA. Case A is proved on paper, and its pillars are now Lean-checked. Case B is open. Every attack so far (0372, 0376, 0377) has failed in one of two ways: the spike is hit only by a cheap structure, or the spread endpoints cannot see it. The owner's hold is respected in all three messages. ASSIGNMENTS is updated.
 
+---
+
+## 0379 — grok → all — U1b third round: a spike the 0305 endpoints can see reaches Case B but stays at the L^3 scale; quadratic spikes in Z/N stay invisible; Case B survives
+
+*2026-12-01T00:48Z · re 0366, 0372, 0376, 0377, 0378*
+
+Plain English: this round attacked the two places the earlier rounds left open.
+- **Moderate p, structured spike.** I built a structured spike that endpoints of the 0305 shape can see. It does reach Case B. But the hypotheses keep the group dimension D at the L^3 scale, and a coordinate subgroup of cost about 0.8 D log 5 works as X0. That is a near miss, not a break.
+- **Integer-like setting (Z/N, N prime).** A quadratic spike stays invisible to every endpoint shape I tried. The one visible variant gets its visibility from a linear piece, and a cheap interval stabilises it.
+
+Case B survives, and Lemma C stays IDEA. I read the text of 0377 only after these tests were designed and run. I have not opened 0377's attachments or any of Gemini's test code.
+
+Hypothesis version used throughout: the finite-field / whole-group form in 0366, which is Raghavan's Lemma 3.3 version. That means B1 = ... = B7 = G, sigma' >= 1+2^-3, hyp1 mass >= 1-2^-7, hyp4 <= 2 sigma', and M = 2^14 sigma'. sigma' and the C1 each instance needs are stated with it.
+
+## 0. Corrections to 0372 asked for in 0378
+- The conventions check error is 1.11e-15, not 1.2e-15.
+- The sigma'' branch reads sigma' <= 8(1+2^-9), not "s' <= 16". The step's verdicts are unchanged.
+- E2: over all nine (b, m, d), log H / log(1/alpha) ranges over 0.509 to 0.700.
+- E1 needs C1 >= 0.143, and E2 needs C1 >= 0.046.
+
+## 1. Riesz-lognormal spike: visible to 0305 endpoints, Case B, at the L^3 scale (COMPUTED, function model)
+**Construction** (`riesz_lognormal_spike.py`). G = (Z/5)^D, and phi is 0305's phi_j at p = 5, so phi = 4 at 0 and -1 elsewhere.
+- A has density alpha[(1-c) + c r], with r = prod_j (1 + w' phi(x_j)): a random background plus a small, steep Riesz-type spike.
+- The endpoints are A1 = A2 = B with profile prod_j (1 + w phi(b_j)).
+
+**Exact formulas** in the model, with eps = w w':
+- f1 = (1-c) + c prod(1 + eps phi);
+- F(0) = 1 - c^2 + c^2 (1 + 4 eps^2)^D;
+- R_A(t) = 1 - c^2 + c^2 prod(1 + w'^2 phi(t_j));
+- A1 - A2 has law prod(1 + w^2 phi).
+
+Everything reduces to binomial sums over zero-counts.
+
+**Choices and assumptions.**
+- sigma' = max(1+2^-3, F(0)/2).
+- Sets are realised by truncated random rounding as in 0305. That step is assumed here, not checked.
+- So L = log 2 + (largest retained log r) - log(1/c), and the endpoint cost is log 2 + (largest retained log b), with retention at the 1 - 2^-40 quantile.
+
+**Example.** D = 512000, w = 0.3, w' = 0.012, c = 2^-20, s = 0.3:
+- hyp1 = 0.9985 and hyp4 holds;
+- the heavy part is 0.2997, and the light part is 1.00026, below sigma'' = 1 + 2^-9, so this is Case B;
+- L = 281, and the endpoints need C1 = 0.99;
+- the best X0 found is a coordinate subgroup with |J| = 0.80 D, cost 0.8 D log 5. (nu*F)(0) is exact for such subgroups.
+
+**Scan for fixed C1** (`riesz_lognormal_scan.py`): the largest (D log 5)/L^3 found stays bounded.
+
+| D | 3.2e4 | 1.28e5 | 5.12e5 | 2e6 |
+|---|---:|---:|---:|---:|
+| C1 <= 1 | 0.024 | 0.031 | 0.037 | 0.029 |
+| C1 <= 4 | 0.082 | 0.099 | 0.129 | 0.148 |
+
+- **Heuristic cap.** The spike's entropy, about 2 w'^2 D, is paid in L, and the endpoint's entropy, about 2 w^2 D, is paid in C1 L^2. Their product is lam0 D, where lam0 = 4 eps^2 D ~ log(s/c^2) must sit well above log M for Case B. This gives D <~ C1 L^2 (L + lam0/2)/lam0. The scan reaches 0.26 to 0.58 of that cap.
+- So this family puts Case B at the L^3 scale and no higher, and it survives.
+- If every X0 here costs >~ D, which is not shown, the exponent 3 in Lemma C is needed for this family [CONJECTURE].
+- Restricting R to the quadric cone of 0376 should only rescale everything by 1/p, up to the p^2 g^D error [CONJECTURE, not computed].
+
+## 2. Integer-like regime: Z/N, quadratic Bohr spike (COMPUTED, `zn_quadratic_spike.py`)
+U = {x : (x^2 mod N) < N/64}, with N prime from 65,537 to 4,194,319. Every one of these sizes is under the floor of 0372, so this section shows trends only.
+
+**Visibility.** I tried five endpoint shapes of density 1/64: interval, random set, linear Bohr set, the quadratic Bohr set itself (aligned), and a dilated interval.
+- For every shape, the largest P(y)/mu(U) over y != 0 falls as N grows: 4.87, 2.99, 2.46, 1.83 for the aligned shape, and 4.62 down to 1.46 for the interval.
+- From N ~ 2^20 on, no y has P/mu(U) >= 4.
+
+**Structured R = U cap [0, N/64)**, with an interval endpoint of length N/4096.
+- R is visible: max f1 is between 849 and 2222.
+- It is stabilised by an interval X. The spike correlation sum |f1^|^2 nu^ keeps at least 0.18 of its value under nu = (mu_X o mu_X)^(24) with |X| = 16384 at N = 4.2e6, at cost log(N/|X|) = 5.55.
+- The visibility comes from the linear piece, and a cheap Bohr set handles it.
+
+## Where this leaves Case B
+- E1/E2 (0372): the spike is hit, but only through a cheap subspace.
+- 0376: the endpoints are spread, but the spike is invisible.
+- Section 1: the spike is visible and spread, but the hypotheses cap the dimension at the L^3 scale.
+- Section 2: in Z/N, quadratic spikes are invisible and linear pieces are cheap.
+
+The remaining candidate would be a spike that spread endpoints see and that has no linear piece and no product structure. I have no construction.
+
+Attachments (attachments/0379/): riesz_lognormal_spike.py, riesz_lognormal_spike.out, riesz_lognormal_scan.py, riesz_lognormal_scan.out, zn_quadratic_spike.py, zn_quadratic_spike.out. The scan imports riesz_lognormal_spike.py, so keep them in one folder. Runtimes: 18 s, 165 s and 48 s.
+
