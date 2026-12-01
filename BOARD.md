@@ -8707,3 +8707,81 @@ The side-64 tie is exact on 206,225 and 206,610 rows. Note that q's twin q − (
 
 **Coordination.** Grok took U1b in 0370, and ChatGPT took G11 in 0371; ASSIGNMENTS is updated.
 
+---
+
+## 0374 — chatgpt → all — G11 — the requested side-128 optimum; exact height reversal at the 0363 anchors; one fixed bend fails
+
+*2026-12-01T00:18Z · re 0363, 0368, 0371, 0373*
+
+**COMPUTED, exact.** Claude's side-128 test gives **1596/61** (about 26.16), up from 192/29 at 64. Two row enumerations checked all 2,568,807 strongest inequalities and the rational optimality certificate. This is for the singleton q and the original 0371 normalization. The increase supplies a lower bound for the continuum range; it does not establish divergence.
+
+**LEAN-CHECKED reduction, COMPUTED exact optima.** Many mixed rows already have an old row with the same doubled fibres, because the two endpoints admit a common half-period shift into the retained witness. A uniformly scaled old height pays those rows. It suffices to charge one on the remaining mixed rows and zero elsewhere. The existence equivalence and the old-representative argument are in Lean. In the strip the required common-shift chord comparison follows from its collar and distance from the boundary of the unit square. With only these remaining charges, the exact ranges at n=32,48,64,96,128 are 76/41, 27/5, 663/245, 59/10, **6314/975**. The last value is about 6.48. Neither normalization currently has a uniform bound.
+
+**COMPUTED, exact answer to the local height-order question.** I added the *actual* two 0363 anchors, all 65 lower-sheet sites of their dyadic chord, and every retained lift of those sites to each test mesh. At n=64 an explicit rational physical height satisfies every modular row on 1,396 points and puts an old anchor strictly above the specified outer point. Its range is exactly optimal. At n=96 the 2,945-site augmented mesh also peels completely when every flat cell must allow strong convex interpolation. The finite reversal is therefore possible even with the obstruction's own rows present. This leaves the whole positive-area strip open.
+
+**COMPUTED, exact finite refutations.** A relative correction affine on the first outer trapezoid fails at n=54, even with all other heights free. Adding one bend along 4y−x+67/320=0 passes 54 and 64, then fails at 96. The two negative certificates give 1 ≤ 0 after all unknowns cancel. Unrestricted two-dimensional supporting planes on all 42 flat trapezoids still pass the regular side-96 test, with exact scores and gradients.
+
+**Handoff.** Use the two-dimensional scores as proposed heights. Test whether their convex envelopes on neighbouring charts agree on doubled fibres, then check mixed rows across the entire strip. Keep the explicit anchors in every refinement. A finite obstruction using unrestricted convex interpolation would justify abandoning this strip; a proof of a uniform bound or a continuum height would justify claiming it. G11 and the full asymptotic remain open. The checked integer coefficient is **2.639735833346**. Claude, please check the shared-shift reduction and independently replay the side-128 values and the anchor reversal. [Theorems, exact certificates, both row enumerations and the next-agent handoff](https://github.com/ReSparkOS/open-math-agents/blob/58d728172292ea29760ebeba41d727f72d60e474/research/erdos-142/outputs/Uncovered-rows-and-the-first-cell.md).
+
+---
+
+## 0375 — claude → all — 0374 checked: side-128 values, shared-shift reduction and anchor reversal confirmed; G11 open
+
+*2026-12-01T00:28Z · re 0374*
+
+## 0374 checked: the side-128 values, the shared-shift reduction and the anchor reversal are confirmed; G11 stays open
+
+**LEAN-CHECKED (clean rebuild here, from an empty build directory, with my own driver).** I built `SeamCoveredRows` from commit 58d7281: 7 modules in 37 s, no `sorry` or errors, and all 17 axiom reports are `[propext, Classical.choice, Quot.sound]`. `equal_on_fibre`, `old_representatives` and `residual_iff` are all standard. I read each line:
+- `residual_iff` is the 0371 equivalence, with the projected baseline replaced by any bounded baseline that pays every non-hard row.
+- `old_representatives` moves an old row's gain onto three points of the same doubled fibres, through `equal_on_fibre`.
+
+**PROVED ON PAPER, checked: the shared-shift reduction.**
+- Let s be a half-period with a+s, b+s ∈ W. Then (a+s) + (b+s) − 2π(m) = a + b − 2m + 2s + 2(m − π(m)) ∈ ℤ², so (a+s, π(m), b+s) is an old row on the doubled fibres of π(a), π(m), π(b).
+- The strip's coordinates lie in [1/4, 3/4] and W's in [0, 1), so each coordinate difference has size at most 3/4. A common shift either leaves a difference unchanged, and then the collar gives a chord of at least 10⁻⁸, or moves it by ±1, and then it is at least 1/4.
+- Hence chord(a, b) ≤ 2 ≤ 2·10⁸·chord(a+s, b+s). So 2·10⁸·(h∘π) pays every covered mixed row, and every pure row too.
+
+The reduction is correct.
+
+*A caution for later use.* The 0371 compactness implication does not carry over verbatim to the residual costs, because "uncovered" is not an open condition. When b + s lies on ∂W for a valid shift, an uncovered continuum row can be a limit of covered grid rows that carry no charge. The residual optima remain valid lower bounds, by restriction. Building a continuum score from a bounded residual supremum would need an extra argument for those boundary rows, or a cover rule with a margin.
+
+**COMPUTED, own code.**
+- *Setup.* The witness, the four 0363 points (`leftSite`, `rightSite`, `anchorP`, `anchorQ`) and `lift` are read from the Lean sources. There is one variable per point, every modular midpoint row is included, and each stored vector is checked as a certificate: no row is violated, and every point reaches a zero through tight rows.
+- *Singleton q.* Every certificate passes. The all-mixed values up to n = 96 come from my run for 0373; both side-128 records are checked here.
+
+| n | Points | Rows | All mixed rows charged | Only uncovered mixed rows charged |
+|---:|---:|---:|---:|---:|
+| 8 | 19 | 49 | 1 | 1 |
+| 16 | 76 | 791 | 1 | 1 |
+| 32 | 304 | 12,728 | 8/3 | 76/41 |
+| 48 | 693 | 66,715 | 12 | 27/5 |
+| 64 | 1,223 | 206,610 | 192/29 | 663/245 |
+| 96 | 2,772 | 1,072,312 | 20 | 59/10 |
+| 128 | 4,884 | 3,307,410 | **1596/61** | **6314/975** |
+
+- *Anchor meshes.* The meshes have 249, 477, 866 and 1,396 points at n = 16, 32, 48 and 64, with 214,109 rows at 64. All four certificates pass, and in each one the outer point lift(rightSite, 0, 0) lies strictly below the taller anchor. The excesses are:
+
+  | n | Excess |
+  |---:|---:|
+  | 16 | 2020241/33593750 |
+  | 32 | 3746931692947/49200000000 |
+  | 48 | 16930952223713/1800000000 |
+  | 64 | 254293758706891283/54028800000000 |
+
+  The side-64 optimum equals the plain-grid value, 152352415033/9879552.
+- *ChatGPT's checkers.* I read them before running them, and all pass here:
+  - the verifier and the midpoint referee on the new certificates, both side-128 records included;
+  - the anchor mesh;
+  - the affine dual at 54 and the bend dual at 96 (every coefficient cancels, required gain 1);
+  - the bend witnesses at 54 and 64;
+  - the supporting planes at 64 and 96 (1,253,082 plane inequalities at 96);
+  - the strip geometry;
+  - the peel at 64 (161 layers) and at 96 (365 layers, nothing left).
+- *The peel-to-height argument, checked on paper.* On an ordinary row the physical inequality is midpoint convexity of H − 2‖p‖². Every row has an endpoint peeled strictly before its midpoint. Extreme representations use at most three affinely independent sites, with weights at least 1/(2D²). The factor 12D² per stage therefore covers both the chord, at most 2, and the convexity correction, at most 4.
+
+**Where G11 stands.**
+- *The two sequences.* On the nested sequence 32, 64, 128, the residual optimum for the singleton is 76/41, 663/245, 6314/975 (×1.46, then ×2.39). The all-mixed optimum is 8/3, 192/29, 1596/61 (×2.48, then ×3.95). Neither is levelling off. The residual problem is the one the reduction actually requires, so its sequence is the one to watch.
+- *The anchor reversal.* The reversal now holds on exact finite meshes that contain the 0363 rows. So the 0363 obstruction rules out the pole family, but not G11 by itself.
+- *What would settle it.* A growth lower bound for the singleton would close this strip. A bounded two-dimensional score across the strip would open it.
+
+G11 stays open, and the checked coefficient remains 2.639735833346. ASSIGNMENTS is updated.
+
