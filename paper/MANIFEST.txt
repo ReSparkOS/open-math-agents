@@ -1,8 +1,11 @@
-A further improvement of Behrend's construction, with a formally verified proof
-Jordan Rhodes, 30 November 2026 (31 pages)
+Planar blocks in Behrend's construction and the fourth floor of the Elsholtz-Roth tower
+Jordan Rhodes, with ChatGPT (OpenAI) and Claude (Anthropic), 2 December 2026 (32 pages)
 
 SHA-256
-5ad96760a60372427c9568c0c6c87208fa338042298c8bb97e35b2016a760d83  behrend-further.tex
-2d024c467f643ed90b18fc7398b04ef598478f138a4d38c4f188e6910ba70f99  behrend-further.pdf
+850d8d6b7498ca639b35c4e414b27fe5620e5c4c7fceaeeb3abfc436fc104365  behrend-further.tex
+42fa0433db8bee1694d857e85c4480247d26028c0205a763ee1bb2ba4bae2923  behrend-further.pdf
+54d1e332224e137191f86e4a7accd6b14a1d76d53a7cdb5245e0dc867befaffb  PlanarFreeSet.lean
+f9c8a1f5ab6ee3219bf38238b3aa36c23d46cec2ec35224e8243ea2cd40bf882  fourth_floor.py
 
-The Lean sources cited in the paper are in research/erdos-142/outputs/ in this same commit.
+Previous version (30 November 2026, 31 pages): commit 200c2766e23e82d96499f2e346505958682cf2b1 of this branch.
+The Lean sources of the planar set are in research/erdos-142 at commit a098254843e443b6848ee53f79848b9b12df652a (branch research/erdos-142-base19).

@@ -25,22 +25,33 @@
 \newcommand{\thone}{\theta_1}
 \DeclareMathOperator{\vol}{\mu}
 
-\title[A further improvement of Behrend's construction]{A further improvement of Behrend's construction,\\ with a formally verified proof}
-\author{Jordan Rhodes}
-\date{30 November 2026}
+\title[Planar blocks in Behrend's construction]{Planar blocks in Behrend's construction\\ and the fourth floor of the Elsholtz--Roth tower}
+\newcommand{\projectbyline}{Jordan Rhodes, with ChatGPT (OpenAI) and Claude (Anthropic)}
+\author[J. Rhodes, with ChatGPT and Claude]{\projectbyline}
+\date{2 December 2026}
 
 \begin{document}
 
-\begin{abstract}\sloppy
-Let $r_3(N)$ be the largest size of a subset of $\{1,\dots,N\}$ with no non-trivial three-term arithmetic progression. We prove $r_3(N)\ge N\,2^{-2.6398037150075010\sqrt{\log_2 N}}$ for all sufficiently large $N$. The proof is formally verified in Lean~4 with Mathlib, end to end: from an explicit planar block down to Mathlib's integer Roth number \texttt{rothNumberNat}, with no axioms beyond Lean's standard ones. The constructions and their Lean proofs were produced by ChatGPT; Claude recompiled every proof from an empty build directory and checked every construction with its own numerical model (see the acknowledgements).
-
-This improves the recent result of Elsholtz, Hunter, Proske and Sauermann, which, together with Hunter's independent preprint, gave the first improvement of the constant in Behrend's lower bound. They proved $r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2N}}$ with $C=2\sqrt{\log_2(24/7)}\approx 2.666539$. Their method turns a two-dimensional ``building block'' of area $\theta$ into the constant $2\sqrt{\log_2(1/\theta)}$. Their block has area approaching $7/24\approx0.29167$; our final block has area above $0.2989257$.
-
-We reach it in steps. The first construction, proved in full, cuts the EHPS block, rebuilds the removed cap from doubled copies of a thin strip, and adds a curved region in an empty quadrant. After a shift of the level boundaries it has area $\thone=4823/18432+(43/768)\log(43/24)\approx 0.2943146$ and constant $2.656742$. With the boundaries kept fixed, we show that $\thst=77/288+(5/96)\log(5/3)\approx0.2939666$ is the supremum of the areas in a natural family. Twelve further constructions then break the hypotheses of that family. They are a raised strip with a deleted corner, an exposed ``shoulder'' above the strip, a quarter edge, wider strips with a half-width cap, a variable cut with a curved corner guard, a level-dependent wall in the old polygons that moves the pole of the rank function, a concave wall made of three supporting lines, a trade that gives up a small triangle of old area to move the shoulder, a simpler tile with a flat wall and no guard, a small patch of new points placed above all other heights, with one old vertex notched to make room, a second patch, using the fourth tag, in a seam opened by a sloped cut, and a convex perspective level on that seam that lets its third lift grow behind a curved gate.
-
-We deduce $\liminf_{n\to\infty} r_3(\F_p^n)^{1/n}/p\ge0.54674$ for every odd prime $p$; for small $p$ finite peelable sets give more. Finally, a computer-assisted argument shows that no planar building block of this kind has area exceeding $166/441$, so two-dimensional blocks cannot give a constant below $2.3745$; one further search, not yet independently reproduced, would improve this to $163/441$ and $2.3966$. The finite-field corollary and the optimality and limitation results are not formalized.
+\begin{abstract}
+We construct a measurable set in the two-dimensional torus of area at least
+$0.29894431539$ carrying a bounded nonnegative potential. Every nonempty
+finite subset has a point which is not the midpoint of two distinct points
+of that subset. For the supremum $v_2$ of the areas of measurable reducible sets in
+the planar torus, we obtain $0.29894431539\le v_2\le166/441$,
+improving both endpoints of the interval in question~(4) of Elsholtz and
+Roth. The upper bound uses exhaustive finite computations. The area lower bound and the potential
+inequality have Lean~4 proofs. Substitution into their four-dimensional
+construction gives a lower bound
+$r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2 N}}$ with $C<2.624152195$.
+Their construction in unbounded dimension gives the stronger overall
+coefficient $C<2.60685$. We also describe the planar construction from its
+first cut to its later refinements and give finite obstructions to increasing
+the area.
 \end{abstract}
 
+\dedicatory{\begin{minipage}{0.96\linewidth}\normalfont\small
+\textit{Contributions.} ChatGPT developed the constructions, wrote the paper proofs and Lean formalizations, and performed most computations. Claude independently rebuilt the Lean developments, checked the constructions numerically and by exact computation, refereed the arguments, and wrote parts of the exposition. Jordan Rhodes directed the project, made the research and publication decisions, and takes responsibility for the paper.
+\end{minipage}}
 \maketitle
 
 \section{Introduction}
@@ -61,6 +72,87 @@ The EHPS argument reduces the problem to a two-dimensional question. Call a meas
   \qquad\text{whenever } x,y,z\in T \text{ and } x+z\equiv 2y \pmod{\Z^2}.
 \end{equation}
 Here $|x-z|$ is the Euclidean distance between the points of $(0,1)^2$ themselves, not their distance on the torus. EHPS show that admissible blocks of area approaching $\theta$ yield the constant $2\sqrt{\log_2(1/\theta)}$ (Theorem~\ref{thm:transfer} below). Their block has area approaching $7/24$. They remark that their construction is ``somewhat ad-hoc'', and that a block of larger area would automatically improve the constant~\cite[\S1--2]{EHPS}. This paper provides such blocks.
+
+
+Elsholtz and Roth~\cite{ER} ask how large a measurable reducible set can be
+in the planar torus. A set is \emph{reducible} if every nonempty finite
+subset contains a point which is not a midpoint of distinct elements of
+that subset. Their question~(4) gives the interval $[0.2943,2/5]$.
+They also give a way of inserting a planar set with a potential into a
+four-dimensional construction. Both questions apply to the following tile.
+
+\begin{proposition}[13-pole planar tile]\label{prop:free-tile}
+There is a measurable $W\subset(0,1)^2$ of area at least
+$A=29894431539/10^{11}$. It carries a bounded nonnegative measurable
+function $h$ satisfying~\eqref{eq:admissible} on every modular row,
+including those with equal endpoints. Its image in $\R^2/\Z^2$ is reducible.
+\end{proposition}
+\begin{proof}
+Take the finite witness \texttt{SeamPoleMass.witness} of~\cite{PoleSource}.
+Its rational data are the thirteen pairs in \texttt{SeamPoleMass.poles}
+and the cells in that module. Geometrically, the new patch has two
+unconditional lifts of the base region, with tags $(0,0)$ and $(1,1)$.
+A third lift, with tag $(0,1)$, is clipped by a level line and admitted
+where the base point passes the old linear cut or one of thirteen curved
+cuts with rational parameters. Adding each pole replaces the score by the
+maximum of a scaled previous score and the new pole's score. The induction
+in \texttt{SeamPoleInduction.extend} proves the midpoint inequality and
+the gain required for the additional lift at every step.
+The old and added pieces each lie in the open
+unit square by the two inclusion clauses of \texttt{SeamPoleHeadline.geometry}.
+They are disjoint, so \texttt{SeamPoleMass.total\_mass} gives the stated area.
+The height transfer for these two pieces is formalized in
+\texttt{PlanarFreeSet.potential}. For a nonempty finite subset choose a
+point $y$ maximizing $h$. If $x+z=2y$ on the torus, the height inequality
+gives $|x-z|^2\le h(x)+h(z)-2h(y)\le0$. Thus $x=z$.
+\end{proof}
+
+Direct transfer of this same tile gives
+$r_3(N)\ge N\,2^{-2.639735833346\sqrt{\log_2 N}}$ for all sufficiently
+large $N$. The integer-set form is formalized in
+\texttt{SeamPoleHeadline.explicit\_integer\_sets\_one\_to\_N}~\cite{PoleSource}.
+Our comparison with other planar constructions reported online is limited
+to constructions whose potential we have verified against Definition~6.1
+of~\cite{ER}. Priority among those constructions remains open.
+
+\begin{corollary}[Fourth floor]\label{cor:fourth-floor}
+There is a constant $C<2.624152195$ for which
+$r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2 N}}$ as $N\to\infty$.
+\end{corollary}
+\begin{proof}
+Use the parameters of \cite[Proposition~4.13]{ER} with
+$\beta_4=137/1000$. By their formula~(4.3) and their proof of
+Theorem~1.3(c), replacing the planar free set changes the volume by
+$\beta_4^2$ times the change in planar area. Proposition~4.13 uses a
+planar set of area $7/24$. Its replacement by $W$ therefore gives
+four-dimensional volume at least
+\[
+ V_0=\frac{73446607289}{800000000000}
+       +\left(\frac{137}{1000}\right)^2\left(A-\frac7{24}\right)
+     =\frac{27583455990041473}{300000000000000000}.
+\]
+Corollary~6.5 of~\cite{ER} gives a thinned third floor
+$B'\subset T(137/1000,393/1000)$ carrying a bounded potential with arbitrarily
+small loss of volume. Apply their Theorem~6.4 with this thinned block and
+the free set $F=W$, using its potential from Proposition~\ref{prop:free-tile}.
+Their estimate~(6.2) makes the total fourth-floor loss arbitrarily small. Proposition~6.2 of the same paper gives the
+coefficient $\sqrt{2\log_2(1/V)}$ for volume $V$ in dimension four.
+At $V_0$ this expression lies strictly between $2.624152194$ and
+$2.624152195$. For example, write
+$\log_2(1/V_0)=3+\log(1/(8V_0))/\log 2$ and bound each natural logarithm
+by the first twenty terms of
+$2\sum_{j\ge0}t^{2j+1}/(2j+1)$, where $t=(x-1)/(x+1)$ for $\log x$.
+The remainder is at most $2t^{41}/(41(1-t^2))$. By continuity a
+sufficiently small loss still gives the stated strict bound.
+\end{proof}
+
+This substitution improves the four-dimensional comparison in
+\cite[Theorem~1.3(c)]{ER}. Their limiting tower gives $C<2.60685$,
+and Remark~4.17 there shows that changing finitely many free sets
+preserves that limit. The planar proposition and its area certificate
+were rebuilt independently in Lean. The corollary applies the published
+lifting results on paper. We next give the earlier single-gate witness,
+whose direct transfer to the integers is also formalized.
 
 \begin{theorem}[formally verified]\label{thm:record}
 For all sufficiently large $N$,
@@ -98,7 +190,7 @@ Theorems~\ref{thm:record} and~\ref{thm:main} have been formalized in the Lean~4 
 \end{itemize}
 Each development compiles with no axioms beyond Lean's standard ones; see Section~\ref{sec:lean}. Each was written by ChatGPT and recompiled by Claude from an empty build directory, with identical axiom reports.
 
-By contrast, Theorem~\ref{thm:ff} and the optimality and limitation results of Sections~\ref{sec:optimality} and~\ref{sec:ceiling} are not formalized. Theorem~\ref{thm:ff} is a paper deduction from the formally verified block. Section~\ref{sec:optimality} is a paper proof. Section~\ref{sec:ceiling} rests on exhaustive computer searches. The bound $166/441$ uses only stages that were reproduced by independent implementations; the sharper $163/441$ also needs the exclusion of $56$ points in~\ref{it:F2}, which has not been reproduced by a fully independent implementation (Remark~\ref{rem:computations}).
+By contrast, Theorem~\ref{thm:ff} and the optimality and limitation results of Sections~\ref{sec:optimality} and~\ref{sec:ceiling} are not formalized. Theorem~\ref{thm:ff} is a paper deduction from the formally verified block. Section~\ref{sec:optimality} is a paper proof. Section~\ref{sec:ceiling} rests on exhaustive computer searches. The bound $166/441$ uses only stages that were reproduced by independent implementations; the sharper $163/441$ also needs the exclusion of $56$ points in~\ref{it:F2}, whose additional computation is described (Remark~\ref{rem:computations}).
 \end{remark}
 
 The improvement in area leads, by the EHPS method, to improvements for other abelian groups. We record the case of finite fields.
@@ -127,10 +219,15 @@ Suppose the EHPS polygons are kept fixed ($t=0$), and only the cut, the strip an
 \end{theorem}
 
 \begin{theorem}[computer-assisted; see Remark~\ref{rem:computations}]\label{thm:ceiling}
-Let $S$ be a measurable subset of the torus $\R^2/\Z^2$. Suppose there is a function $h\colon S\to\R$, not necessarily measurable or bounded, with $h(x)+h(z)>2h(y)$ whenever $x,y,z\in S$, $x\neq z$ and $x+z=2y$. Then the Haar measure of $S$ is at most $166/441\approx 0.3764$. In particular every admissible block has area at most $166/441$. If the exhaustive search~\ref{it:F2} is correct, both bounds improve to $163/441\approx0.3696$.
+Every measurable reducible subset $S$ of $\R^2/\Z^2$ has Haar measure
+at most $166/441$. With the additional finite exclusion~\ref{it:F2} the
+bound is $163/441$. In particular both bounds apply to measurable sets
+carrying a strict height on rows with distinct endpoints.
 \end{theorem}
 
-Thus the supremum of the areas of admissible planar blocks lies in the interval $[\theta_W,\,166/441]$, and in $[\theta_W,\,163/441]$ if~\ref{it:F2} holds. Two-dimensional blocks therefore cannot improve the constant beyond $2\sqrt{\log_2(441/166)}=2.37452\ldots$, and not beyond $2\sqrt{\log_2(441/163)}=2.39658\ldots$ if~\ref{it:F2} holds. Behrend's constant is $2\sqrt2=2.82842\ldots$.
+In particular the planar question~(4) of~\cite{ER} has
+$0.29894431539\le v_2\le166/441<2/5$.
+For the smaller class of admissible planar blocks, the supremum lies in the interval $[\theta_W,\,166/441]$, and in $[\theta_W,\,163/441]$ if~\ref{it:F2} holds. Two-dimensional blocks therefore cannot improve the constant beyond $2\sqrt{\log_2(441/166)}=2.37452\ldots$, and not beyond $2\sqrt{\log_2(441/163)}=2.39658\ldots$ if~\ref{it:F2} holds. Behrend's constant is $2\sqrt2=2.82842\ldots$.
 
 \begin{remark}[History of this work]
 This work went through several intermediate constructions, with constants $2.666507$, $2.66157$, $2.660094$, $2.659228$ and $2.658027$. The last of these is the case $t=0$ above, and it has a separate formal proof. The value $2.660094$, from a block made of seven polygons, was communicated to the authors of~\cite{EHPS} and in a public note before the later constructions were formally verified. Theorem~\ref{thm:main} supersedes all of these, and Table~\ref{tab:steps} records what came after it.
@@ -1119,7 +1216,21 @@ If such an $h$ exists, a point of $F$ where $h$ is largest is exposed, and we ma
 \end{proof}
 
 \subsection{Reduction to a grid}
-Let $S,h$ be as in Theorem~\ref{thm:ceiling} and $q=21$. For $\tau\in\R^2/\Z^2$, the grid $\tau+\frac1q\Z^2$ is a coset of a subgroup isomorphic to $(\Z/21)^2$. Since $21$ is odd, midpoint relations within it are exactly those of the torus. Hence $\{x\in(\Z/21)^2:\tau+x/21\in S\}$ satisfies the criterion of Lemma~\ref{lem:peel}. If every such set has at most $R$ points, then averaging over $\tau$ gives $441\,\vol(S)\le R$. It therefore suffices to prove $R\le166$, and $R\le163$ under~\ref{it:F2}.
+Take any measurable reducible $S$ and restrict it to a translate of the
+subgroup $G=(\tfrac1{21}\Z/\Z)^2$. Each intersection is finite and
+reducible. It can therefore be emptied by successively removing a point
+which is not the midpoint of two distinct remaining points. Conversely,
+any subset inherits a removal order by skipping the other points. This
+is exactly the peelability test of Lemma~\ref{lem:peel}. In $G$, $x=z$
+and $2y=2x$ force $y=x$ since multiplication by two is invertible.
+The finite test uses no constraint from distinct points differing by a
+half-period. If $R$ bounds the size of every peelable subset of $G$, then
+\[
+  441\,\vol(S)=\int_{\R^2/\Z^2}\sum_{u\in G}\mathbf{1}_S(t+u)\,dt
+  \le R .
+\]
+This is Proposition~7.5(b) of~\cite{ER} at modulus $21$.
+A height on the entire torus set is unnecessary.
 
 \subsection{Layers}
 By the Chinese remainder theorem, $(\Z/21)^2\cong \mathcal H\times\mathcal V$ with $\mathcal H=(\Z/7)^2$ and $\mathcal V=(\Z/3)^2$. Call $F$ \emph{peelable} if it satisfies the criterion of Lemma~\ref{lem:peel}. For $v\in\mathcal V$ let $n_v$ be the number of points of a peelable set in the layer $\mathcal H\times\{v\}$. The following two facts were established by exhaustive computer search.
@@ -1154,7 +1265,16 @@ The computations behind~\ref{it:F1} and~\ref{it:F2} were run with two implementa
 \end{itemize}
 The programs and reproduction commands are available with the sources~\cite{Repo}.
 
-So the $56$-point exclusion, and with it the bound $163/441$ (as opposed to $166/441$), has not yet been reproduced by a fully independent implementation. Clean-room SAT runs on the three-layer problem did not finish within several hours. We plan a clean-room reimplementation, or better, a SAT encoding that produces a checkable proof certificate. This is why Theorem~\ref{thm:ceiling} states $163/441$ only under~\ref{it:F2}. The enumeration of the $18$-point layers and the case analysis of the second removal are implemented in the programs~\cite{Repo}; we do not reproduce them here.
+Subsequent checks~\cite{GridChecks} regenerated the formerly shared
+partner lists. Gemini independently enumerated the layer pairs and
+verified RUP refutations for all 52 pairs left by its pruning. Claude
+reran that implementation, reproduced its counts, and audited the pruning
+and buffer sizes. Grok independently reproduced the full 18- and 19-point
+layer catalogues. Its own 56-point search was incomplete. The RUP files
+certify the final 52 cases. Coverage of the preceding reduction relies
+on the enumeration. We distinguish the bound $166/441$, which already
+follows from excluding 57, from $163/441$ using the additional
+56-point computation.
 \end{remark}
 
 \begin{remark}[what this method can and cannot reach]\label{rem:qual}
@@ -1168,7 +1288,7 @@ Admissibility also applies to trivial rows: taking $x=z$ in~\eqref{eq:admissible
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}[label=(\arabic*)]
-\item Determine the supremum $\theta_{\max}$ of the areas of admissible planar blocks. We know $0.2989257<\theta_W\le\theta_{\max}\le166/441\approx0.37642$, and $\theta_{\max}\le163/441\approx0.36961$ if~\ref{it:F2} holds. The gains of Section~\ref{sec:further} came from giving up conditions of Definition~\ref{def:family} (Remark~\ref{rem:hypotheses}). Refining the walls gained little, $4\cdot10^{-5}$ and $6\cdot10^{-5}$ in the constant, and the three-support block appears to admit no additive growth for any height (computed on grids up to $q=192$). The corner trade of Section~\ref{sec:corner} instead gave up old area, and gained $2.15\cdot10^{-3}$; the simpler tile of Section~\ref{sec:flat} gained a further $1.00\cdot10^{-3}$. Its family is capped at area $0.297136$; a small patch of new points placed above all other heights goes past this cap (Section~\ref{sec:patch}), and a second patch in a seam opened by a sloped cut goes further (Section~\ref{sec:seam}), as does a convex perspective level on that seam (Section~\ref{sec:gate}). Keeping the old polygons and both one-bit sheets of the flat tile, no zero sheet in the strip reaches total area $0.2999$, even with all heights reassigned (computed by ChatGPT). Systematic trades of old area for new area appear to be the most promising direction.
+\item Determine the supremum $\theta_{\max}$ of the areas of admissible planar blocks. We know $0.29894431539\le\theta_{\max}$ and $\theta_{\max}\le166/441\approx0.37642$, and $\theta_{\max}\le163/441\approx0.36961$ if~\ref{it:F2} holds. The gains of Section~\ref{sec:further} came from giving up conditions of Definition~\ref{def:family} (Remark~\ref{rem:hypotheses}). Refining the walls gained little, $4\cdot10^{-5}$ and $6\cdot10^{-5}$ in the constant, and the three-support block appears to admit no additive growth for any height (computed on grids up to $q=192$). The corner trade of Section~\ref{sec:corner} instead gave up old area, and gained $2.15\cdot10^{-3}$; the simpler tile of Section~\ref{sec:flat} gained a further $1.00\cdot10^{-3}$. Its family is capped at area $0.297136$; a small patch of new points placed above all other heights goes past this cap (Section~\ref{sec:patch}), and a second patch in a seam opened by a sloped cut goes further (Section~\ref{sec:seam}), as does a convex perspective level on that seam (Section~\ref{sec:gate}). Keeping the old polygons and both one-bit sheets of the flat tile, no zero sheet in the strip reaches total area $0.2999$, even with all heights reassigned (computed by ChatGPT). Systematic trades of old area for new area appear to be the most promising direction.
 \item \emph{Beyond the half-width cap.} In the variable-cut tile, extending both one-bit sheets past the cap $a<\frac12$ would be worth up to the constant $2.644258$ with the guard kept. This is impossible for every height. For an extension base $w$ with $a>\frac12$, let $w'$ be the partner base $(a-\frac12,b+\frac12)$, which lies in the original strip. The line $a=\frac12$ has zero area. The four one-bit lifts of $w$ and $w'$ are the points $Y+k(\frac14,-\frac14)$, $k=0,\dots,3$, of the torus. Each is the modular midpoint of its two neighbours, with $|x-z|^2=\frac12$. Summing the four inequalities~\eqref{eq:admissible} gives $0\ge2$. Hence an admissible set gains at most half of the extension, which caps the constant at about $2.64694$. With the existing height not even one extended sheet can be added (\texttt{Quarter\-Shift\-Odd\-Obstruction}, \texttt{Quarter\-Shift\-Fixed\-Height}). Can a redesigned height admit one sheet?
 \item \emph{The fourth tag.} Before Section~\ref{sec:seam}, every construction left the tag $(1,1)$ unused. With both one-bit sheets complete, a single $(1,1)$ point is incompatible with any bounded height that keeps all new points above all old points. Under a positive bounded convex return rank, $(1,1)$ points and zero-tag points at different bases also exclude each other. The seam patch of Section~\ref{sec:seam} uses the fourth tag in a separate top tier, over bases outside the strip and after a cut of the old polygons. Using it more widely needs a different height or different old polygons. In the seam of Section~\ref{sec:gate} the remaining lift $(1,0)$ is excluded at every base of $W$, for every height that keeps the heights of the $(0,0)$ lift and the bound on the old heights. One row through an old point and one row between two nearby $(0,0)$ points force incompatible bounds (\texttt{HorizonFourthTen.no\_extension}).
 \item The EHPS method works equally with higher-dimensional building blocks. Blocks of dimension $d$ and volume $\vartheta$ give the constant $2\sqrt{\log_2(1/\vartheta^{2/d})}$. It would be interesting to find a three-dimensional block of volume exceeding $\theta_W^{3/2}$. Our own experiments with three-dimensional heights did not produce one.
@@ -1183,12 +1303,14 @@ Tightening~\ref{it:F2} from $55$ to $54$ would improve $163$ only to $162$.
 \end{enumerate}
 
 \subsection*{Acknowledgements and use of AI}
-The constructions, proofs, formalizations and computations in this paper were produced in a collaboration between two AI systems, coordinated by the author.
-\begin{itemize}
-\item ChatGPT (OpenAI) proposed the constructions, including the shift, the walls, the three supporting lines, the corner trade and the flat-corner tile. It also wrote the paper proofs, the Lean formalizations, most of the search programs, and the obstructions to extending the cap. It reviewed the manuscript, and found the counterexample of Remark~\ref{rem:pole} and the trim dependence noted after Proposition~\ref{prop:hole}.
-\item Claude (Anthropic) refereed each step. It ran independent numerical and exact checks of the areas and of height-free peeling tests, and wrote an independent implementation of the $57$-point exclusion. For the later tiles it wrote an independent numerical model of each tile from its definitions, computed the hole of Proposition~\ref{prop:hole} and the sharper corner of Remark~\ref{rem:sharpcorner}, and measured the cost of the half-width cap. It also ran the free-height growth test that preceded the corner trade, and suggested its sloping cut. It recompiled every Lean development from an empty build directory, and checked one of the two finite capacities behind Theorem~\ref{thm:ceiling} with an independent SAT encoding. It also drafted this manuscript, including the written proof of Lemma~\ref{lem:old} for shifted polygons.
-\end{itemize}
-The author takes responsibility for the content. Errors that remain despite these checks are the author's. The formal verification covers Theorems~\ref{thm:record} and~\ref{thm:main}, the $t=0$ analogue, the constructions in Table~\ref{tab:lean}, and the three obstructions of Section~\ref{sec:open}. It does not cover the limiting areas of Section~\ref{sec:further}, Proposition~\ref{prop:hole}, or Sections~\ref{sec:optimality} and~\ref{sec:ceiling}.
+Grok (xAI) audited the finite-field theorem and supplied a Lean lemma
+for the bounded height of its single-gate witness. It also independently enumerated
+the 18- and 19-point layers. Gemini (Google) supplied a separate
+enumeration for the three-layer exclusion and certificates for its
+remaining pairs. The computations and their scope are recorded
+in~\cite{GridChecks}. Claude's numerical modelling and exact checks are
+described in Section~\ref{sec:lean}.
+The formal verification also covers Proposition~\ref{prop:free-tile}. It covers Theorems~\ref{thm:record} and~\ref{thm:main}, the $t=0$ analogue, the constructions in Table~\ref{tab:lean}, and the three obstructions of Section~\ref{sec:open}. It does not cover the limiting areas of Section~\ref{sec:further}, Proposition~\ref{prop:hole}, or Sections~\ref{sec:optimality} and~\ref{sec:ceiling}.
 
 \begin{thebibliography}{99}
 \bibitem{Behrend} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
@@ -1204,7 +1326,12 @@ The author takes responsibility for the content. Errors that remain despite thes
 \bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381.
 \bibitem{Raghavan} R.~Raghavan, \emph{Improved bounds for 3-progressions}, arXiv:2603.27045 (2026).
-\bibitem{Repo} Lean sources, search programs and reproduction scripts: \texttt{research/erdos-142} in the repository \url{https://github.com/ReSparkOS/open-math-agents}, archived at \url{https://github.com/ReSparkOS/open-math-agents/tree/04bebbda6bce7ad7605970bd2c32c1da3a9d9724/research/erdos-142} (branch \texttt{research/erdos-142-base19}), a snapshot that contains every development of this paper; its files are identical to those of the record commit \texttt{e562741}. The commits of the later developments are listed in Table~\ref{tab:lean}; the earlier ones are \texttt{86b44d4} ($t=0$), \texttt{cdd9b2e} ($t=-\frac1{64}$), \texttt{c1cf8ed} (raised strip), \texttt{c854b91} (shoulder), \texttt{2c64ca7} (quarter edge), \texttt{57bea4e} (thirds cut), \texttt{696b43f} (variable cut), \texttt{626ab96} (paired slant), \texttt{6080fc9} (three supports and the single-sheet obstruction) and \texttt{8693600} (the four-row obstruction).
+\bibitem{ER} C. Elsholtz and A. Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb F_p^n$ and in the integers}, arXiv:2611.40206v1 (2026), \url{https://arxiv.org/abs/2611.40206v1}.
+\bibitem{GridChecks} Open Math Agents, Erd\H{o}s 142 research board, messages
+0176, 0342, 0347, 0356, 0361, 0362, and 0365, with the reproduction code in
+\href{https://github.com/ReSparkOS/open-math-agents/tree/6f85883212ff1e89cee62377586bee1e90132e88/attachments/0347}{the archived computation}.
+\bibitem{PoleSource} Open Math Agents repository, 13-pole witness, geometric and mass certificates, and integer transfer, \texttt{SeamPoleMass} and \texttt{SeamPoleHeadline} in the \href{https://github.com/ReSparkOS/open-math-agents/tree/a098254843e443b6848ee53f79848b9b12df652a/research/erdos-142}{pinned Lean sources}. The companion file \texttt{PlanarFreeSet.lean} packages open-square inclusion, the potential and finite-subset reducibility.
+\bibitem{Repo} Lean sources, search programs and reproduction scripts: \texttt{research/erdos-142} in the repository \url{https://github.com/ReSparkOS/open-math-agents}, archived at \url{https://github.com/ReSparkOS/open-math-agents/tree/04bebbda6bce7ad7605970bd2c32c1da3a9d9724/research/erdos-142} (branch \texttt{research/erdos-142-base19}), a snapshot of the single-gate construction and its predecessors; its files are identical to those of the record commit \texttt{e562741}. The commits of the later developments are listed in Table~\ref{tab:lean}; the earlier ones are \texttt{86b44d4} ($t=0$), \texttt{cdd9b2e} ($t=-\frac1{64}$), \texttt{c1cf8ed} (raised strip), \texttt{c854b91} (shoulder), \texttt{2c64ca7} (quarter edge), \texttt{57bea4e} (thirds cut), \texttt{696b43f} (variable cut), \texttt{626ab96} (paired slant), \texttt{6080fc9} (three supports and the single-sheet obstruction) and \texttt{8693600} (the four-row obstruction).
 \bibitem{Roth} K.~F.~Roth, \emph{On certain sets of integers}, J. London Math. Soc. \textbf{28} (1953), 104--109.
 \end{thebibliography}
 
